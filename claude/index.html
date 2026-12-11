@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O fluxo completo: edite vídeo com o Claude Code</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --carvao:#121417; --carvao2:#1B1E23; --linha:#2A2E35;
+    --osso:#F2EEE6; --ambar:#FFB020; --nevoa:#8A8F98;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--carvao);color:var(--osso);font:400 17px/1.6 Manrope,system-ui,sans-serif}
+  main{max-width:680px;margin:0 auto;padding:40px 20px 80px}
+  .rotulo{font:500 12px/1.4 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--nevoa)}
+  h1{font:800 44px/0.98 "Bricolage Grotesque",sans-serif;text-transform:uppercase;letter-spacing:-.01em;margin:14px 0 18px}
+  h1 em,h2 em{font:italic 400 1.08em/1 "Instrument Serif",serif;text-transform:none;color:var(--ambar);letter-spacing:0}
+  h2{font:800 30px/1.02 "Bricolage Grotesque",sans-serif;text-transform:uppercase;margin:0 0 14px}
+  h2.menor{font:800 18px/1.3 Manrope,sans-serif;text-transform:none;margin:0 0 8px}
+  h3{font:800 18px/1.3 Manrope,sans-serif;margin:26px 0 8px}
+  p{margin:0 0 14px}
+  strong{font-weight:800}
+  a{color:var(--osso);text-decoration-color:var(--ambar);text-underline-offset:3px}
+  .lead{font-size:19px;color:var(--osso)}
+  .sec{border-top:1px solid var(--linha);padding-top:36px;margin-top:40px}
+  .passo{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+  .passo .n{font:800 64px/1 "Bricolage Grotesque",sans-serif;color:var(--ambar)}
+  .cartao{background:var(--carvao2);border:1px solid var(--linha);border-radius:20px;padding:20px;margin:16px 0}
+  ul,ol{margin:0 0 14px 22px}
+  li{margin:6px 0}
+  li::marker{color:var(--nevoa)}
+  .pasta{font:500 15px/1.9 "JetBrains Mono",monospace;color:var(--osso)}
+  .pasta span{color:var(--nevoa)}
+  .ferr{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:16px 0}
+  .ferr div{background:var(--carvao2);border:1px solid var(--linha);border-radius:16px;padding:14px 16px}
+  .ferr b{display:block;font-weight:800}
+  .ferr small{color:var(--nevoa);font-size:15px}
+  .prompt{background:var(--carvao2);border:1px solid var(--linha);border-radius:20px;margin:16px 0;overflow:hidden}
+  .prompt header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--linha)}
+  .prompt pre{white-space:pre-wrap;word-wrap:break-word;font:500 14.5px/1.65 "JetBrains Mono",monospace;padding:16px;color:var(--osso)}
+  .copiar{font:800 14px Manrope,sans-serif;background:var(--ambar);color:var(--carvao);border:0;border-radius:999px;padding:8px 16px;cursor:pointer}
+  .copiar.ok{background:var(--osso)}
+  .aviso{border-left:3px solid var(--ambar);padding:4px 0 4px 14px;color:var(--osso);margin:18px 0}
+  .nevoa{color:var(--nevoa)}
+  table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 14px}
+  td{padding:8px 6px;border-bottom:1px solid var(--linha);vertical-align:top}
+  .cor{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid var(--linha)}
+  footer{border-top:1px solid var(--linha);margin-top:48px;padding-top:24px;color:var(--nevoa);font-size:15px}
+  @media (min-width:700px){ h1{font-size:60px} main{padding-top:64px} }
+</style>
+</head>
+<body>
+<main>
+
+  <h1>Edite vídeo com o <em>Claude</em></h1>
+  <p class="lead">O fluxo completo do vídeo, o mesmo que eu uso nos meus. São 4 passos: você monta uma vez e depois só grava, pede e revisa.</p>
+
+  <div class="cartao">
+    <h2 class="menor">O que você precisa</h2>
+    <ul>
+      <li>Um computador com Windows ou Mac. Celular não serve para este fluxo.</li>
+      <li>Uma assinatura do Claude que inclua o Claude Code. O plano Pro já inclui.</li>
+      <li>Cerca de 1 hora para montar tudo na primeira vez.</li>
+    </ul>
+    <p class="nevoa" style="margin:0">As 4 ferramentas do passo 2 são gratuitas.</p>
+  </div>
+
+  <!-- PASSO 1 -->
+  <section class="sec">
+    <div class="passo"><span class="n">1</span><span class="rotulo">Passo</span></div>
+    <h2>Monta o <em>ambiente</em></h2>
+
+    <h3>Baixe o Claude Code no computador</h3>
+    <p>Baixe o aplicativo do Claude para computador em <a href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a> e entre com a sua conta. Use o aplicativo, não a versão do navegador: só o aplicativo consegue mexer nos arquivos do seu computador.</p>
+
+    <h3>Crie a pasta do editor</h3>
+    <p>Em qualquer lugar do computador, crie uma pasta chamada <strong>Editor de vídeo com IA</strong> e, dentro dela, três subpastas:</p>
+    <div class="cartao pasta">
+      Editor de vídeo com IA/<br>
+      &nbsp;&nbsp;Vídeo bruto/ &nbsp;<span>← o que você gravou</span><br>
+      &nbsp;&nbsp;Referências/ &nbsp;<span>← vídeos que inspiram o estilo</span><br>
+      &nbsp;&nbsp;Vídeo pronto/ <span>← onde o vídeo editado aparece</span>
+    </div>
+
+    <h3>Ligue o Claude Code à pasta</h3>
+    <p>No aplicativo, abra uma <strong>conversa nova no Claude Code</strong>, escolha a opção <strong>Local</strong> e selecione a pasta <strong>Editor de vídeo com IA</strong>. Pronto: agora ele enxerga todos os arquivos que estão ali.</p>
+    <p class="aviso">Sempre que for editar, abra a conversa nessa mesma pasta.</p>
+  </section>
+
+  <!-- PASSO 2 -->
+  <section class="sec">
+    <div class="passo"><span class="n">2</span><span class="rotulo">Passo</span></div>
+    <h2>Instala as <em>ferramentas</em></h2>
+    <p>O Claude sozinho não edita vídeo: ele precisa de ferramentas. São estas 4, todas gratuitas:</p>
+    <div class="ferr">
+      <div><b>HyperFrames</b><small>Faz as animações: títulos, listas, cartões e números que aparecem na tela. · <a href="https://hyperframes.heygen.com" target="_blank" rel="noopener">hyperframes.heygen.com</a></small></div>
+      <div><b>FFmpeg</b><small>Corta, junta e exporta o vídeo e o áudio. · <a href="https://ffmpeg.org" target="_blank" rel="noopener">ffmpeg.org</a></small></div>
+      <div><b>Whisper</b><small>Escuta a sua fala e escreve palavra por palavra: é daqui que sai a legenda. · <a href="https://github.com/openai/whisper" target="_blank" rel="noopener">github.com/openai/whisper</a></small></div>
+      <div><b>yt-dlp</b><small>Baixa os vídeos de referência a partir do link. · <a href="https://github.com/yt-dlp/yt-dlp" target="_blank" rel="noopener">github.com/yt-dlp/yt-dlp</a></small></div>
+    </div>
+    <p>Você não precisa instalar nada à mão. Cole este prompt na conversa e o Claude faz a instalação:</p>
+
+    <div class="prompt">
+      <header><span class="rotulo">Prompt 1 · instalar</span><button class="copiar">Copiar</button></header>
+<pre>Quero montar um editor de vídeo com IA nesta pasta.
+
+Instale no meu computador estas 4 ferramentas: HyperFrames, FFmpeg, Whisper e yt-dlp.
+
+Antes de começar, veja qual é o meu sistema e me diga o que mais vai precisar instalar junto.
+
+Depois teste cada uma de verdade: gere um vídeo de 3 segundos com o HyperFrames e transcreva um áudio curto em português com o Whisper (use o modelo small ou medium, que acertam melhor o português).
+
+No fim, me diga o que funcionou e o que faltou. Explique tudo em português simples, sem termos técnicos.</pre>
+    </div>
+    <p class="nevoa">Se ele pedir permissão para instalar alguma coisa, é normal: leia e aprove.</p>
+  </section>
+
+  <!-- PASSO 3 -->
+  <section class="sec">
+    <div class="passo"><span class="n">3</span><span class="rotulo">Passo</span></div>
+    <h2>Trava o seu <em>estilo</em></h2>
+    <p>É aqui que o vídeo deixa de ter cara de "feito por IA". O Claude monta uma <strong>Folha de estilo</strong>: um arquivo com as regras de cor, fonte, legenda, corte, zoom e som que ele segue em toda edição. Escolha um dos três caminhos.</p>
+
+    <h3>Caminho A: aprender com um criador que você gosta</h3>
+    <p>Separe de 3 a 5 links de vídeos dele e use este prompt:</p>
+    <div class="prompt">
+      <header><span class="rotulo">Prompt 2 · estilo</span><button class="copiar">Copiar</button></header>
+<pre>Estes são vídeos de um criador cujo estilo de edição eu gosto:
+[cole aqui de 3 a 5 links]
+
+Baixe com o yt-dlp para a pasta Referências. Assista quadro a quadro e ouça o áudio.
+
+Depois crie o arquivo Folha de estilo.md com: formato, cores (com o código de cada uma), fontes, legenda, ritmo dos cortes, zoom, animações, música e efeitos sonoros.
+
+Aprenda o método, não copie: a identidade (cores, fontes, jeito da legenda) tem que ser minha, diferente da dele.
+
+Me mostre a folha antes de salvar e pergunte o que eu quero mudar.</pre>
+    </div>
+
+    <h3>Caminho B: usar o seu próprio estilo</h3>
+    <p>Coloque de 3 a 5 vídeos seus que você gosta na pasta <strong>Referências</strong> e use o mesmo prompt, trocando a primeira linha por: <em>"Na pasta Referências estão vídeos meus. Quero manter este estilo."</em></p>
+
+    <h3>Caminho C: usar o meu estilo de ponto de partida</h3>
+    <p>Esta é a folha de estilo que eu uso nos meus vídeos. Copie, cole na conversa e peça: <em>"Salve isto como Folha de estilo.md. Depois me pergunte o que eu quero mudar para ficar com a minha cara."</em></p>
+    <div class="prompt">
+      <header><span class="rotulo">Minha folha de estilo</span><button class="copiar">Copiar</button></header>
+<pre># Folha de estilo
+
+## Formato
+- Vertical 1080×1920, 30 quadros por segundo.
+- Duração: de 25 a 60 segundos.
+- Nada importante nos 12% de cima nem nos 22% de baixo da tela.
+
+## Cores
+- Carvão #121417: fundos e telas cheias.
+- Osso #F2EEE6: todo texto principal.
+- Âmbar #FFB020: UM destaque por tela (palavra, número, sublinhado). Nunca em dois lugares ao mesmo tempo.
+- Névoa #8A8F98: rótulos e texto secundário.
+- Imagem neutra e limpa, pele fiel, sem filtro pesado.
+
+## Fontes (todas gratuitas no Google Fonts)
+- Título: Bricolage Grotesque ExtraBold, caixa alta.
+- Ênfase: Instrument Serif Itálico, uma palavra por título, em âmbar.
+- Legenda: Manrope ExtraBold.
+- Rótulos: JetBrains Mono, caixa alta, pequeno.
+
+## Legenda
+- De 2 a 4 palavras por vez, numa linha, a 70% da altura.
+- Sem caixa atrás: texto claro com sombra suave.
+- A palavra sendo falada fica âmbar; as outras, osso.
+- Sem ponto final.
+- Palavra de ênfase no máximo a cada 8 segundos: cresce 1,4×.
+
+## Corte e ritmo
+- Fala desde o primeiro quadro, com título na tela. Sem vinheta.
+- Cortar toda pausa acima de 0,3 s, "éé", respiros e repetições.
+- Alguma mudança visual a cada 2 ou 3 segundos.
+- Nos últimos 3 segundos, a chamada para ação na tela.
+
+## Zoom
+- Zoom seco no corte (de 100% para 115–125%) nas frases de ênfase.
+- Sem zoom lento e sem tremida.
+
+## Animações
+- Título no terço de cima da tela.
+- Entrada rápida (0,3 s, desliza e aparece); saída em corte seco.
+- Passos numerados: número grande em âmbar e rótulo pequeno ao lado.
+- Um objeto visual por ideia: cartão, lista, print ou número. Cantos arredondados, fundo carvão.
+- Em cerca de 40% do tempo, cenas em tela cheia (listas, números, prints) no lugar do rosto.
+
+## Música e som
+- Volume final em -14 LUFS.
+- Música instrumental bem abaixo da voz.
+- Efeito sonoro em cada animação que entra, no máximo um a cada 3 segundos.
+- Voz limpa, sem eco.</pre>
+    </div>
+  </section>
+
+  <!-- PASSO 4 -->
+  <section class="sec">
+    <div class="passo"><span class="n">4</span><span class="rotulo">Passo</span></div>
+    <h2>Grava e <em>edita</em></h2>
+
+    <h3>Grave do seu jeito</h3>
+    <ul>
+      <li>Celular em pé (vertical), luz de frente, fale perto do celular.</li>
+      <li>Errou? Faça uma pausa e repita a frase inteira. O Claude corta o take ruim.</li>
+      <li>Passe o vídeo para a pasta <strong>Vídeo bruto</strong>.</li>
+    </ul>
+
+    <h3>Peça a edição</h3>
+    <div class="prompt">
+      <header><span class="rotulo">Prompt 3 · editar</span><button class="copiar">Copiar</button></header>
+<pre>Edite o vídeo que está na pasta Vídeo bruto seguindo a Folha de estilo.md.
+
+1. Transcreva a minha fala com o Whisper e corte pausas, erros e frases repetidas (fique com a última vez que eu falei).
+
+2. Antes de animar qualquer coisa, monte um storyboard cena por cena: o tempo, o que eu falo e o que aparece na tela. Pare e espere a minha aprovação.
+
+3. Com o storyboard aprovado, faça as animações com o HyperFrames, a legenda palavra por palavra e os efeitos sonoros.
+
+4. Salve o vídeo final na pasta Vídeo pronto, em 1080×1920, e me diga o que eu devo conferir.</pre>
+    </div>
+    <p class="aviso">O storyboard é a parte mais importante. Mudar uma cena no papel é rápido; mudar depois do vídeo pronto custa muito mais tempo e uso do plano.</p>
+
+    <h3>Revise como faria com um editor de verdade</h3>
+    <p>Não gostou de alguma coisa? É só pedir na mesma conversa. Exemplos que funcionam:</p>
+    <ul>
+      <li>"A legenda está adiantada. Sincroniza com a minha fala."</li>
+      <li>"Entre 0:14 e 0:20, coloca uma lista com os 3 itens que eu falo."</li>
+      <li>"O título está cobrindo o meu rosto. Sobe ele."</li>
+      <li>"Tira o efeito sonoro do começo e deixa a música mais baixa."</li>
+    </ul>
+    <p>Quanto mais exato o pedido (o tempo, o que muda), melhor o resultado.</p>
+  </section>
+
+  <section class="sec">
+    <h2>Antes de começar: três <em>avisos</em></h2>
+    <ul>
+      <li><strong>Edição gasta bastante do plano.</strong> Um vídeo com muitas animações pode chegar ao limite de uso do Claude. Se chegar, espere liberar e peça para ele continuar de onde parou.</li>
+      <li><strong>A primeira edição demora mais.</strong> Ele está aprendendo o seu estilo. Da terceira em diante, fica bem mais rápido.</li>
+      <li><strong>Referência é para aprender, não para copiar.</strong> Não use trechos de vídeos de outras pessoas no seu.</li>
+    </ul>
+  </section>
+
+  <footer>
+    Fluxo do vídeo "Como montar seu editor de vídeo com IA", de <strong style="color:var(--osso)">@theyllonrb</strong>. Dúvida? Me chama no direct.
+  </footer>
+</main>
+<script>
+  // Botão "Copiar" de cada prompt
+  document.querySelectorAll('.prompt').forEach(function (bloco) {
+    var botao = bloco.querySelector('.copiar');
+    var texto = bloco.querySelector('pre').innerText;
+    botao.addEventListener('click', function () {
+      var feito = function () {
+        botao.textContent = 'Copiado ✓'; botao.classList.add('ok');
+        setTimeout(function () { botao.textContent = 'Copiar'; botao.classList.remove('ok'); }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(feito);
+      } else {
+        var area = document.createElement('textarea');
+        area.value = texto; document.body.appendChild(area); area.select();
+        document.execCommand('copy'); area.remove(); feito();
+      }
+    });
+  });
+</script>
+</body>
+</html>
