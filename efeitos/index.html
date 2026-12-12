@@ -347,8 +347,8 @@
       '<div class="selos"><span class="selo n' + e.nivel + '">' + NIVEL[e.nivel] + '</span>' + (e.recorte ? '<span class="selo">Usa recorte</span>' : '') + '</div>' +
       '<p>' + esc(e.oque) + '</p><p class="uso"><b>Use quando:</b> ' + esc(e.quando) + '</p>' +
       '<div class="acoes"><button class="bt add" type="button" aria-pressed="false"></button>' +
-      '<button class="bt ver-p" type="button" aria-expanded="false">Ver o pedido</button></div></div>' +
-      '<div class="pedido"><header><span class="mono">Pedido para o Claude</span><button class="copiar" type="button">' + ico.copiar + ' Copiar</button></header><pre>' + marcar(e.prompt) + '</pre></div>';
+      '<button class="bt ver-p" type="button" aria-expanded="false">Ver o prompt</button></div></div>' +
+      '<div class="pedido"><header><span class="mono">Prompt para o Claude</span><button class="copiar" type="button">' + ico.copiar + ' Copiar</button></header><pre>' + marcar(e.prompt) + '</pre></div>';
     var vid = el.querySelector('video');
     if (observador) observador.observe(vid);
     el.querySelector('.play').addEventListener('click', function () {
@@ -365,7 +365,7 @@
     var verP = el.querySelector('.ver-p');
     verP.addEventListener('click', function () {
       var aberto = el.classList.toggle('aberto');
-      verP.setAttribute('aria-expanded', String(aberto)); verP.textContent = aberto ? 'Fechar o pedido' : 'Ver o pedido';
+      verP.setAttribute('aria-expanded', String(aberto)); verP.textContent = aberto ? 'Fechar o prompt' : 'Ver o prompt';
     });
     var cp = el.querySelector('.pedido .copiar');
     cp.addEventListener('click', function () { copiar(e.prompt, cp, ico.copiar + ' Copiar'); });
