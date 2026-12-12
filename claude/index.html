@@ -2,110 +2,306 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>O fluxo completo: edite vídeo com o Claude Code</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Edite vídeo com o Claude: o fluxo completo</title>
+<meta name="description" content="O fluxo completo para editar vídeo com o Claude Code: 4 passos, os prompts prontos e a folha de estilo.">
+<meta property="og:title" content="Edite vídeo com o Claude: o fluxo completo">
+<meta property="og:description" content="4 passos, os prompts prontos para colar e a folha de estilo que eu uso.">
+<meta property="og:image" content="https://theyllon-ia.github.io/materiais/claude/clipes/reel.webp">
+<meta name="theme-color" content="#121417">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --carvao:#121417; --carvao2:#1B1E23; --linha:#2A2E35;
-    --osso:#F2EEE6; --ambar:#FFB020; --nevoa:#8A8F98;
+    --carvao:#121417; --carvao2:#1A1D22; --carvao3:#22262C; --linha:#2C3038;
+    --osso:#F2EEE6; --osso2:#C9C4BA; --ambar:#FFB020; --ambar2:#FFC555; --nevoa:#9097A1; --verde:#7BC79A;
+    --raio:18px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px;scrollbar-color:var(--linha) var(--carvao)}
   body{background:var(--carvao);color:var(--osso);font:400 17px/1.6 Manrope,system-ui,sans-serif}
-  main{max-width:680px;margin:0 auto;padding:40px 20px 80px}
-  .rotulo{font:500 12px/1.4 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--nevoa)}
-  h1{font:800 44px/0.98 "Bricolage Grotesque",sans-serif;text-transform:uppercase;letter-spacing:-.01em;margin:14px 0 18px}
-  h1 em,h2 em{font:italic 400 1.08em/1 "Instrument Serif",serif;text-transform:none;color:var(--ambar);letter-spacing:0}
-  h2{font:800 30px/1.02 "Bricolage Grotesque",sans-serif;text-transform:uppercase;margin:0 0 14px}
-  h2.menor{font:800 18px/1.3 Manrope,sans-serif;text-transform:none;margin:0 0 8px}
-  h3{font:800 18px/1.3 Manrope,sans-serif;margin:26px 0 8px}
-  p{margin:0 0 14px}
+  ::selection{background:var(--ambar);color:var(--carvao)}
+  :focus-visible{outline:2px solid var(--ambar);outline-offset:3px;border-radius:8px}
+  ::-webkit-scrollbar{width:10px;height:10px} ::-webkit-scrollbar-track{background:var(--carvao)}
+  ::-webkit-scrollbar-thumb{background:var(--linha);border-radius:10px;border:2px solid var(--carvao)}
+  a{color:var(--osso);text-decoration-color:var(--ambar);text-underline-offset:3px;text-decoration-thickness:1.5px}
+  a:hover{color:var(--ambar2)}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  svg{display:block}
+  em.s{font:italic 400 1.1em/1 "Instrument Serif",serif;color:var(--ambar);letter-spacing:0;text-transform:none}
+  .mono{font:500 12px/1.4 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+  code{font:500 .88em "JetBrains Mono",monospace;background:var(--carvao3);border:1px solid var(--linha);border-radius:6px;padding:1px 6px}
+  .largura{max-width:1180px;margin:0 auto;padding:0 20px}
   strong{font-weight:800}
-  a{color:var(--osso);text-decoration-color:var(--ambar);text-underline-offset:3px}
-  .lead{font-size:19px;color:var(--osso)}
-  .sec{border-top:1px solid var(--linha);padding-top:36px;margin-top:40px}
-  .passo{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
-  .passo .n{font:800 64px/1 "Bricolage Grotesque",sans-serif;color:var(--ambar)}
-  .cartao{background:var(--carvao2);border:1px solid var(--linha);border-radius:20px;padding:20px;margin:16px 0}
-  ul,ol{margin:0 0 14px 22px}
-  li{margin:6px 0}
-  li::marker{color:var(--nevoa)}
-  .pasta{font:500 15px/1.9 "JetBrains Mono",monospace;color:var(--osso)}
-  .pasta span{color:var(--nevoa)}
-  .ferr{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:16px 0}
-  .ferr div{background:var(--carvao2);border:1px solid var(--linha);border-radius:16px;padding:14px 16px}
-  .ferr b{display:block;font-weight:800}
-  .ferr small{color:var(--nevoa);font-size:15px}
-  .prompt{background:var(--carvao2);border:1px solid var(--linha);border-radius:20px;margin:16px 0;overflow:hidden}
-  .prompt header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--linha)}
-  .prompt pre{white-space:pre-wrap;word-wrap:break-word;font:500 14.5px/1.65 "JetBrains Mono",monospace;padding:16px;color:var(--osso)}
-  .copiar{font:800 14px Manrope,sans-serif;background:var(--ambar);color:var(--carvao);border:0;border-radius:999px;padding:8px 16px;cursor:pointer}
+
+  /* Topo */
+  .topo{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px}
+  .marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;text-decoration:none}
+  .marca i{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--osso);color:var(--carvao);font:800 13px/1 "Bricolage Grotesque";font-style:normal}
+  .topo .mono{color:var(--nevoa)}
+
+  /* Abertura */
+  .abre{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"titulo" "tela" "resumo";gap:32px;padding-top:28px;padding-bottom:56px;align-items:center}
+  .a-titulo{grid-area:titulo} .a-resumo{grid-area:resumo} .tela{grid-area:tela}
+  h1{font:800 clamp(46px,10vw,92px)/.93 "Bricolage Grotesque",sans-serif;text-transform:uppercase;letter-spacing:-.02em;text-wrap:balance}
+  .lead{font-size:19px;line-height:1.55;color:var(--osso2);margin:22px 0 0;max-width:34em}
+  .lead strong{color:var(--osso);font-weight:700}
+  .fatos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;max-width:560px}
+  .fatos div{padding:14px 16px;border-right:1px solid var(--linha)}
+  .fatos div:last-child{border-right:0}
+  .fatos b{display:block;font:800 26px/1.05 "Bricolage Grotesque";color:var(--osso)}
+  .fatos span{display:block;font-size:13.5px;line-height:1.35;color:var(--osso2);margin-top:4px}
+  .ir{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:var(--ambar);color:var(--carvao);font-weight:800;font-size:16px;border-radius:999px;padding:14px 22px;text-decoration:none;transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s}
+  .ir:hover{background:var(--ambar2);color:var(--carvao);transform:translateY(-1px)}
+  .tela{position:relative;justify-self:center;width:min(300px,78vw);aspect-ratio:9/16;border-radius:34px;padding:9px;background:#0B0C0E;border:1px solid var(--linha);box-shadow:0 30px 60px -20px rgba(0,0,0,.7),0 10px 24px -12px rgba(0,0,0,.6)}
+  .tela video{width:100%;height:100%;object-fit:cover;border-radius:26px;background:var(--carvao2)}
+  .som{position:absolute;right:20px;bottom:20px;display:flex;align-items:center;gap:8px;background:rgba(18,20,23,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--linha);border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px}
+  .som:hover{border-color:var(--osso2)}
+
+  /* Progresso */
+  .progresso{position:sticky;top:0;z-index:20;background:rgba(18,20,23,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+  .progresso .largura{display:flex;gap:8px;align-items:center;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:none}
+  .progresso .largura::-webkit-scrollbar{display:none}
+  .pp{flex:none;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--linha);border-radius:999px;padding:7px 14px 7px 7px;font-weight:700;font-size:14px;color:var(--osso2);text-decoration:none;white-space:nowrap}
+  .pp:hover{border-color:var(--osso2);color:var(--osso)}
+  .pp i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--carvao3);font:800 13px/1 "Bricolage Grotesque";font-style:normal;color:var(--osso)}
+  .pp.feito{color:var(--osso)} .pp.feito i{background:var(--ambar);color:var(--carvao)}
+  .progresso .conta{margin-left:auto;flex:none;color:var(--nevoa);font:500 12px "JetBrains Mono";padding-left:8px}
+
+  /* Passos */
+  .passo{border-top:1px solid var(--linha);padding-top:56px;padding-bottom:20px}
+  .passo:first-of-type{border-top:0}
+  .cab{display:flex;align-items:flex-end;gap:16px;margin-bottom:26px}
+  .cab .n{font:800 clamp(80px,14vw,128px)/.8 "Bricolage Grotesque";color:var(--ambar)}
+  h2{font:800 clamp(32px,5.4vw,52px)/.98 "Bricolage Grotesque",sans-serif;text-transform:uppercase;letter-spacing:-.01em;text-wrap:balance}
+  .corpo{display:grid;grid-template-columns:minmax(0,1fr);gap:30px}
+  .texto{min-width:0;max-width:640px}
+  h3{font:800 19px/1.3 Manrope;margin:28px 0 8px}
+  .texto > h3:first-child{margin-top:0}
+  .texto p{margin:0 0 14px;color:var(--osso2)}
+  .texto p strong,.texto li strong{color:var(--osso)}
+  .texto ul{margin:0 0 14px 20px;color:var(--osso2)} .texto li{margin:6px 0} .texto li::marker{color:var(--nevoa)}
+  .nota{display:flex;gap:12px;align-items:flex-start;background:var(--carvao2);border:1px solid var(--linha);border-radius:14px;padding:14px 16px;margin:18px 0;color:var(--osso)}
+  .nota svg{flex:none;margin-top:3px;color:var(--ambar)}
+  .terminei{display:inline-flex;align-items:center;gap:10px;margin-top:22px;border:1px solid var(--linha);border-radius:999px;padding:11px 18px;font-weight:800;font-size:15px;transition:background .15s,border-color .15s,color .15s}
+  .terminei:hover{border-color:var(--osso2)}
+  .terminei[aria-pressed="true"]{background:var(--ambar);border-color:var(--ambar);color:var(--carvao)}
+
+  /* Visuais: prints desenhados e clipes */
+  .visual{display:grid;gap:14px;align-content:start;min-width:0}
+  .print{background:#0E1013;border:1px solid var(--linha);border-radius:16px;overflow:hidden;box-shadow:0 24px 50px -24px rgba(0,0,0,.8),0 8px 18px -10px rgba(0,0,0,.6)}
+  .print .barra{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--linha);background:var(--carvao2)}
+  .print .barra .bolas{display:flex;gap:6px}
+  .print .barra .bolas i{width:10px;height:10px;border-radius:50%;background:var(--linha)}
+  .print .barra span{font:600 13px Manrope;color:var(--osso2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .print .barra .tag{margin-left:auto;font:500 10.5px "JetBrains Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--nevoa);border:1px solid var(--linha);border-radius:6px;padding:3px 6px;flex:none}
+  .print .dentro{padding:16px}
+  .legenda-print{font-size:13.5px;color:var(--nevoa);margin-top:-4px}
+  /* pasta */
+  .arvore{display:grid;gap:2px}
+  .arvore .l{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;font-weight:700;font-size:15px}
+  .arvore .l.raiz{background:var(--carvao3)}
+  .arvore .l.sub{margin-left:24px}
+  .arvore .l small{font-weight:600;font-size:13px;color:var(--nevoa)}
+  .arvore svg{color:var(--ambar)}
+  .arvore .l.sub svg{color:var(--osso2)}
+  /* conversa */
+  .chat{display:grid;gap:12px}
+  .chip-local{display:inline-flex;align-items:center;gap:8px;justify-self:start;border:1px solid var(--linha);border-radius:999px;padding:5px 11px 5px 8px;font-weight:700;font-size:13px;color:var(--osso2)}
+  .chip-local i{width:8px;height:8px;border-radius:50%;background:var(--verde)}
+  .msg{max-width:88%;border-radius:16px;padding:11px 14px;font-size:14.5px;line-height:1.5}
+  .msg.eu{justify-self:end;background:var(--osso);color:var(--carvao);border-bottom-right-radius:6px;font-weight:600}
+  .msg.ia{justify-self:start;background:var(--carvao3);color:var(--osso);border-bottom-left-radius:6px}
+  .msg.ia b{color:var(--ambar);font-weight:700}
+  .campo{display:flex;align-items:center;gap:10px;border:1px solid var(--linha);border-radius:14px;padding:10px 10px 10px 14px;color:var(--nevoa);font-size:14px}
+  .campo span{flex:1}
+  .campo i{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--ambar);color:var(--carvao)}
+  /* ferramentas */
+  .ferr{display:grid;gap:8px}
+  .ferr .f{display:grid;grid-template-columns:34px minmax(0,1fr) 24px;gap:12px;align-items:center;border:1px solid var(--linha);border-radius:12px;padding:10px 12px}
+  .ferr .f .ic{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--carvao3);font:800 14px "Bricolage Grotesque";color:var(--osso)}
+  .ferr .f b{display:block;font-size:15px}
+  .ferr .f small{display:block;font-size:13px;color:var(--nevoa);line-height:1.35}
+  .ferr .f .ok{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ambar);color:var(--carvao)}
+  .ferr .rod{display:flex;justify-content:space-between;font:500 12px "JetBrains Mono";color:var(--nevoa);padding:6px 2px 0}
+  .ferr .rod b{color:var(--ambar);font-weight:500}
+  /* folha de estilo */
+  .doc h5{font:800 13px/1 "JetBrains Mono";letter-spacing:.06em;color:var(--nevoa);margin:0 0 10px;text-transform:uppercase}
+  .cores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:18px}
+  .cores div{border-radius:10px;border:1px solid var(--linha);aspect-ratio:1/1;display:flex;align-items:flex-end;padding:7px;font:500 10.5px "JetBrains Mono"}
+  .fontes{display:grid;gap:6px}
+  .fontes div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid var(--linha);padding:6px 0}
+  .fontes small{font:500 11px "JetBrains Mono";color:var(--nevoa);flex:none}
+  /* storyboard */
+  .sb{display:grid;gap:6px}
+  .sb .c{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--linha);border-radius:12px;padding:9px 12px;font-size:14px}
+  .sb .c .t{font:500 12px "JetBrains Mono";color:var(--ambar)}
+  .sb .c b{display:block;font-size:14px;color:var(--osso)}
+  .sb .c small{display:block;font-size:12.5px;color:var(--nevoa);line-height:1.35}
+  .sb .c .tipo{font:500 10px "JetBrains Mono";letter-spacing:.06em;text-transform:uppercase;color:var(--osso2);border:1px solid var(--linha);border-radius:6px;padding:3px 6px}
+  .sb .acao{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;padding:10px 12px;border-radius:12px;background:var(--carvao3);font-size:13.5px;color:var(--osso2)}
+  .sb .acao span{display:inline-flex;gap:6px}
+  .sb .acao i{font-style:normal;font-weight:800;font-size:13px;border-radius:999px;padding:6px 11px;border:1px solid var(--linha);color:var(--osso)}
+  .sb .acao i.sim{background:var(--ambar);border-color:var(--ambar);color:var(--carvao)}
+  /* clipes */
+  .clipes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .clipes figure{display:grid;gap:6px}
+  .clipes .c{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:var(--carvao3);border:1px solid var(--linha)}
+  .clipes video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .clipes figcaption{font-size:12.5px;line-height:1.35;color:var(--nevoa)}
+
+  /* Prompts */
+  .prompt{background:var(--carvao2);border:1px solid var(--linha);border-radius:var(--raio);margin:16px 0;overflow:hidden}
+  .prompt header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px 10px 16px;border-bottom:1px solid var(--linha);color:var(--nevoa)}
+  .prompt pre{white-space:pre-wrap;word-wrap:break-word;font:500 14px/1.65 "JetBrains Mono",monospace;padding:16px;color:var(--osso)}
+  .prompt pre mark{background:none;color:var(--ambar)}
+  .prompt.longo pre{max-height:340px;overflow:auto}
+  .copiar{background:var(--ambar);color:var(--carvao);border-radius:999px;padding:7px 14px;font-weight:800;font-size:14px;display:inline-flex;gap:6px;align-items:center;flex:none}
   .copiar.ok{background:var(--osso)}
-  .aviso{border-left:3px solid var(--ambar);padding:4px 0 4px 14px;color:var(--osso);margin:18px 0}
-  .nevoa{color:var(--nevoa)}
-  table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 14px}
-  td{padding:8px 6px;border-bottom:1px solid var(--linha);vertical-align:top}
-  .cor{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid var(--linha)}
-  footer{border-top:1px solid var(--linha);margin-top:48px;padding-top:24px;color:var(--nevoa);font-size:15px}
-  @media (min-width:700px){ h1{font-size:60px} main{padding-top:64px} }
+
+  /* Abas do passo 3 */
+  .abas{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 16px}
+  .aba{border:1px solid var(--linha);border-radius:999px;padding:9px 15px;font-weight:800;font-size:14px;color:var(--osso2)}
+  .aba:hover{border-color:var(--osso2);color:var(--osso)}
+  .aba[aria-selected="true"]{background:var(--osso);border-color:var(--osso);color:var(--carvao)}
+  .painel-aba[hidden]{display:none}
+
+  /* Problemas comuns */
+  .faq{margin-top:26px;border-top:1px solid var(--linha)}
+  .faq details{border-bottom:1px solid var(--linha)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font:800 18px/1.35 Manrope}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary svg{flex:none;transition:transform .2s;color:var(--nevoa)}
+  .faq details[open] summary svg{transform:rotate(45deg);color:var(--ambar)}
+  .faq details p{color:var(--osso2);padding:0 0 18px;max-width:62ch}
+  .sec{border-top:1px solid var(--linha);padding-top:56px;margin-top:20px}
+  .sub{color:var(--osso2);margin:12px 0 0;max-width:40em}
+  .proximo{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:center;background:var(--carvao2);border:1px solid var(--linha);border-radius:24px;padding:22px;margin-top:56px}
+  .proximo .fita{display:flex;gap:8px}
+  .proximo .fita img{width:64px;aspect-ratio:9/16;object-fit:cover;border-radius:10px;border:1px solid var(--linha)}
+  .proximo h2{font-size:clamp(28px,4.4vw,40px)}
+  .proximo p{color:var(--osso2);margin-top:8px}
+
+  footer{border-top:1px solid var(--linha);margin-top:56px;padding-top:28px;padding-bottom:56px;color:var(--nevoa);font-size:15px;display:grid;gap:10px}
+  footer strong{color:var(--osso)}
+
+  @media (min-width:720px){
+    .proximo{grid-template-columns:auto minmax(0,1fr) auto;padding:26px 30px}
+  }
+  @media (min-width:1000px){
+    .abre{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);grid-template-areas:"titulo tela" "resumo tela";gap:28px 56px;align-items:start;padding-top:44px;padding-bottom:72px}
+    .tela{width:320px}
+    .corpo{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px}
+    .visual{position:sticky;top:84px}
+  }
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important;scroll-behavior:auto!important} }
 </style>
 </head>
 <body>
-<main>
 
-  <h1>Edite vídeo com o <em>Claude</em></h1>
-  <p class="lead">O fluxo completo do vídeo, o mesmo que eu uso nos meus. São 4 passos: você monta uma vez e depois só grava, pede e revisa.</p>
+<div class="largura topo">
+  <a class="marca" href="https://www.instagram.com/theyllonrb/" target="_blank" rel="noopener"><i>TB</i>Theyllon Bonfim</a>
+  <span class="mono">@theyllonrb</span>
+</div>
 
-  <div class="cartao">
-    <h2 class="menor">O que você precisa</h2>
-    <ul>
-      <li>Um computador com Windows ou Mac. Celular não serve para este fluxo.</li>
-      <li>Uma assinatura do Claude que inclua o Claude Code. O plano Pro já inclui.</li>
-      <li>Cerca de 1 hora para montar tudo na primeira vez.</li>
-    </ul>
-    <p class="nevoa" style="margin:0">As 4 ferramentas do passo 2 são gratuitas.</p>
+<header class="largura abre">
+  <div class="a-titulo">
+    <h1>Edite vídeo com o <em class="s">Claude</em></h1>
+    <p class="lead">O fluxo completo do vídeo, o mesmo que eu uso nos meus. <strong>Você monta uma vez e depois só grava, pede e revisa.</strong> Os prompts estão prontos para copiar, e dá para marcar cada passo conforme termina.</p>
   </div>
+  <div class="a-resumo">
+    <div class="fatos">
+      <div><b>~1 h</b><span>para montar na primeira vez</span></div>
+      <div><b>4</b><span>ferramentas, todas grátis</span></div>
+      <div><b>Pro</b><span>o plano do Claude já inclui</span></div>
+    </div>
+    <p class="sub" style="margin-top:16px">Você vai precisar de um computador com Windows ou Mac. Celular não serve para este fluxo.</p>
+    <a class="ir" href="#passo-1">Começar pelo passo 1
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </div>
+  <div class="tela">
+    <video id="reel" src="clipes/reel.mp4" poster="clipes/reel.webp" muted loop playsinline preload="metadata" aria-label="O vídeo Como montar seu editor de vídeo com IA"></video>
+    <button class="som" id="som" type="button" aria-pressed="false">
+      <svg id="somIco" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+      <span>Ligar o som</span>
+    </button>
+  </div>
+</header>
+
+<nav class="progresso" aria-label="Passos">
+  <div class="largura">
+    <a class="pp" href="#passo-1" data-p="1"><i>1</i>Ambiente</a>
+    <a class="pp" href="#passo-2" data-p="2"><i>2</i>Ferramentas</a>
+    <a class="pp" href="#passo-3" data-p="3"><i>3</i>Estilo</a>
+    <a class="pp" href="#passo-4" data-p="4"><i>4</i>Grava e edita</a>
+    <span class="conta" id="conta">0 de 4 feitos</span>
+  </div>
+</nav>
+
+<main class="largura">
 
   <!-- PASSO 1 -->
-  <section class="sec">
-    <div class="passo"><span class="n">1</span><span class="rotulo">Passo</span></div>
-    <h2>Monta o <em>ambiente</em></h2>
+  <section class="passo" id="passo-1">
+    <div class="cab"><span class="n">1</span><h2>Monta o <em class="s">ambiente</em></h2></div>
+    <div class="corpo">
+      <div class="texto">
+        <h3>Baixe o Claude no computador</h3>
+        <p>Baixe o aplicativo do Claude em <a href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a> e entre com a sua conta. <strong>Use o aplicativo, não o site:</strong> só o aplicativo consegue mexer nos arquivos do seu computador.</p>
 
-    <h3>Baixe o Claude Code no computador</h3>
-    <p>Baixe o aplicativo do Claude para computador em <a href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a> e entre com a sua conta. Use o aplicativo, não a versão do navegador: só o aplicativo consegue mexer nos arquivos do seu computador.</p>
+        <h3>Crie a pasta do editor</h3>
+        <p>Em qualquer lugar do computador, crie uma pasta chamada <strong>Editor de vídeo com IA</strong> e, dentro dela, três subpastas: <strong>Vídeo bruto</strong>, <strong>Referências</strong> e <strong>Vídeo pronto</strong>. Fica como no desenho da pasta, aqui nesta etapa.</p>
 
-    <h3>Crie a pasta do editor</h3>
-    <p>Em qualquer lugar do computador, crie uma pasta chamada <strong>Editor de vídeo com IA</strong> e, dentro dela, três subpastas:</p>
-    <div class="cartao pasta">
-      Editor de vídeo com IA/<br>
-      &nbsp;&nbsp;Vídeo bruto/ &nbsp;<span>← o que você gravou</span><br>
-      &nbsp;&nbsp;Referências/ &nbsp;<span>← vídeos que inspiram o estilo</span><br>
-      &nbsp;&nbsp;Vídeo pronto/ <span>← onde o vídeo editado aparece</span>
+        <h3>Ligue o Claude Code à pasta</h3>
+        <p>No aplicativo, abra uma <strong>conversa nova no Claude Code</strong>, escolha a opção <strong>Local</strong> e selecione a pasta <strong>Editor de vídeo com IA</strong>. Pronto: agora ele enxerga tudo o que está lá dentro.</p>
+        <p>Para conferir, pergunte: <em>"O que tem nesta pasta?"</em>. Se ele listar as três subpastas, deu certo.</p>
+
+        <div class="nota"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg><span>Sempre que for editar, abra a conversa nessa mesma pasta. É ela que guarda o seu estilo e os seus vídeos.</span></div>
+        <button class="terminei" type="button" data-p="1" aria-pressed="false"></button>
+      </div>
+
+      <div class="visual">
+        <div class="print" role="img" aria-label="Desenho da pasta Editor de vídeo com IA com as três subpastas">
+          <div class="barra"><span class="bolas"><i></i><i></i><i></i></span><span>Área de trabalho</span><span class="tag">ilustração</span></div>
+          <div class="dentro arvore">
+            <div class="l raiz"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4l2 2.5h7A2.5 2.5 0 0 1 21 9v8.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>Editor de vídeo com IA<small></small></div>
+            <div class="l sub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4l2 2.5h7A2.5 2.5 0 0 1 21 9v8.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>Vídeo bruto<small>o que você gravou</small></div>
+            <div class="l sub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4l2 2.5h7A2.5 2.5 0 0 1 21 9v8.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>Referências<small>vídeos que inspiram</small></div>
+            <div class="l sub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4l2 2.5h7A2.5 2.5 0 0 1 21 9v8.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>Vídeo pronto<small>onde o editado aparece</small></div>
+          </div>
+        </div>
+        <div class="print" role="img" aria-label="Desenho de uma conversa no Claude Code ligada à pasta">
+          <div class="barra"><span class="bolas"><i></i><i></i><i></i></span><span>Claude Code</span><span class="tag">ilustração</span></div>
+          <div class="dentro chat">
+            <span class="chip-local"><i></i>Local · Editor de vídeo com IA</span>
+            <div class="msg eu">O que tem nesta pasta?</div>
+            <div class="msg ia">Encontrei 3 pastas: <b>Vídeo bruto</b>, <b>Referências</b> e <b>Vídeo pronto</b>. Estão vazias por enquanto. Quer começar instalando as ferramentas?</div>
+          </div>
+        </div>
+        <div class="clipes">
+          <figure><div class="c"><video muted loop playsinline preload="none" poster="../efeitos/clipes/cursor-pasta.webp" data-src="../efeitos/clipes/cursor-pasta.mp4"></video></div><figcaption>Criar a pasta</figcaption></figure>
+          <figure><div class="c"><video muted loop playsinline preload="none" poster="clipes/nova-conversa.webp" data-src="clipes/nova-conversa.mp4"></video></div><figcaption>Conversa nova</figcaption></figure>
+          <figure><div class="c"><video muted loop playsinline preload="none" poster="clipes/local.webp" data-src="clipes/local.mp4"></video></div><figcaption>Escolher "Local"</figcaption></figure>
+        </div>
+      </div>
     </div>
-
-    <h3>Ligue o Claude Code à pasta</h3>
-    <p>No aplicativo, abra uma <strong>conversa nova no Claude Code</strong>, escolha a opção <strong>Local</strong> e selecione a pasta <strong>Editor de vídeo com IA</strong>. Pronto: agora ele enxerga todos os arquivos que estão ali.</p>
-    <p class="aviso">Sempre que for editar, abra a conversa nessa mesma pasta.</p>
   </section>
 
   <!-- PASSO 2 -->
-  <section class="sec">
-    <div class="passo"><span class="n">2</span><span class="rotulo">Passo</span></div>
-    <h2>Instala as <em>ferramentas</em></h2>
-    <p>O Claude sozinho não edita vídeo: ele precisa de ferramentas. São estas 4, todas gratuitas:</p>
-    <div class="ferr">
-      <div><b>HyperFrames</b><small>Faz as animações: títulos, listas, cartões e números que aparecem na tela. · <a href="https://hyperframes.heygen.com" target="_blank" rel="noopener">hyperframes.heygen.com</a></small></div>
-      <div><b>FFmpeg</b><small>Corta, junta e exporta o vídeo e o áudio. · <a href="https://ffmpeg.org" target="_blank" rel="noopener">ffmpeg.org</a></small></div>
-      <div><b>Whisper</b><small>Escuta a sua fala e escreve palavra por palavra: é daqui que sai a legenda. · <a href="https://github.com/openai/whisper" target="_blank" rel="noopener">github.com/openai/whisper</a></small></div>
-      <div><b>yt-dlp</b><small>Baixa os vídeos de referência a partir do link. · <a href="https://github.com/yt-dlp/yt-dlp" target="_blank" rel="noopener">github.com/yt-dlp/yt-dlp</a></small></div>
-    </div>
-    <p>Você não precisa instalar nada à mão. Cole este prompt na conversa e o Claude faz a instalação:</p>
-
-    <div class="prompt">
-      <header><span class="rotulo">Prompt 1 · instalar</span><button class="copiar">Copiar</button></header>
+  <section class="passo" id="passo-2">
+    <div class="cab"><span class="n">2</span><h2>Instala as <em class="s">ferramentas</em></h2></div>
+    <div class="corpo">
+      <div class="texto">
+        <p>O Claude sozinho não edita vídeo: ele precisa de ferramentas. São estas quatro, todas gratuitas:</p>
+        <ul>
+          <li><strong>HyperFrames</strong> faz as animações: títulos, listas, cartões e números. <a href="https://hyperframes.heygen.com" target="_blank" rel="noopener">hyperframes.heygen.com</a></li>
+          <li><strong>FFmpeg</strong> corta, junta e exporta o vídeo e o áudio. <a href="https://ffmpeg.org" target="_blank" rel="noopener">ffmpeg.org</a></li>
+          <li><strong>Whisper</strong> escuta a sua fala e escreve palavra por palavra; é daqui que sai a legenda. <a href="https://github.com/openai/whisper" target="_blank" rel="noopener">github.com/openai/whisper</a></li>
+          <li><strong>yt-dlp</strong> baixa os vídeos de referência a partir do link. <a href="https://github.com/yt-dlp/yt-dlp" target="_blank" rel="noopener">github.com/yt-dlp/yt-dlp</a></li>
+        </ul>
+        <p>Você não instala nada à mão. Cole este prompt na conversa e o Claude faz tudo:</p>
+        <div class="prompt">
+          <header><span class="mono">Prompt 1 · instalar</span><button class="copiar" type="button">Copiar</button></header>
 <pre>Quero montar um editor de vídeo com IA nesta pasta.
 
 Instale no meu computador estas 4 ferramentas: HyperFrames, FFmpeg, Whisper e yt-dlp.
@@ -115,20 +311,48 @@ Antes de começar, veja qual é o meu sistema e me diga o que mais vai precisar 
 Depois teste cada uma de verdade: gere um vídeo de 3 segundos com o HyperFrames e transcreva um áudio curto em português com o Whisper (use o modelo small ou medium, que acertam melhor o português).
 
 No fim, me diga o que funcionou e o que faltou. Explique tudo em português simples, sem termos técnicos.</pre>
+        </div>
+        <div class="nota"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg><span>Ele vai pedir permissão para instalar e rodar comandos. É normal: leia o que ele quer fazer e aprove.</span></div>
+        <button class="terminei" type="button" data-p="2" aria-pressed="false"></button>
+      </div>
+
+      <div class="visual">
+        <div class="print" role="img" aria-label="Desenho da lista de ferramentas instaladas, 4 de 4">
+          <div class="barra"><span class="bolas"><i></i><i></i><i></i></span><span>Resultado da instalação</span><span class="tag">ilustração</span></div>
+          <div class="dentro ferr">
+            <div class="f"><span class="ic">H</span><span><b>HyperFrames</b><small>vídeo de teste de 3 s gerado</small></span><span class="ok"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></div>
+            <div class="f"><span class="ic">F</span><span><b>FFmpeg</b><small>corta e exporta</small></span><span class="ok"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></div>
+            <div class="f"><span class="ic">W</span><span><b>Whisper</b><small>áudio em português transcrito</small></span><span class="ok"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></div>
+            <div class="f"><span class="ic">Y</span><span><b>yt-dlp</b><small>pronto para baixar referências</small></span><span class="ok"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></div>
+            <div class="rod"><span>ferramentas</span><b>4/4 funcionando</b></div>
+          </div>
+        </div>
+        <div class="clipes">
+          <figure><div class="c"><video muted loop playsinline preload="none" poster="../efeitos/clipes/lista-marcada.webp" data-src="../efeitos/clipes/lista-marcada.mp4"></video></div><figcaption>As 4 ferramentas</figcaption></figure>
+          <figure><div class="c"><video muted loop playsinline preload="none" poster="../efeitos/clipes/janela-prompt.webp" data-src="../efeitos/clipes/janela-prompt.mp4"></video></div><figcaption>Colar o prompt 1</figcaption></figure>
+          <figure><div class="c"><video muted loop playsinline preload="none" poster="clipes/orbita.webp" data-src="clipes/orbita.mp4"></video></div><figcaption>O Claude ligado à pasta</figcaption></figure>
+        </div>
+      </div>
     </div>
-    <p class="nevoa">Se ele pedir permissão para instalar alguma coisa, é normal: leia e aprove.</p>
   </section>
 
   <!-- PASSO 3 -->
-  <section class="sec">
-    <div class="passo"><span class="n">3</span><span class="rotulo">Passo</span></div>
-    <h2>Trava o seu <em>estilo</em></h2>
-    <p>É aqui que o vídeo deixa de ter cara de "feito por IA". O Claude monta uma <strong>Folha de estilo</strong>: um arquivo com as regras de cor, fonte, legenda, corte, zoom e som que ele segue em toda edição. Escolha um dos três caminhos.</p>
+  <section class="passo" id="passo-3">
+    <div class="cab"><span class="n">3</span><h2>Trava o seu <em class="s">estilo</em></h2></div>
+    <div class="corpo">
+      <div class="texto">
+        <p>É aqui que o vídeo deixa de ter cara de "feito por IA". O Claude monta uma <strong>Folha de estilo</strong>: um arquivo com as regras de cor, fonte, legenda, corte, zoom e som que ele segue em toda edição. Escolha um dos três caminhos:</p>
 
-    <h3>Caminho A: aprender com um criador que você gosta</h3>
-    <p>Separe de 3 a 5 links de vídeos dele e use este prompt:</p>
-    <div class="prompt">
-      <header><span class="rotulo">Prompt 2 · estilo</span><button class="copiar">Copiar</button></header>
+        <div class="abas" role="tablist" aria-label="Caminhos para a folha de estilo">
+          <button class="aba" role="tab" type="button" id="aba-a" aria-controls="cam-a" aria-selected="true">A · Aprender com um criador</button>
+          <button class="aba" role="tab" type="button" id="aba-b" aria-controls="cam-b" aria-selected="false">B · O seu estilo</button>
+          <button class="aba" role="tab" type="button" id="aba-c" aria-controls="cam-c" aria-selected="false">C · O meu estilo</button>
+        </div>
+
+        <div class="painel-aba" id="cam-a" role="tabpanel" aria-labelledby="aba-a">
+          <p>Separe de 3 a 5 links de vídeos de um criador cuja edição você gosta e use este prompt:</p>
+          <div class="prompt">
+            <header><span class="mono">Prompt 2 · estilo</span><button class="copiar" type="button">Copiar</button></header>
 <pre>Estes são vídeos de um criador cujo estilo de edição eu gosto:
 [cole aqui de 3 a 5 links]
 
@@ -139,15 +363,27 @@ Depois crie o arquivo Folha de estilo.md com: formato, cores (com o código de c
 Aprenda o método, não copie: a identidade (cores, fontes, jeito da legenda) tem que ser minha, diferente da dele.
 
 Me mostre a folha antes de salvar e pergunte o que eu quero mudar.</pre>
-    </div>
+          </div>
+        </div>
 
-    <h3>Caminho B: usar o seu próprio estilo</h3>
-    <p>Coloque de 3 a 5 vídeos seus que você gosta na pasta <strong>Referências</strong> e use o mesmo prompt, trocando a primeira linha por: <em>"Na pasta Referências estão vídeos meus. Quero manter este estilo."</em></p>
+        <div class="painel-aba" id="cam-b" role="tabpanel" aria-labelledby="aba-b" hidden>
+          <p>Coloque de 3 a 5 vídeos seus de que você gosta na pasta <strong>Referências</strong> e use este prompt:</p>
+          <div class="prompt">
+            <header><span class="mono">Prompt 2 · meu estilo</span><button class="copiar" type="button">Copiar</button></header>
+<pre>Na pasta Referências estão vídeos meus. Quero manter este estilo.
 
-    <h3>Caminho C: usar o meu estilo de ponto de partida</h3>
-    <p>Esta é a folha de estilo que eu uso nos meus vídeos. Copie, cole na conversa e peça: <em>"Salve isto como Folha de estilo.md. Depois me pergunte o que eu quero mudar para ficar com a minha cara."</em></p>
-    <div class="prompt">
-      <header><span class="rotulo">Minha folha de estilo</span><button class="copiar">Copiar</button></header>
+Assista quadro a quadro e ouça o áudio.
+
+Depois crie o arquivo Folha de estilo.md com: formato, cores (com o código de cada uma), fontes, legenda, ritmo dos cortes, zoom, animações, música e efeitos sonoros.
+
+Me mostre a folha antes de salvar e pergunte o que eu quero mudar.</pre>
+          </div>
+        </div>
+
+        <div class="painel-aba" id="cam-c" role="tabpanel" aria-labelledby="aba-c" hidden>
+          <p>Esta é a folha de estilo que eu uso nos meus vídeos. Copie, cole na conversa e peça: <em>"Salve isto como Folha de estilo.md. Depois me pergunte o que eu quero mudar para ficar com a minha cara."</em></p>
+          <div class="prompt longo">
+            <header><span class="mono">Minha folha de estilo</span><button class="copiar" type="button">Copiar</button></header>
 <pre># Folha de estilo
 
 ## Formato
@@ -197,24 +433,55 @@ Me mostre a folha antes de salvar e pergunte o que eu quero mudar.</pre>
 - Música instrumental bem abaixo da voz.
 - Efeito sonoro em cada animação que entra, no máximo um a cada 3 segundos.
 - Voz limpa, sem eco.</pre>
+          </div>
+        </div>
+        <button class="terminei" type="button" data-p="3" aria-pressed="false"></button>
+      </div>
+
+      <div class="visual">
+        <div class="print" role="img" aria-label="Desenho da Folha de estilo com as quatro cores e as quatro fontes">
+          <div class="barra"><span class="bolas"><i></i><i></i><i></i></span><span>Folha de estilo.md</span><span class="tag">exemplo real</span></div>
+          <div class="dentro doc">
+            <h5>Cores</h5>
+            <div class="cores">
+              <div style="background:#121417;color:#F2EEE6">#121417</div>
+              <div style="background:#F2EEE6;color:#121417">#F2EEE6</div>
+              <div style="background:#FFB020;color:#121417">#FFB020</div>
+              <div style="background:#8A8F98;color:#121417">#8A8F98</div>
+            </div>
+            <h5>Fontes</h5>
+            <div class="fontes">
+              <div><span style="font:800 22px/1 'Bricolage Grotesque';text-transform:uppercase">Título forte</span><small>Bricolage</small></div>
+              <div><span style="font:italic 400 26px/1 'Instrument Serif';color:#FFB020">ênfase</span><small>Instrument Serif</small></div>
+              <div><span style="font:800 17px/1.2 Manrope">legenda da fala</span><small>Manrope</small></div>
+              <div><span style="font:500 12px/1 'JetBrains Mono';letter-spacing:.12em;text-transform:uppercase;color:var(--nevoa)">rótulo · 01/04</span><small>JetBrains Mono</small></div>
+            </div>
+          </div>
+        </div>
+        <div class="clipes">
+          <figure><div class="c"><video muted loop playsinline preload="none" poster="../efeitos/clipes/conta-gotas.webp" data-src="../efeitos/clipes/conta-gotas.mp4"></video></div><figcaption>As cores tiradas da referência</figcaption></figure>
+          <figure><div class="c"><video muted loop playsinline preload="none" poster="clipes/folha.webp" data-src="clipes/folha.mp4"></video></div><figcaption>A folha pronta</figcaption></figure>
+          <figure><div class="c"><video muted loop playsinline preload="none" poster="../efeitos/clipes/legenda-cresce.webp" data-src="../efeitos/clipes/legenda-cresce.mp4"></video></div><figcaption>A regra da legenda em ação</figcaption></figure>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- PASSO 4 -->
-  <section class="sec">
-    <div class="passo"><span class="n">4</span><span class="rotulo">Passo</span></div>
-    <h2>Grava e <em>edita</em></h2>
+  <section class="passo" id="passo-4">
+    <div class="cab"><span class="n">4</span><h2>Grava e <em class="s">edita</em></h2></div>
+    <div class="corpo">
+      <div class="texto">
+        <h3>Grave do seu jeito</h3>
+        <ul>
+          <li>Celular em pé (vertical), luz de frente, fale perto do celular.</li>
+          <li>Errou? Faça uma pausa e repita a frase inteira. O Claude corta o take ruim.</li>
+          <li>Passe o vídeo para a pasta <strong>Vídeo bruto</strong>.</li>
+        </ul>
 
-    <h3>Grave do seu jeito</h3>
-    <ul>
-      <li>Celular em pé (vertical), luz de frente, fale perto do celular.</li>
-      <li>Errou? Faça uma pausa e repita a frase inteira. O Claude corta o take ruim.</li>
-      <li>Passe o vídeo para a pasta <strong>Vídeo bruto</strong>.</li>
-    </ul>
-
-    <h3>Peça a edição</h3>
-    <div class="prompt">
-      <header><span class="rotulo">Prompt 3 · editar</span><button class="copiar">Copiar</button></header>
+        <h3>Peça a edição</h3>
+        <div class="prompt">
+          <header><span class="mono">Prompt 3 · editar</span><button class="copiar" type="button">Copiar</button></header>
 <pre>Edite o vídeo que está na pasta Vídeo bruto seguindo a Folha de estilo.md.
 
 1. Transcreva a minha fala com o Whisper e corte pausas, erros e frases repetidas (fique com a última vez que eu falei).
@@ -224,52 +491,174 @@ Me mostre a folha antes de salvar e pergunte o que eu quero mudar.</pre>
 3. Com o storyboard aprovado, faça as animações com o HyperFrames, a legenda palavra por palavra e os efeitos sonoros.
 
 4. Salve o vídeo final na pasta Vídeo pronto, em 1080×1920, e me diga o que eu devo conferir.</pre>
+        </div>
+        <div class="nota"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg><span><strong>O storyboard é a parte mais importante.</strong> Mudar uma cena no papel é rápido; mudar depois do vídeo pronto custa muito mais tempo e uso do plano.</span></div>
+
+        <h3>Revise como faria com um editor de verdade</h3>
+        <p>Não gostou de alguma coisa? Peça na mesma conversa. Quanto mais exato o pedido (o tempo, o que muda), melhor o resultado:</p>
+        <ul>
+          <li>"A legenda está adiantada. Sincroniza com a minha fala."</li>
+          <li>"Entre 0:14 e 0:20, coloca uma lista com os 3 itens que eu falo."</li>
+          <li>"O título está cobrindo o meu rosto. Sobe ele."</li>
+          <li>"Tira o efeito sonoro do começo e deixa a música mais baixa."</li>
+        </ul>
+        <button class="terminei" type="button" data-p="4" aria-pressed="false"></button>
+      </div>
+
+      <div class="visual">
+        <div class="print" role="img" aria-label="Desenho de um storyboard com quatro cenas esperando aprovação">
+          <div class="barra"><span class="bolas"><i></i><i></i><i></i></span><span>Storyboard</span><span class="tag">ilustração</span></div>
+          <div class="dentro sb">
+            <div class="c"><span class="t">0:00</span><span><b>"Tem muita gente editando vídeo…"</b><small>título do gancho já no quadro 0</small></span><span class="tipo">rosto</span></div>
+            <div class="c"><span class="t">0:09</span><span><b>"Cada prompt, cada recurso"</b><small>palavra gigante PROMPT, depois RECURSO</small></span><span class="tipo">tela cheia</span></div>
+            <div class="c"><span class="t">0:14</span><span><b>"Passo 1: baixa o Claude Code"</b><small>número 1 gigante + logo</small></span><span class="tipo">tela cheia</span></div>
+            <div class="c"><span class="t">0:19</span><span><b>"Cria uma pasta…"</b><small>cursor cria a pasta e as 3 subpastas</small></span><span class="tipo">rosto</span></div>
+            <div class="acao">Aguardando a sua aprovação<span><i>Mudar</i><i class="sim">Aprovar</i></span></div>
+          </div>
+        </div>
+        <div class="print" role="img" aria-label="Desenho de um pedido de ajuste e a resposta do Claude">
+          <div class="barra"><span class="bolas"><i></i><i></i><i></i></span><span>Revisão</span><span class="tag">ilustração</span></div>
+          <div class="dentro chat">
+            <div class="msg eu">O título está cobrindo o meu rosto. Sobe ele.</div>
+            <div class="msg ia">Subi o título para o terço de cima e renderizei de novo. Confira entre <b>0:02</b> e <b>0:05</b>: o seu rosto agora fica livre.</div>
+            <div class="campo"><span>Peça outro ajuste…</span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i></div>
+          </div>
+        </div>
+        <div class="clipes">
+          <figure><div class="c"><video muted loop playsinline preload="none" poster="clipes/storyboard.webp" data-src="clipes/storyboard.mp4"></video></div><figcaption>O storyboard</figcaption></figure>
+          <figure><div class="c"><video muted loop playsinline preload="none" poster="../efeitos/clipes/timeline.webp" data-src="../efeitos/clipes/timeline.mp4"></video></div><figcaption>Os cortes e a legenda</figcaption></figure>
+          <figure><div class="c"><video muted loop playsinline preload="none" poster="clipes/ajuste.webp" data-src="clipes/ajuste.mp4"></video></div><figcaption>Pedir um ajuste</figcaption></figure>
+        </div>
+      </div>
     </div>
-    <p class="aviso">O storyboard é a parte mais importante. Mudar uma cena no papel é rápido; mudar depois do vídeo pronto custa muito mais tempo e uso do plano.</p>
-
-    <h3>Revise como faria com um editor de verdade</h3>
-    <p>Não gostou de alguma coisa? É só pedir na mesma conversa. Exemplos que funcionam:</p>
-    <ul>
-      <li>"A legenda está adiantada. Sincroniza com a minha fala."</li>
-      <li>"Entre 0:14 e 0:20, coloca uma lista com os 3 itens que eu falo."</li>
-      <li>"O título está cobrindo o meu rosto. Sobe ele."</li>
-      <li>"Tira o efeito sonoro do começo e deixa a música mais baixa."</li>
-    </ul>
-    <p>Quanto mais exato o pedido (o tempo, o que muda), melhor o resultado.</p>
   </section>
 
-  <section class="sec">
-    <h2>Antes de começar: três <em>avisos</em></h2>
-    <ul>
-      <li><strong>Edição gasta bastante do plano.</strong> Um vídeo com muitas animações pode chegar ao limite de uso do Claude. Se chegar, espere liberar e peça para ele continuar de onde parou.</li>
-      <li><strong>A primeira edição demora mais.</strong> Ele está aprendendo o seu estilo. Da terceira em diante, fica bem mais rápido.</li>
-      <li><strong>Referência é para aprender, não para copiar.</strong> Não use trechos de vídeos de outras pessoas no seu.</li>
-    </ul>
+  <!-- Problemas comuns -->
+  <section class="sec" aria-labelledby="t-faq">
+    <h2 id="t-faq">Deu <em class="s">problema</em>?</h2>
+    <p class="sub">As dúvidas que mais aparecem quando alguém monta pela primeira vez.</p>
+    <div class="faq">
+      <details><summary>Bateu o limite de uso do Claude no meio da edição<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>Acontece: um vídeo com muitas animações gasta bastante. Espere o limite liberar, volte à mesma conversa e escreva "continue de onde parou". Ele retoma sem refazer o que já fez. Aprovar o storyboard antes de animar evita gastar com refação.</p></details>
+      <details><summary>Ele pediu permissão para rodar um comando<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>É assim que ele instala e edita. Leia o que ele quer fazer: instalar uma ferramenta, criar arquivos na pasta do editor e gerar vídeo são normais. Se aparecer algo fora da pasta do editor que você não entendeu, pergunte "para que serve isso?" antes de aprovar.</p></details>
+      <details><summary>A legenda está errando palavras<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>Peça para transcrever com o modelo medium do Whisper, que acerta mais o português. Para nomes de marcas e gírias, mande a lista: "na legenda, escreva sempre Claude Code, HyperFrames e CapCut assim".</p></details>
+      <details><summary>A transcrição está demorando muito<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>Sem placa de vídeo, o Whisper roda no processador e fica mais lento. Use o modelo small para vídeos longos e grave em trechos curtos. Deixe rodando: só a primeira vez é mais lenta, porque ele baixa o modelo.</p></details>
+      <details><summary>O vídeo ficou com cara de "feito por IA"<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>Quase sempre falta a folha de estilo (passo 3) ou ela está genérica. Coloque referências de vídeos de que você gosta, peça mudanças cena por cena no storyboard e evite pedir "deixa bonito": diga exatamente o que entra e em qual fala.</p></details>
+    </div>
   </section>
 
-  <footer>
-    Fluxo do vídeo "Como montar seu editor de vídeo com IA", de <strong style="color:var(--osso)">@theyllonrb</strong>. Dúvida? Me chama no direct.
-  </footer>
+  <div class="proximo">
+    <div class="fita" aria-hidden="true">
+      <img src="../efeitos/clipes/texto-orbita.webp" alt="" loading="lazy">
+      <img src="../efeitos/clipes/manga.webp" alt="" loading="lazy">
+      <img src="../efeitos/clipes/nota-dinheiro.webp" alt="" loading="lazy">
+    </div>
+    <div>
+      <h2>Agora, os <em class="s">efeitos</em></h2>
+      <p>Com o editor montado, escolha entre 47 efeitos com o prompt pronto para colar: texto em órbita, mangá, nota de dinheiro e muito mais.</p>
+    </div>
+    <a class="ir" style="margin-top:0" href="../efeitos/">Ver os 47 efeitos
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
 </main>
+
+<footer class="largura">
+  <span>Fluxo do vídeo "Como montar seu editor de vídeo com IA". Os desenhos marcados como ilustração mostram o caminho e podem ser diferentes da tela do seu aplicativo.</span>
+  <span>Dúvida? Me chama no direct: <strong>@theyllonrb</strong>.</span>
+</footer>
+
 <script>
-  // Botão "Copiar" de cada prompt
+(function () {
+  var semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ico = { ok: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>' };
+
+  /* Copiar os prompts */
   document.querySelectorAll('.prompt').forEach(function (bloco) {
-    var botao = bloco.querySelector('.copiar');
-    var texto = bloco.querySelector('pre').innerText;
-    botao.addEventListener('click', function () {
-      var feito = function () {
-        botao.textContent = 'Copiado ✓'; botao.classList.add('ok');
-        setTimeout(function () { botao.textContent = 'Copiar'; botao.classList.remove('ok'); }, 1800);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(texto).then(feito);
-      } else {
-        var area = document.createElement('textarea');
-        area.value = texto; document.body.appendChild(area); area.select();
-        document.execCommand('copy'); area.remove(); feito();
+    var b = bloco.querySelector('.copiar'), pre = bloco.querySelector('pre');
+    pre.innerHTML = pre.innerHTML.replace(/\[([^\]]+)\]/g, '<mark>[$1]</mark>');
+    b.addEventListener('click', function () {
+      var texto = pre.innerText;
+      var feito = function () { b.innerHTML = ico.ok + ' Copiado'; b.classList.add('ok'); setTimeout(function () { b.textContent = 'Copiar'; b.classList.remove('ok'); }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(feito, reserva); else reserva();
+      function reserva() { var a = document.createElement('textarea'); a.value = texto; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} a.remove(); feito(); }
+    });
+  });
+
+  /* Abas do passo 3 */
+  var abas = document.querySelectorAll('.aba');
+  abas.forEach(function (aba, i) {
+    aba.addEventListener('click', function () { escolher(aba); });
+    aba.addEventListener('keydown', function (ev) {
+      var d = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+      var prox = abas[(i + d + abas.length) % abas.length]; prox.focus(); escolher(prox);
+    });
+  });
+  function escolher(aba) {
+    abas.forEach(function (a) {
+      var sim = a === aba; a.setAttribute('aria-selected', String(sim)); a.tabIndex = sim ? 0 : -1;
+      document.getElementById(a.getAttribute('aria-controls')).hidden = !sim;
+    });
+  }
+  escolher(abas[0]);
+
+  /* Progresso, guardado no aparelho */
+  var feitos = [];
+  try { feitos = JSON.parse(localStorage.getItem('claude-passos') || '[]'); } catch (e) {}
+  function desenhar() {
+    try { localStorage.setItem('claude-passos', JSON.stringify(feitos)); } catch (e) {}
+    document.querySelectorAll('.terminei').forEach(function (b) {
+      var sim = feitos.indexOf(b.dataset.p) >= 0;
+      b.setAttribute('aria-pressed', String(sim));
+      b.innerHTML = sim ? ico.ok + ' Passo ' + b.dataset.p + ' feito' : 'Terminei o passo ' + b.dataset.p;
+    });
+    document.querySelectorAll('.pp').forEach(function (a) { a.classList.toggle('feito', feitos.indexOf(a.dataset.p) >= 0); });
+    document.getElementById('conta').textContent = feitos.length + ' de 4 feitos';
+  }
+  document.querySelectorAll('.terminei').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var i = feitos.indexOf(b.dataset.p);
+      if (i < 0) feitos.push(b.dataset.p); else feitos.splice(i, 1);
+      desenhar();
+      if (i < 0 && b.dataset.p !== '4') {
+        var prox = document.getElementById('passo-' + (Number(b.dataset.p) + 1));
+        if (prox) prox.scrollIntoView({ behavior: semMovimento ? 'auto' : 'smooth' });
       }
     });
   });
+  desenhar();
+
+  /* Clipes tocam só quando aparecem */
+  var vids = document.querySelectorAll('.clipes video');
+  if ('IntersectionObserver' in window && !semMovimento) {
+    var ob = new IntersectionObserver(function (vs) {
+      vs.forEach(function (v) {
+        var el = v.target;
+        if (v.isIntersecting) { if (!el.src) el.src = el.dataset.src; var p = el.play(); if (p && p.catch) p.catch(function () {}); }
+        else el.pause();
+      });
+    }, { threshold: 0.4 });
+    vids.forEach(function (v) { ob.observe(v); });
+  } else {
+    vids.forEach(function (v) { v.controls = true; v.preload = 'none'; v.src = v.dataset.src; });
+  }
+
+  /* Reel do topo */
+  var reel = document.getElementById('reel'), som = document.getElementById('som');
+  if (!semMovimento) { var p = reel.play(); if (p && p.catch) p.catch(function () {}); }
+  som.addEventListener('click', function () {
+    var ligar = reel.muted;
+    reel.muted = !ligar; if (ligar) { reel.currentTime = 0; reel.play(); }
+    som.setAttribute('aria-pressed', String(ligar));
+    som.querySelector('span').textContent = ligar ? 'Desligar o som' : 'Ligar o som';
+    document.getElementById('somIco').innerHTML = ligar
+      ? '<path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>'
+      : '<path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/>';
+  });
+})();
 </script>
 </body>
 </html>
