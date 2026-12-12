@@ -95,7 +95,7 @@
   .print .barra .bolas{display:flex;gap:6px}
   .print .barra .bolas i{width:10px;height:10px;border-radius:50%;background:var(--linha)}
   .print .barra span{font:600 13px Manrope;color:var(--osso2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .print .barra .tag{margin-left:auto;font:500 10.5px "JetBrains Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--nevoa);border:1px solid var(--linha);border-radius:6px;padding:3px 6px;flex:none}
+  .print .barra .tag{margin-left:auto;font:500 10.5px "JetBrains Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--nevoa);border:1px solid var(--linha);border-radius:6px;padding:4px 8px;flex:none}
   .print .dentro{padding:16px}
   .legenda-print{font-size:13.5px;color:var(--nevoa);margin-top:-4px}
   /* pasta */
@@ -127,9 +127,9 @@
   .ferr .rod{display:flex;justify-content:space-between;font:500 12px "JetBrains Mono";color:var(--nevoa);padding:6px 2px 0}
   .ferr .rod b{color:var(--ambar);font-weight:500}
   /* folha de estilo */
-  .doc h5{font:800 13px/1 "JetBrains Mono";letter-spacing:.06em;color:var(--nevoa);margin:0 0 10px;text-transform:uppercase}
+  .doc .rot{font:800 13px/1 "JetBrains Mono";letter-spacing:.06em;color:var(--nevoa);margin:0 0 10px;text-transform:uppercase}
   .cores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:18px}
-  .cores div{border-radius:10px;border:1px solid var(--linha);aspect-ratio:1/1;display:flex;align-items:flex-end;padding:7px;font:500 10.5px "JetBrains Mono"}
+  .cores div{border-radius:10px;border:1px solid var(--linha);aspect-ratio:1/1;display:flex;align-items:flex-end;padding:9px;font:500 10.5px "JetBrains Mono"}
   .fontes{display:grid;gap:6px}
   .fontes div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid var(--linha);padding:6px 0}
   .fontes small{font:500 11px "JetBrains Mono";color:var(--nevoa);flex:none}
@@ -139,7 +139,7 @@
   .sb .c .t{font:500 12px "JetBrains Mono";color:var(--ambar)}
   .sb .c b{display:block;font-size:14px;color:var(--osso)}
   .sb .c small{display:block;font-size:12.5px;color:var(--nevoa);line-height:1.35}
-  .sb .c .tipo{font:500 10px "JetBrains Mono";letter-spacing:.06em;text-transform:uppercase;color:var(--osso2);border:1px solid var(--linha);border-radius:6px;padding:3px 6px}
+  .sb .c .tipo{font:500 10px "JetBrains Mono";letter-spacing:.06em;text-transform:uppercase;color:var(--osso2);border:1px solid var(--linha);border-radius:6px;padding:4px 8px}
   .sb .acao{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;padding:10px 12px;border-radius:12px;background:var(--carvao3);font-size:13.5px;color:var(--osso2)}
   .sb .acao span{display:inline-flex;gap:6px}
   .sb .acao i{font-style:normal;font-weight:800;font-size:13px;border-radius:999px;padding:6px 11px;border:1px solid var(--linha);color:var(--osso)}
@@ -442,14 +442,14 @@ Me mostre a folha antes de salvar e pergunte o que eu quero mudar.</pre>
         <div class="print" role="img" aria-label="Desenho da Folha de estilo com as quatro cores e as quatro fontes">
           <div class="barra"><span class="bolas"><i></i><i></i><i></i></span><span>Folha de estilo.md</span><span class="tag">exemplo real</span></div>
           <div class="dentro doc">
-            <h5>Cores</h5>
+            <p class="rot">Cores</p>
             <div class="cores">
               <div style="background:#121417;color:#F2EEE6">#121417</div>
               <div style="background:#F2EEE6;color:#121417">#F2EEE6</div>
               <div style="background:#FFB020;color:#121417">#FFB020</div>
               <div style="background:#8A8F98;color:#121417">#8A8F98</div>
             </div>
-            <h5>Fontes</h5>
+            <p class="rot">Fontes</p>
             <div class="fontes">
               <div><span style="font:800 22px/1 'Bricolage Grotesque';text-transform:uppercase">Título forte</span><small>Bricolage</small></div>
               <div><span style="font:italic 400 26px/1 'Instrument Serif';color:#FFB020">ênfase</span><small>Instrument Serif</small></div>
