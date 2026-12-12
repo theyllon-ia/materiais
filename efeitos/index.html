@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>47 efeitos de vídeo feitos pelo Claude</title>
+<meta name="description" content="47 efeitos de vídeo feitos com o Claude Code, cada um com o efeito rodando, a hora certa de usar e o pedido pronto para colar.">
+<meta property="og:title" content="47 efeitos de vídeo feitos pelo Claude">
+<meta property="og:description" content="O efeito rodando, a hora certa de usar e o pedido pronto para colar no Claude Code.">
+<meta property="og:image" content="https://theyllon-ia.github.io/materiais/efeitos/clipes/reel.webp">
+<meta name="theme-color" content="#121417">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --carvao:#121417; --carvao2:#1A1D22; --carvao3:#22262C; --linha:#2C3038;
+    --osso:#F2EEE6; --osso2:#C9C4BA; --ambar:#FFB020; --ambar2:#FFC555; --nevoa:#9097A1;
+    --raio:18px; --dock:0px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scrollbar-color:var(--linha) var(--carvao)}
+  body{background:var(--carvao);color:var(--osso);font:400 17px/1.6 Manrope,system-ui,sans-serif;padding-bottom:calc(var(--dock) + env(safe-area-inset-bottom))}
+  ::selection{background:var(--ambar);color:var(--carvao)}
+  :focus-visible{outline:2px solid var(--ambar);outline-offset:3px;border-radius:8px}
+  ::-webkit-scrollbar{width:10px;height:10px} ::-webkit-scrollbar-track{background:var(--carvao)}
+  ::-webkit-scrollbar-thumb{background:var(--linha);border-radius:10px;border:2px solid var(--carvao)}
+  a{color:var(--osso);text-decoration-color:var(--ambar);text-underline-offset:3px;text-decoration-thickness:1.5px}
+  a:hover{color:var(--ambar2)}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  svg{display:block}
+  em.s{font:italic 400 1.1em/1 "Instrument Serif",serif;color:var(--ambar);letter-spacing:0;text-transform:none}
+  .mono{font:500 12px/1.4 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+  .largura{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  /* Topo */
+  .topo{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px}
+  .marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;text-decoration:none}
+  .marca i{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--osso);color:var(--carvao);font:800 13px/1 "Bricolage Grotesque";font-style:normal}
+  .topo .mono{color:var(--nevoa)}
+
+  /* Abertura */
+  .abre{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"titulo" "tela" "passos";gap:32px;padding-top:28px;padding-bottom:56px;align-items:center}
+  h1{font:800 clamp(44px,9.4vw,88px)/.94 "Bricolage Grotesque",sans-serif;text-transform:uppercase;letter-spacing:-.02em;text-wrap:balance}
+  h1 .num{color:var(--ambar);font-variant-numeric:tabular-nums;display:inline-block;min-width:1.15em}
+  .lead{font-size:19px;line-height:1.55;color:var(--osso2);margin:22px 0 0;max-width:34em}
+  .lead strong{color:var(--osso);font-weight:700}
+  .a-titulo{grid-area:titulo} .a-passos{grid-area:passos} .tela{grid-area:tela}
+  .passos{list-style:none;margin:0;display:grid;gap:14px;max-width:34em}
+  .passos li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
+  .passos b{font:800 26px/1 "Bricolage Grotesque";color:var(--ambar)}
+  .passos span{color:var(--osso2);font-size:16px}
+  .passos span strong{color:var(--osso);display:block;font-size:17px}
+  .ir{display:inline-flex;align-items:center;gap:10px;margin-top:30px;background:var(--ambar);color:var(--carvao);font-weight:800;font-size:16px;border-radius:999px;padding:14px 22px;text-decoration:none;transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s}
+  .ir:hover{background:var(--ambar2);color:var(--carvao);transform:translateY(-1px)}
+  .tela{position:relative;justify-self:center;width:min(300px,78vw);aspect-ratio:9/16;border-radius:34px;padding:9px;background:#0B0C0E;border:1px solid var(--linha);box-shadow:0 30px 60px -20px rgba(0,0,0,.7),0 10px 24px -12px rgba(0,0,0,.6)}
+  .tela video{width:100%;height:100%;object-fit:cover;border-radius:26px;background:var(--carvao2)}
+  .som{position:absolute;right:20px;bottom:20px;display:flex;align-items:center;gap:8px;background:rgba(18,20,23,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--linha);border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px}
+  .som:hover{border-color:var(--osso2)}
+
+  /* Seções */
+  .sec{border-top:1px solid var(--linha);padding-top:52px;padding-bottom:12px;margin-top:8px}
+  h2{font:800 clamp(30px,5vw,46px)/1 "Bricolage Grotesque",sans-serif;text-transform:uppercase;letter-spacing:-.01em;text-wrap:balance}
+  .sub{color:var(--osso2);margin:12px 0 0;max-width:40em}
+
+  /* Receitas */
+  .receitas{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:28px}
+  .receita{background:var(--carvao2);border:1px solid var(--linha);border-radius:var(--raio);padding:18px;display:grid;gap:14px}
+  .receita h3{font:800 19px/1.25 Manrope}
+  .receita p{color:var(--osso2);font-size:15px;margin-top:4px}
+  .fita{display:flex;gap:6px}
+  .fita img{width:44px;aspect-ratio:9/16;object-fit:cover;border-radius:7px;border:1px solid var(--linha);background:var(--carvao3)}
+  .receita .linha{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .receita small{color:var(--nevoa);font-size:14px}
+
+  /* Filtros */
+  .filtros{position:sticky;top:0;z-index:20;background:rgba(18,20,23,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linha);margin-top:28px}
+  .filtros .largura{display:flex;gap:8px;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:none}
+  .filtros .largura::-webkit-scrollbar{display:none}
+  .chip{flex:none;border:1px solid var(--linha);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;color:var(--osso2);white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+  .chip:hover{border-color:var(--osso2);color:var(--osso)}
+  .chip[aria-pressed="true"]{background:var(--osso);border-color:var(--osso);color:var(--carvao)}
+  .chip .q{font:500 11px "JetBrains Mono";opacity:.7;margin-left:6px}
+  .chip.facil[aria-pressed="true"]{background:var(--ambar);border-color:var(--ambar)}
+
+  /* Galeria */
+  .grade{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:22px}
+  .cat-titulo{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;margin-top:26px}
+  .cat-titulo:first-child{margin-top:0}
+  .cat-titulo h3{font:800 24px/1.1 "Bricolage Grotesque";text-transform:uppercase}
+  .cat-titulo span{color:var(--nevoa);font:500 12px "JetBrains Mono"}
+  .ef{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;background:var(--carvao2);border:1px solid var(--linha);border-radius:var(--raio);padding:12px;transition:border-color .2s}
+  .ef.no{border-color:rgba(255,176,32,.55)}
+  .clip{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:var(--carvao3);align-self:start}
+  .clip video,.clip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .clip .play{position:absolute;inset:0;display:none;place-items:center;background:rgba(18,20,23,.25)}
+  .sem-auto .clip .play{display:grid}
+  .sem-auto .clip.tocando .play{display:none}
+  .play i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:rgba(242,238,230,.92);color:var(--carvao)}
+  .info{display:flex;flex-direction:column;min-width:0;padding:2px 2px 0 0}
+  .info h4{font:800 18px/1.2 Manrope;letter-spacing:-.005em}
+  .selos{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+  .selo{font:500 10.5px/1 "JetBrains Mono";letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--linha);border-radius:6px;padding:5px 7px;color:var(--osso2)}
+  .selo.n1{color:var(--ambar);border-color:rgba(255,176,32,.45)}
+  .selo.n3{color:var(--osso);background:var(--carvao3)}
+  .info p{font-size:15px;line-height:1.5;color:var(--osso2)}
+  .info p.uso{margin-top:8px;color:var(--osso)}
+  .info p.uso b{color:var(--ambar);font-weight:700}
+  .acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:14px}
+  .bt{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:9px 14px;font-weight:800;font-size:14px;border:1px solid var(--linha);transition:background .15s,border-color .15s,color .15s}
+  .bt:hover{border-color:var(--osso2)}
+  .bt.add[aria-pressed="true"]{background:var(--ambar);border-color:var(--ambar);color:var(--carvao)}
+  .pedido{grid-column:1/-1;display:none;background:var(--carvao);border:1px solid var(--linha);border-radius:14px;overflow:hidden}
+  .ef.aberto .pedido{display:block}
+  .pedido header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px 10px 14px;border-bottom:1px solid var(--linha);color:var(--nevoa)}
+  .pedido pre{white-space:pre-wrap;word-wrap:break-word;font:500 14px/1.65 "JetBrains Mono",monospace;padding:14px;color:var(--osso)}
+  .pedido pre mark,.painel pre mark{background:none;color:var(--ambar)}
+  .copiar{background:var(--ambar);color:var(--carvao);border-radius:999px;padding:7px 14px;font-weight:800;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+  .copiar.ok{background:var(--osso)}
+  .vazio{grid-column:1/-1;color:var(--osso2);padding:30px 0}
+
+  /* Regras */
+  .regras{list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-top:26px;border-top:1px solid var(--linha)}
+  .regras li{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:18px 0;border-bottom:1px solid var(--linha)}
+  .regras strong{font:800 19px/1.3 Manrope}
+  .regras span{color:var(--osso2);font-size:16px}
+  code{font:500 .88em "JetBrains Mono",monospace;background:var(--carvao3);border:1px solid var(--linha);border-radius:6px;padding:1px 6px}
+
+  footer{border-top:1px solid var(--linha);margin-top:56px;padding-top:28px;padding-bottom:56px;color:var(--nevoa);font-size:15px;display:grid;gap:10px}
+  footer strong{color:var(--osso)}
+
+  /* Pedido montado */
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:40;transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding:0 12px calc(12px + env(safe-area-inset-bottom))}
+  .dock.ativo{transform:none}
+  .dock .caixa{max-width:760px;margin:0 auto;background:var(--osso);color:var(--carvao);border-radius:22px;box-shadow:0 18px 40px -12px rgba(0,0,0,.75),0 4px 12px -4px rgba(0,0,0,.5);overflow:hidden}
+  .barra{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px}
+  .barra .mini{display:flex}
+  .barra .mini img{width:26px;aspect-ratio:9/16;object-fit:cover;border-radius:5px;border:2px solid var(--osso);margin-left:-8px;background:#ccc}
+  .barra .mini img:first-child{margin-left:0}
+  .barra .txt{flex:1;min-width:0;font-weight:800;font-size:15px;line-height:1.2}
+  .barra .txt small{display:block;font-weight:600;font-size:13px;color:#5d6068}
+  .barra .ver{border:1px solid rgba(18,20,23,.2);border-radius:999px;padding:9px 13px;font-weight:800;font-size:14px}
+  .barra .copiar{background:var(--carvao);color:var(--osso);padding:10px 16px}
+  .barra .copiar.ok{background:var(--ambar);color:var(--carvao)}
+  .painel{display:none;border-top:1px solid rgba(18,20,23,.12);max-height:min(62vh,560px);overflow:auto;background:#FBF9F5}
+  .dock.aberto .painel{display:block}
+  .painel .itens{display:flex;flex-wrap:wrap;gap:6px;padding:14px 16px 0}
+  .painel .item{display:inline-flex;align-items:center;gap:6px;background:#ECE7DD;border-radius:999px;padding:6px 6px 6px 12px;font-weight:700;font-size:13px}
+  .painel .item button{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(18,20,23,.1)}
+  .painel .item button:hover{background:rgba(18,20,23,.2)}
+  .painel pre{white-space:pre-wrap;word-wrap:break-word;font:500 13.5px/1.65 "JetBrains Mono",monospace;padding:14px 16px;color:var(--carvao)}
+  .painel pre mark{color:#A86A00}
+  .painel .rodape{display:flex;justify-content:space-between;align-items:center;padding:0 16px 14px;font-size:13px;color:#5d6068}
+  .painel .rodape button{font-weight:800;text-decoration:underline;text-underline-offset:3px}
+
+  @media (min-width:720px){
+    .receitas{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grade{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .ef{grid-template-columns:150px minmax(0,1fr)}
+    .regras{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+  }
+  @media (min-width:1000px){
+    .abre{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);grid-template-areas:"titulo tela" "passos tela";gap:28px 56px;align-items:start;padding-top:44px;padding-bottom:72px}
+    .tela{width:320px}
+    .receitas{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .filtros .largura{flex-wrap:wrap;overflow:visible}
+    .grade{gap:16px}
+    .ef{grid-template-columns:184px minmax(0,1fr);gap:20px;padding:14px}
+    .info h4{font-size:19px}
+  }
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important;scroll-behavior:auto!important} }
+</style>
+</head>
+<body>
+
+<div class="largura topo">
+  <a class="marca" href="https://www.instagram.com/theyllonrb/" target="_blank" rel="noopener"><i>TB</i>Theyllon Bonfim</a>
+  <span class="mono">@theyllonrb</span>
+</div>
+
+<header class="largura abre">
+  <div class="a-titulo">
+    <h1><span class="num" id="contagem">47</span> efeitos que o <em class="s">Claude</em> faz no seu vídeo</h1>
+    <p class="lead">Prometi mais de 40. São 47, e nenhum precisou de programa de edição. <strong>Cada um tem o efeito rodando, a hora certa de usar e o pedido pronto para colar no Claude Code.</strong> Escolha os que combinam com o seu vídeo e a página junta tudo num pedido só.</p>
+  </div>
+  <div class="a-passos">
+    <ol class="passos">
+      <li><b>1</b><span><strong>Monte o editor uma vez</strong>Ainda não montou? O passo a passo está em <a href="../claude/">Edite vídeo com o Claude</a>.</span></li>
+      <li><b>2</b><span><strong>Escolha os efeitos</strong>Toque em "Pôr no pedido" nos que quiser, ou comece por uma receita pronta.</span></li>
+      <li><b>3</b><span><strong>Cole no Claude Code</strong>Troque o que está entre colchetes pelo que você fala no vídeo e envie.</span></li>
+    </ol>
+    <a class="ir" href="#efeitos">Ver os 47 efeitos
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </div>
+  <div class="tela">
+    <video id="reel" src="clipes/reel.mp4" poster="clipes/reel.webp" muted loop playsinline preload="metadata" aria-label="O vídeo dos 20 efeitos"></video>
+    <button class="som" id="som" type="button" aria-pressed="false">
+      <svg id="somIco" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+      <span>Ligar o som</span>
+    </button>
+  </div>
+</header>
+
+<section class="largura sec" aria-labelledby="t-receitas">
+  <h2 id="t-receitas">Receitas <em class="s">prontas</em></h2>
+  <p class="sub">Efeitos que funcionam juntos. Um toque coloca todos no seu pedido; depois você tira o que não quiser.</p>
+  <div class="receitas" id="receitas"></div>
+</section>
+
+<nav class="filtros" id="efeitos" aria-label="Filtrar efeitos">
+  <div class="largura" id="chips"></div>
+</nav>
+
+<main class="largura">
+  <div class="grade" id="grade"></div>
+</main>
+
+<section class="largura sec" aria-labelledby="t-regras">
+  <h2 id="t-regras">Para não virar <em class="s">bagunça</em></h2>
+  <p class="sub">Efeito demais cansa. Estas regras são as que eu sigo nos meus vídeos.</p>
+  <ul class="regras">
+    <li><strong>Um efeito por ideia.</strong><span>Se tudo pisca, nada chama atenção. O efeito existe para mostrar o que você está falando.</span></li>
+    <li><strong>O efeito entra na palavra.</strong><span>Nem antes, nem depois. Por isso todo pedido começa com "quando eu falar".</span></li>
+    <li><strong>Alterne você e a tela cheia.</strong><span>Não repita o mesmo efeito em seguida. Intercale cenas com o seu rosto e cenas em tela cheia.</span></li>
+    <li><strong>Som baixo em cada entrada.</strong><span>Um whoosh, um pop ou um clique em cada efeito, sempre abaixo da sua voz.</span></li>
+    <li><strong>Peça o storyboard antes.</strong><span>Mudar uma cena no papel é rápido. Mudar o vídeo pronto gasta tempo e uso do plano.</span></li>
+    <li><strong>"Usa recorte" e "avançado" pedem paciência.</strong><span>O recorte separa você do fundo com <code>hyperframes remove-background</code>, e o Claude faz isso sozinho. Os avançados usam scripts de imagem e gastam mais do plano: comece pelos fáceis.</span></li>
+  </ul>
+</section>
+
+<footer class="largura">
+  <span>Todos os clipes desta página são dos meus vídeos, editados pelo Claude Code. A maioria vem do Reel "20 efeitos feitos pelo Claude".</span>
+  <span>Dúvida ou efeito que não saiu? Me chama no direct: <strong>@theyllonrb</strong>.</span>
+</footer>
+
+<div class="dock" id="dock" aria-live="polite">
+  <div class="caixa">
+    <div class="barra">
+      <div class="mini" id="mini" aria-hidden="true"></div>
+      <div class="txt"><span id="qtd">0 efeitos</span><small>no seu pedido</small></div>
+      <button class="ver" id="ver" type="button" aria-expanded="false">Ver</button>
+      <button class="copiar" id="copiarTudo" type="button">Copiar pedido</button>
+    </div>
+    <div class="painel" id="painel">
+      <div class="itens" id="itens"></div>
+      <pre id="pedidoTxt"></pre>
+      <div class="rodape"><span>Cole na conversa do Claude Code aberta na pasta do editor.</span><button type="button" id="limpar">Limpar</button></div>
+    </div>
+  </div>
+</div>
+
+<script src="efeitos.js"></script>
+<script>
+(function () {
+  var D = window.EFEITOS, E = D.efeitos, porId = {};
+  E.forEach(function (e) { porId[e.id] = e; });
+  var NIVEL = { 1: 'Fácil', 2: 'Médio', 3: 'Avançado' };
+  var semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (semMovimento) document.body.classList.add('sem-auto');
+
+  var ico = {
+    mais: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+    ok: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+    copiar: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>',
+    x: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    play: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>'
+  };
+  var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+  var marcar = function (s) { return esc(s).replace(/\[([^\]]+)\]/g, '<mark>[$1]</mark>'); };
+
+  /* Escolhidos, guardados no aparelho */
+  var escolhidos = [];
+  try { escolhidos = JSON.parse(localStorage.getItem('efeitos-pedido') || '[]').filter(function (id) { return porId[id]; }); } catch (e) {}
+  var guardar = function () { try { localStorage.setItem('efeitos-pedido', JSON.stringify(escolhidos)); } catch (e) {} };
+
+  /* Copiar */
+  function copiar(texto, botao, rotulo) {
+    var feito = function () {
+      botao.innerHTML = ico.ok + ' Copiado'; botao.classList.add('ok');
+      setTimeout(function () { botao.innerHTML = rotulo; botao.classList.remove('ok'); }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(feito, function () { reserva(); });
+    } else reserva();
+    function reserva() {
+      var a = document.createElement('textarea'); a.value = texto; a.setAttribute('readonly', '');
+      a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select();
+      try { document.execCommand('copy'); } catch (e) {} a.remove(); feito();
+    }
+  }
+
+  /* Receitas */
+  var rec = document.getElementById('receitas');
+  D.receitas.forEach(function (r) {
+    var el = document.createElement('article'); el.className = 'receita';
+    el.innerHTML = '<div><h3>' + esc(r.nome) + '</h3><p>' + esc(r.texto) + '</p></div>' +
+      '<div class="fita">' + r.ids.map(function (id) { return '<img src="clipes/' + id + '.webp" alt="" loading="lazy">'; }).join('') + '</div>' +
+      '<div class="linha"><small>' + r.ids.map(function (id) { return porId[id].nome; }).join(' · ') + '</small>' +
+      '<button class="bt" type="button">' + ico.mais + ' Usar esta receita</button></div>';
+    el.querySelector('button').addEventListener('click', function () {
+      r.ids.forEach(function (id) { if (escolhidos.indexOf(id) < 0) escolhidos.push(id); });
+      atualizar(); abrirPainel(true);
+    });
+    rec.appendChild(el);
+  });
+
+  /* Filtros */
+  var filtro = 'todos', soFaceis = false;
+  var chips = document.getElementById('chips');
+  function chip(id, nome, q, extra) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (extra ? ' ' + extra : '');
+    b.dataset.f = id; b.innerHTML = esc(nome) + (q != null ? '<span class="q">' + q + '</span>' : '');
+    chips.appendChild(b); return b;
+  }
+  chip('todos', 'Todos', E.length);
+  D.categorias.forEach(function (c) { chip(c.id, c.nome, E.filter(function (e) { return e.cat === c.id; }).length); });
+  var bFacil = chip('facil', 'Só os fáceis', E.filter(function (e) { return e.nivel === 1; }).length, 'facil');
+  chips.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.chip'); if (!b) return;
+    if (b.dataset.f === 'facil') soFaceis = !soFaceis; else filtro = b.dataset.f;
+    desenharChips(); desenharGrade();
+    var topo = document.getElementById('efeitos').getBoundingClientRect().top + window.scrollY;
+    if (window.scrollY > topo) window.scrollTo({ top: topo, behavior: semMovimento ? 'auto' : 'smooth' });
+  });
+  function desenharChips() {
+    chips.querySelectorAll('.chip').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.f === 'facil' ? String(soFaceis) : String(b.dataset.f === filtro));
+    });
+  }
+
+  /* Galeria */
+  var grade = document.getElementById('grade');
+  var observador = 'IntersectionObserver' in window && !semMovimento ? new IntersectionObserver(function (vs) {
+    vs.forEach(function (v) {
+      var vid = v.target;
+      if (v.isIntersecting) { if (!vid.src) vid.src = vid.dataset.src; var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
+      else vid.pause();
+    });
+  }, { threshold: 0.4 }) : null;
+
+  function cartao(e) {
+    var el = document.createElement('article'); el.className = 'ef'; el.dataset.id = e.id;
+    el.innerHTML =
+      '<div class="clip"><video muted loop playsinline preload="none" poster="clipes/' + e.id + '.webp" data-src="clipes/' + e.id + '.mp4" aria-label="Clipe do efeito ' + esc(e.nome) + '"></video>' +
+      '<button class="play" type="button" aria-label="Tocar o clipe"><i>' + ico.play + '</i></button></div>' +
+      '<div class="info"><h4>' + esc(e.nome) + '</h4>' +
+      '<div class="selos"><span class="selo n' + e.nivel + '">' + NIVEL[e.nivel] + '</span>' + (e.recorte ? '<span class="selo">Usa recorte</span>' : '') + '</div>' +
+      '<p>' + esc(e.oque) + '</p><p class="uso"><b>Use quando:</b> ' + esc(e.quando) + '</p>' +
+      '<div class="acoes"><button class="bt add" type="button" aria-pressed="false"></button>' +
+      '<button class="bt ver-p" type="button" aria-expanded="false">Ver o pedido</button></div></div>' +
+      '<div class="pedido"><header><span class="mono">Pedido para o Claude</span><button class="copiar" type="button">' + ico.copiar + ' Copiar</button></header><pre>' + marcar(e.prompt) + '</pre></div>';
+    var vid = el.querySelector('video');
+    if (observador) observador.observe(vid);
+    el.querySelector('.play').addEventListener('click', function () {
+      var clip = el.querySelector('.clip');
+      if (!vid.src) vid.src = vid.dataset.src;
+      if (vid.paused) { vid.play(); clip.classList.add('tocando'); } else { vid.pause(); clip.classList.remove('tocando'); }
+    });
+    vid.addEventListener('click', function () { if (semMovimento) { vid.pause(); el.querySelector('.clip').classList.remove('tocando'); } });
+    el.querySelector('.add').addEventListener('click', function () {
+      var i = escolhidos.indexOf(e.id);
+      if (i < 0) escolhidos.push(e.id); else escolhidos.splice(i, 1);
+      atualizar();
+    });
+    var verP = el.querySelector('.ver-p');
+    verP.addEventListener('click', function () {
+      var aberto = el.classList.toggle('aberto');
+      verP.setAttribute('aria-expanded', String(aberto)); verP.textContent = aberto ? 'Fechar o pedido' : 'Ver o pedido';
+    });
+    var cp = el.querySelector('.pedido .copiar');
+    cp.addEventListener('click', function () { copiar(e.prompt, cp, ico.copiar + ' Copiar'); });
+    return el;
+  }
+  var cartoes = {};
+  E.forEach(function (e) { cartoes[e.id] = cartao(e); });
+
+  function desenharGrade() {
+    grade.textContent = '';
+    var n = 0;
+    D.categorias.forEach(function (c) {
+      if (filtro !== 'todos' && filtro !== c.id) return;
+      var lista = E.filter(function (e) { return e.cat === c.id && (!soFaceis || e.nivel === 1); });
+      if (!lista.length) return;
+      var t = document.createElement('div'); t.className = 'cat-titulo';
+      t.innerHTML = '<h3>' + esc(c.nome) + '</h3><span>' + lista.length + (lista.length === 1 ? ' efeito' : ' efeitos') + '</span>';
+      grade.appendChild(t);
+      lista.forEach(function (e) { grade.appendChild(cartoes[e.id]); n++; });
+    });
+    if (!n) { var v = document.createElement('p'); v.className = 'vazio'; v.textContent = 'Nenhum efeito fácil nesta categoria. Desligue "Só os fáceis" para ver todos.'; grade.appendChild(v); }
+  }
+
+  /* Pedido montado */
+  var dock = document.getElementById('dock'), painel = document.getElementById('painel'), bVer = document.getElementById('ver');
+  function montarPedido() {
+    var lista = escolhidos.map(function (id) { return porId[id]; });
+    var recorte = lista.some(function (e) { return e.recorte; });
+    var t = 'Edite o vídeo que está na pasta Vídeo bruto seguindo a Folha de estilo.md.\n\n';
+    t += 'Além do que a folha pede, quero ' + (lista.length === 1 ? 'este efeito' : 'estes ' + lista.length + ' efeitos') + '. Onde houver colchetes, use o que eu falo no vídeo; se não achar o trecho certo, me pergunte.\n\n';
+    lista.forEach(function (e, i) { t += (i + 1) + '. ' + e.nome.toUpperCase() + '\n' + e.prompt + '\n\n'; });
+    if (recorte) t += 'Alguns desses efeitos me colocam na frente de textos e objetos. Antes de animar, faça o recorte da pessoa com o comando hyperframes remove-background.\n\n';
+    t += 'Antes de animar, monte o storyboard cena por cena, dizendo em que segundo entra cada efeito, e espere a minha aprovação. Coloque um efeito sonoro baixo em cada efeito que entra, sempre abaixo da minha voz.';
+    return t;
+  }
+  function atualizar() {
+    guardar();
+    Object.keys(cartoes).forEach(function (id) {
+      var no = escolhidos.indexOf(id) >= 0, b = cartoes[id].querySelector('.add');
+      cartoes[id].classList.toggle('no', no);
+      b.setAttribute('aria-pressed', String(no));
+      b.innerHTML = no ? ico.ok + ' No pedido' : ico.mais + ' Pôr no pedido';
+    });
+    var n = escolhidos.length;
+    document.getElementById('qtd').textContent = n + (n === 1 ? ' efeito' : ' efeitos');
+    document.getElementById('mini').innerHTML = escolhidos.slice(-4).map(function (id) { return '<img src="clipes/' + id + '.webp" alt="">'; }).join('');
+    document.getElementById('itens').innerHTML = escolhidos.map(function (id) {
+      return '<span class="item">' + esc(porId[id].nome) + '<button type="button" data-tira="' + id + '" aria-label="Tirar ' + esc(porId[id].nome) + ' do pedido">' + ico.x + '</button></span>';
+    }).join('');
+    document.getElementById('pedidoTxt').innerHTML = n ? marcar(montarPedido()) : '';
+    dock.classList.toggle('ativo', n > 0);
+    if (!n) abrirPainel(false);
+    requestAnimationFrame(function () { document.documentElement.style.setProperty('--dock', n ? (dock.querySelector('.barra').offsetHeight + 24) + 'px' : '0px'); });
+  }
+  function abrirPainel(sim) {
+    dock.classList.toggle('aberto', sim);
+    bVer.setAttribute('aria-expanded', String(sim)); bVer.textContent = sim ? 'Fechar' : 'Ver';
+  }
+  bVer.addEventListener('click', function () { abrirPainel(!dock.classList.contains('aberto')); });
+  document.getElementById('itens').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-tira]'); if (!b) return;
+    escolhidos.splice(escolhidos.indexOf(b.dataset.tira), 1); atualizar();
+  });
+  document.getElementById('limpar').addEventListener('click', function () { escolhidos = []; atualizar(); });
+  var bTudo = document.getElementById('copiarTudo');
+  bTudo.addEventListener('click', function () { copiar(montarPedido(), bTudo, 'Copiar pedido'); });
+
+  /* Reel do topo */
+  var reel = document.getElementById('reel'), som = document.getElementById('som');
+  if (!semMovimento) { var p = reel.play(); if (p && p.catch) p.catch(function () {}); }
+  som.addEventListener('click', function () {
+    var ligar = reel.muted;
+    reel.muted = !ligar; if (ligar) { reel.currentTime = 0; reel.play(); }
+    som.setAttribute('aria-pressed', String(ligar));
+    som.querySelector('span').textContent = ligar ? 'Desligar o som' : 'Ligar o som';
+    document.getElementById('somIco').innerHTML = ligar
+      ? '<path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>'
+      : '<path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/>';
+  });
+
+  /* A contagem do título, como o efeito "Número gigante" */
+  var cont = document.getElementById('contagem'), alvo = E.length;
+  cont.textContent = alvo;
+  if (!semMovimento) {
+    var t0 = null; cont.textContent = '0';
+    var passo = function (t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1100); cont.textContent = Math.round(alvo * (1 - Math.pow(1 - k, 4))); if (k < 1) requestAnimationFrame(passo); };
+    requestAnimationFrame(passo);
+  }
+
+  desenharChips(); desenharGrade(); atualizar();
+})();
+</script>
+</body>
+</html>
