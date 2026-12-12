@@ -177,18 +177,12 @@
   .faq details p{color:var(--osso2);padding:0 0 18px;max-width:62ch}
   .sec{border-top:1px solid var(--linha);padding-top:56px;margin-top:20px}
   .sub{color:var(--osso2);margin:12px 0 0;max-width:40em}
-  .proximo{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:center;background:var(--carvao2);border:1px solid var(--linha);border-radius:24px;padding:22px;margin-top:56px}
-  .proximo .fita{display:flex;gap:8px}
-  .proximo .fita img{width:64px;aspect-ratio:9/16;object-fit:cover;border-radius:10px;border:1px solid var(--linha)}
-  .proximo h2{font-size:clamp(28px,4.4vw,40px)}
-  .proximo p{color:var(--osso2);margin-top:8px}
 
   footer{border-top:1px solid var(--linha);margin-top:56px;padding-top:28px;padding-bottom:56px;color:var(--nevoa);font-size:15px;display:grid;gap:10px}
   footer strong{color:var(--osso)}
 
   @media (min-width:720px){
-    .proximo{grid-template-columns:auto minmax(0,1fr) auto;padding:26px 30px}
-  }
+    }
   @media (min-width:1000px){
     .abre{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);grid-template-areas:"titulo tela" "resumo tela";gap:28px 56px;align-items:start;padding-top:44px;padding-bottom:72px}
     .tela{width:320px}
@@ -551,19 +545,6 @@ Me mostre a folha antes de salvar e pergunte o que eu quero mudar.</pre>
     </div>
   </section>
 
-  <div class="proximo">
-    <div class="fita" aria-hidden="true">
-      <img src="../efeitos/clipes/texto-orbita.webp" alt="" loading="lazy">
-      <img src="../efeitos/clipes/manga.webp" alt="" loading="lazy">
-      <img src="../efeitos/clipes/nota-dinheiro.webp" alt="" loading="lazy">
-    </div>
-    <div>
-      <h2>Agora, os <em class="s">efeitos</em></h2>
-      <p>Com o editor montado, escolha entre 47 efeitos com o prompt pronto para colar: texto em órbita, mangá, nota de dinheiro e muito mais.</p>
-    </div>
-    <a class="ir" style="margin-top:0" href="../efeitos/">Ver os 47 efeitos
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  </div>
 </main>
 
 <footer class="largura">
