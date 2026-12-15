@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>14 ferramentas para começar um negócio de IA</title>
+<meta name="description" content="As 14 ferramentas do vídeo: para que serve cada uma, até onde vai o grátis e a pegadinha de cada plano antes de assinar.">
+<meta property="og:title" content="14 ferramentas para começar um negócio de IA">
+<meta property="og:description" content="Para que serve cada uma, até onde vai o grátis e a pegadinha antes de assinar.">
+<meta property="og:image" content="https://theyllon-ia.github.io/materiais/stack/clipes/reel.webp">
+<meta name="theme-color" content="#121417">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --carvao:#121417; --carvao2:#1A1D22; --carvao3:#22262C; --linha:#2C3038;
+    --osso:#F2EEE6; --osso2:#C9C4BA; --ambar:#FFB020; --ambar2:#FFC555; --nevoa:#9097A1;
+    --raio:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scrollbar-color:var(--linha) var(--carvao)}
+  body{background:var(--carvao);color:var(--osso);font:400 17px/1.6 Manrope,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+  ::selection{background:var(--ambar);color:var(--carvao)}
+  :focus-visible{outline:2px solid var(--ambar);outline-offset:3px;border-radius:8px}
+  a{color:var(--osso);text-decoration-color:var(--ambar);text-underline-offset:3px;text-decoration-thickness:1.5px}
+  a:hover{color:var(--ambar2)}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  svg{display:block}
+  em.s{font:italic 400 1.1em/1 "Instrument Serif",serif;color:var(--ambar);letter-spacing:0;text-transform:none}
+  .mono{font:500 12px/1.4 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+  .largura{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  .topo{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px}
+  .marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;text-decoration:none}
+  .marca i{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--osso);color:var(--carvao);font:800 13px/1 "Bricolage Grotesque";font-style:normal}
+  .topo .mono{color:var(--nevoa)}
+
+  .abre{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"titulo" "tela" "passos";gap:32px;padding-top:28px;padding-bottom:56px;align-items:center}
+  h1{font:800 clamp(42px,8.6vw,82px)/.95 "Bricolage Grotesque",sans-serif;text-transform:uppercase;letter-spacing:-.02em;text-wrap:balance}
+  h1 .num{color:var(--ambar)}
+  .lead{font-size:19px;line-height:1.55;color:var(--osso2);margin:22px 0 0;max-width:34em}
+  .lead strong{color:var(--osso);font-weight:700}
+  .a-titulo{grid-area:titulo} .a-passos{grid-area:passos} .tela{grid-area:tela}
+  .passos{list-style:none;display:grid;gap:14px;max-width:34em}
+  .passos li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
+  .passos b{font:800 26px/1 "Bricolage Grotesque";color:var(--ambar)}
+  .passos span{color:var(--osso2);font-size:16px}
+  .passos span strong{color:var(--osso);display:block;font-size:17px}
+  .ir{display:inline-flex;align-items:center;gap:10px;margin-top:30px;background:var(--ambar);color:var(--carvao);font-weight:800;font-size:16px;border-radius:999px;padding:14px 22px;text-decoration:none;transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s}
+  .ir:hover{background:var(--ambar2);color:var(--carvao);transform:translateY(-1px)}
+  .tela{position:relative;justify-self:center;width:min(300px,78vw);aspect-ratio:9/16;border-radius:34px;padding:9px;background:#0B0C0E;border:1px solid var(--linha);box-shadow:0 30px 60px -20px rgba(0,0,0,.7),0 10px 24px -12px rgba(0,0,0,.6)}
+  .tela video{width:100%;height:100%;object-fit:cover;border-radius:26px;background:var(--carvao2)}
+
+  .sec{border-top:1px solid var(--linha);padding-top:52px;padding-bottom:12px;margin-top:8px}
+  h2{font:800 clamp(30px,5vw,46px)/1 "Bricolage Grotesque",sans-serif;text-transform:uppercase;letter-spacing:-.01em;text-wrap:balance}
+  .sub{color:var(--osso2);margin:12px 0 0;max-width:40em}
+
+  /* Primeiro mês */
+  .conta{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:28px}
+  .paga{background:var(--carvao2);border:1px solid var(--linha);border-radius:var(--raio);padding:20px;display:grid;gap:6px}
+  .paga .mono{color:var(--nevoa)}
+  .paga strong{font:800 30px/1.1 "Bricolage Grotesque"}
+  .paga strong small{font:600 16px Manrope;color:var(--osso2)}
+  .paga p{color:var(--osso2);font-size:15px}
+  .paga.total{background:var(--osso);color:var(--carvao);border-color:var(--osso)}
+  .paga.total .mono,.paga.total p{color:#5d6068}
+  .nota{color:var(--nevoa);font-size:14px;margin-top:14px;max-width:46em}
+
+  /* Destaques */
+  .duas{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:28px}
+  .dest{border:1px solid rgba(255,176,32,.45);border-radius:var(--raio);padding:22px;display:grid;gap:10px;background:linear-gradient(180deg,rgba(255,176,32,.07),rgba(255,176,32,0) 60%)}
+  .dest .mono{color:var(--ambar)}
+  .dest h3{font:800 24px/1.15 "Bricolage Grotesque";text-transform:uppercase}
+  .dest p{color:var(--osso2);font-size:16px}
+  .dest p strong{color:var(--osso)}
+
+  /* Filtros */
+  .filtros{position:sticky;top:0;z-index:20;background:rgba(18,20,23,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linha);margin-top:40px}
+  .filtros .largura{display:flex;gap:8px;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:none}
+  .filtros .largura::-webkit-scrollbar{display:none}
+  .chip{flex:none;border:1px solid var(--linha);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;color:var(--osso2);white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+  .chip:hover{border-color:var(--osso2);color:var(--osso)}
+  .chip[aria-pressed="true"]{background:var(--osso);border-color:var(--osso);color:var(--carvao)}
+  .chip .q{font:500 11px "JetBrains Mono";opacity:.7;margin-left:6px}
+
+  /* Ferramentas */
+  .grade{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:22px}
+  .etapa{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;margin-top:26px}
+  .etapa:first-child{margin-top:0}
+  .etapa h3{font:800 24px/1.1 "Bricolage Grotesque";text-transform:uppercase}
+  .etapa span{color:var(--nevoa);font-size:15px}
+  .fe{display:flex;flex-direction:column;background:var(--carvao2);border:1px solid var(--linha);border-radius:var(--raio);padding:18px;gap:12px}
+  .fe.paga1{border-color:rgba(255,176,32,.55)}
+  .fe-topo{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center}
+  .ini{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--carvao3);border:1px solid var(--linha);font:800 20px/1 "Bricolage Grotesque";color:var(--osso)}
+  .fe.paga1 .ini{background:var(--ambar);border-color:var(--ambar);color:var(--carvao)}
+  .fe h4{font:800 20px/1.15 Manrope}
+  .fe .num{font:500 11px "JetBrains Mono";color:var(--nevoa);letter-spacing:.08em}
+  .selos{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .selo{font:500 10.5px/1 "JetBrains Mono";letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--linha);border-radius:6px;padding:5px 7px;color:var(--osso2)}
+  .selo.pago{color:var(--carvao);background:var(--ambar);border-color:var(--ambar)}
+  .selo.gratis{color:var(--osso);background:var(--carvao3)}
+  .fe dl{display:grid;gap:10px}
+  .fe dt{font:500 11px "JetBrains Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--nevoa)}
+  .fe dd{font-size:15px;line-height:1.5;color:var(--osso2)}
+  .fe dd strong{color:var(--osso)}
+  .fe dt.pega{color:var(--ambar)}
+  .fe dd.pega{color:var(--osso)}
+  .acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+  .bt{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:9px 14px;font-weight:800;font-size:14px;border:1px solid var(--linha);text-decoration:none;transition:background .15s,border-color .15s,color .15s}
+  .bt:hover{border-color:var(--osso2);color:var(--osso)}
+  .bt[aria-expanded="true"]{background:var(--osso);border-color:var(--osso);color:var(--carvao)}
+  .pedido{display:none;background:var(--carvao);border:1px solid var(--linha);border-radius:14px;overflow:hidden}
+  .fe.aberto .pedido{display:block}
+  .pedido header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px 10px 14px;border-bottom:1px solid var(--linha);color:var(--nevoa)}
+  .pedido pre{white-space:pre-wrap;word-wrap:break-word;font:500 14px/1.65 "JetBrains Mono",monospace;padding:14px;color:var(--osso)}
+  .pedido pre mark{background:none;color:var(--ambar)}
+  .copiar{background:var(--ambar);color:var(--carvao);border-radius:999px;padding:7px 14px;font-weight:800;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+  .copiar.ok{background:var(--osso)}
+
+  .regras{list-style:none;display:grid;grid-template-columns:minmax(0,1fr);margin-top:26px;border-top:1px solid var(--linha)}
+  .regras li{display:grid;gap:4px;padding:18px 0;border-bottom:1px solid var(--linha)}
+  .regras strong{font:800 19px/1.3 Manrope}
+  .regras span{color:var(--osso2);font-size:16px}
+
+  footer{border-top:1px solid var(--linha);margin-top:56px;padding-top:28px;padding-bottom:56px;color:var(--nevoa);font-size:15px;display:grid;gap:10px}
+  footer strong{color:var(--osso)}
+
+  @media (min-width:720px){
+    .conta{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .duas{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grade{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .regras{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+  }
+  @media (min-width:1000px){
+    .abre{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);grid-template-areas:"titulo tela" "passos tela";gap:28px 56px;align-items:start;padding-top:44px;padding-bottom:72px}
+    .tela{width:320px}
+    .filtros .largura{flex-wrap:wrap;overflow:visible}
+    .grade{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  }
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important;scroll-behavior:auto!important} }
+</style>
+</head>
+<body>
+
+<div class="largura topo">
+  <a class="marca" href="https://www.instagram.com/theyllonrb/" target="_blank" rel="noopener"><i>TB</i>Theyllon Bonfim</a>
+  <span class="mono">@theyllonrb</span>
+</div>
+
+<header class="largura abre">
+  <div class="a-titulo">
+    <h1><span class="num">14</span> ferramentas para começar um negócio de <em class="s">IA</em></h1>
+    <p class="lead">A lista do vídeo, uma por uma. <strong>Para que serve, até onde vai o grátis e a pegadinha de cada plano antes de você assinar.</strong> No primeiro mês, você paga só duas.</p>
+  </div>
+  <div class="a-passos">
+    <ol class="passos">
+      <li><b>1</b><span><strong>Pague só as duas do começo</strong>O Claude e o seu domínio. O resto começa no plano grátis.</span></li>
+      <li><b>2</b><span><strong>Monte na ordem das etapas</strong>Começar, construir, vender e operar. Não precisa das 14 no primeiro dia.</span></li>
+      <li><b>3</b><span><strong>Pague quando o gatilho chegar</strong>Cada ferramenta diz o momento em que o grátis deixa de servir.</span></li>
+    </ol>
+    <a class="ir" href="#lista">Ver as 14
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </div>
+  <div class="tela">
+    <video src="clipes/reel.mp4" poster="clipes/reel.webp" muted loop playsinline autoplay preload="metadata" aria-label="O vídeo das 14 ferramentas"></video>
+  </div>
+</header>
+
+<section class="largura sec" aria-labelledby="t-mes">
+  <h2 id="t-mes">O primeiro <em class="s">mês</em></h2>
+  <p class="sub">Só duas entram na conta. As outras 12 têm plano grátis ou cobram só quando você usa.</p>
+  <div class="conta">
+    <div class="paga"><span class="mono">Claude Pro</span><strong>US$ 20 <small>por mês</small></strong><p>Cerca de R$ 114. No plano anual sai US$ 17 por mês. Já inclui o Claude Code.</p></div>
+    <div class="paga"><span class="mono">Domínio no Registro.br</span><strong>R$ 40 <small>por ano</small></strong><p>O endereço do seu negócio, como seunegocio.com.br. Paga uma vez e vale 12 meses.</p></div>
+    <div class="paga total"><span class="mono">Total do mês 1</span><strong>≈ R$ 154</strong><p>Depois disso, cerca de R$ 114 por mês até alguma ferramenta passar do grátis.</p></div>
+  </div>
+  <p class="nota">Dólar a R$ 5,70, cotação de 10/12/2026. O valor em reais muda com o dólar e com o IOF do seu cartão.</p>
+</section>
+
+<section class="largura sec" aria-labelledby="t-duas">
+  <h2 id="t-duas">Duas que valem o <em class="s">aviso</em></h2>
+  <div class="duas">
+    <div class="dest">
+      <span class="mono">A que quase ninguém indica</span>
+      <h3>Registro.br</h3>
+      <p>É o registro oficial do .br, mantido pelo NIC.br, uma entidade sem fins lucrativos. <strong>Não tem programa de afiliados</strong>: ninguém ganha comissão indicando. Por isso os tutoriais costumam mandar você para revendas.</p>
+      <p>A revenda pode até cobrar menos no primeiro ano. <strong>Olhe o preço da renovação</strong>, que é o que você paga todo ano depois.</p>
+    </div>
+    <div class="dest">
+      <span class="mono">A que mudou o plano grátis</span>
+      <h3>ManyChat</h3>
+      <p>Desde março de 2026, o plano grátis cobre <strong>só 25 contatos ativos</strong>. Antes eram 1.000. Com um post que dá certo, você passa disso no primeiro dia.</p>
+      <p>O Pro custa <strong>US$ 29 por mês no anual, ou US$ 39 no mensal</strong>, e sobe conforme cresce o número de contatos.</p>
+    </div>
+  </div>
+</section>
+
+<nav class="filtros" id="lista" aria-label="Filtrar por etapa">
+  <div class="largura" id="chips"></div>
+</nav>
+
+<main class="largura">
+  <div class="grade" id="grade"></div>
+</main>
+
+<section class="largura sec" aria-labelledby="t-regras">
+  <h2 id="t-regras">Antes de <em class="s">assinar</em></h2>
+  <p class="sub">O que eu confiro antes de pôr o cartão em qualquer ferramenta.</p>
+  <ul class="regras">
+    <li><strong>Confira o preço no dia.</strong><span>Preço de ferramenta de IA muda toda hora. Os desta página foram conferidos em 15/12/2026; abra o site antes de assinar.</span></li>
+    <li><strong>Leia o que o grátis não deixa.</strong><span>Uso comercial, limite por dia e pausa por falta de uso são as pegadinhas mais comuns. Estão marcadas em cada ferramenta.</span></li>
+    <li><strong>Teste grátis tem data.</strong><span>Se assinar um teste, ponha um lembrete para dois dias antes de começar a cobrança.</span></li>
+    <li><strong>Um cartão só para ferramentas.</strong><span>Um cartão virtual com limite baixo evita surpresa com cobrança por uso, como anúncio e créditos de vídeo.</span></li>
+  </ul>
+</section>
+
+<footer class="largura">
+  <span>Preços e limites conferidos em 15/12/2026 nos sites das ferramentas e em guias de preço. O do ManyChat foi conferido em 10/12/2026.</span>
+  <span>Dúvida sobre alguma delas? Me chama no direct: <strong>@theyllonrb</strong>.</span>
+</footer>
+
+<script>
+const ETAPAS = [
+  { id: 'comecar', nome: 'Começar', frase: 'pensar e ter um endereço' },
+  { id: 'construir', nome: 'Construir', frase: 'site, dados e automações' },
+  { id: 'vender', nome: 'Vender', frase: 'achar cliente e falar com ele' },
+  { id: 'operar', nome: 'Operar', frase: 'atender, cobrar e organizar' },
+];
+
+const F = [
+  { e: 'comecar', n: 'Claude', ini: 'C', paga: true, preco: 'US$ 20/mês', url: 'https://claude.ai',
+    serve: 'O seu sócio para pensar: montar a oferta, escrever textos, planejar o negócio e tirar dúvida.',
+    gratis: 'Tem plano grátis com limite de uso. O Pro custa <strong>US$ 20 por mês</strong> (US$ 17 no anual).',
+    pega: 'O limite do Pro é medido em janelas de horas. O Claude Code não vem no plano grátis.',
+    pedido: 'Quero começar um negócio de [o que você quer vender] para [quem compra]. Me faça 5 perguntas sobre o meu público e, com as respostas, monte uma oferta simples: o que eu entrego, o preço e por que alguém compraria de mim.' },
+  { e: 'comecar', n: 'Registro.br', ini: 'R', paga: true, preco: 'R$ 40/ano', url: 'https://registro.br',
+    serve: 'Registrar o endereço do seu negócio terminado em .com.br, direto no registro oficial.',
+    gratis: 'Não tem grátis. Custa <strong>R$ 40 por ano</strong>.',
+    pega: 'Revendas cobram menos no primeiro ano e mais na renovação. Compare o preço de renovar.',
+    pedido: 'Meu negócio é [o que você faz]. Me sugira 10 nomes de domínio .com.br curtos, fáceis de falar em vídeo e sem hífen. Para cada um, diga por que funciona.' },
+  { e: 'construir', n: 'Claude Code', ini: 'CC', incl: true, preco: 'vem no Claude Pro', url: 'https://www.claude.com/product/claude-code',
+    serve: 'O Claude trabalhando nos arquivos do seu computador: cria site, página de venda e automação, e você só pede.',
+    gratis: 'Já vem no <strong>Claude Pro</strong>, sem custo extra.',
+    pega: 'Usa o mesmo limite do chat. Tarefa grande gasta rápido: peça o plano antes de mandar fazer.',
+    pedido: 'Antes de escrever qualquer código, me mostre um plano em passos para criar [o que você quer: uma página de venda, um formulário...]. Explique cada passo sem termo técnico e espere o meu ok.' },
+  { e: 'construir', n: 'Vercel', ini: 'V', preco: 'Pro US$ 20/mês', url: 'https://vercel.com',
+    serve: 'Colocar o seu site no ar com um endereço de verdade, sem precisar de servidor.',
+    gratis: 'O plano Hobby é grátis. O Pro custa <strong>US$ 20 por mês</strong>.',
+    pega: 'O Hobby é só para uso pessoal, não comercial. Quando o site começar a vender, a regra pede o Pro.',
+    pedido: 'Coloque este site no ar na Vercel e ligue o meu domínio [seunegocio.com.br]. Me diga o que eu preciso clicar no Registro.br para o domínio apontar para o site.' },
+  { e: 'construir', n: 'Supabase', ini: 'S', preco: 'Pro US$ 25/mês', url: 'https://supabase.com',
+    serve: 'Guardar os dados do negócio (clientes, pedidos, cadastros) e fazer o login do seu site.',
+    gratis: 'Até <strong>2 projetos com 500 MB</strong> cada. O Pro começa em <strong>US$ 25 por mês</strong>.',
+    pega: 'No grátis, o projeto pausa depois de uma semana sem uso. E a proteção por linha (RLS) desligada deixa os dados abertos: ligue antes de guardar dado de cliente.',
+    pedido: 'Crie as tabelas no Supabase para guardar [clientes e pedidos] e ligue a proteção por linha (RLS) em todas. Depois me prove que um visitante sem login não consegue ler os dados.' },
+  { e: 'construir', n: 'n8n', ini: 'n8', preco: 'grátis no seu servidor', url: 'https://n8n.io',
+    serve: 'Ligar um app no outro: chegou um pedido, avisa no WhatsApp, salva na planilha, manda o e-mail.',
+    gratis: 'Grátis e <strong>sem limite de execuções</strong> se você instalar num servidor seu. Na nuvem deles é pago e cobra por execução.',
+    pega: 'O grátis tem um custo escondido: cuidar do servidor (atualizar e fazer cópia). Não é a mais fácil da lista.',
+    pedido: 'Quero automatizar isto: quando [acontecer tal coisa], [fazer tal coisa]. Me desenhe o fluxo no n8n passo a passo, nó por nó, e me diga o que preciso conectar.' },
+  { e: 'vender', n: 'Apify', ini: 'A', preco: 'US$ 5/mês de uso grátis', url: 'https://apify.com',
+    serve: 'Robôs prontos que juntam dados públicos da internet: lojas de um nicho, comentários, avaliações, perfis.',
+    gratis: '<strong>US$ 5 de uso por mês</strong>, sem cartão. O que sobra não passa para o mês seguinte.',
+    pega: 'Cada robô cobra diferente, e alguns são de terceiros com preço próprio. Leia o preço do robô antes de rodar. Dado pessoal tem regra (LGPD).',
+    pedido: 'Quero uma lista de [tipo de negócio] em [cidade] para oferecer [o que você vende]. Me indique qual robô do Apify usar, quais campos pedir e quanto deve custar uma lista de 200 resultados.' },
+  { e: 'vender', n: 'ManyChat', ini: 'M', preco: 'grátis até 25 contatos', url: 'https://manychat.com',
+    serve: 'Responder sozinho quem comenta uma palavra no seu post, mandando o link no direct.',
+    gratis: 'Só <strong>25 contatos ativos</strong> desde março de 2026. O Pro custa <strong>US$ 29 por mês</strong> no anual ou US$ 39 no mensal.',
+    pega: 'O grátis acaba no primeiro post que dá certo, e o preço sobe conforme cresce o número de contatos.',
+    pedido: 'Escreva a mensagem do direct automático para quem comentar [PALAVRA] no meu post sobre [assunto]: curta, com o link no fim e uma pergunta que puxe conversa.' },
+  { e: 'vender', n: 'Meta Ads', ini: 'MA', preco: 'você escolhe o valor', url: 'https://www.facebook.com/business/ads',
+    serve: 'Anunciar no Instagram e no Facebook para quem ainda não te conhece.',
+    gratis: 'Não tem mensalidade. Você escolhe <strong>quanto gastar por dia</strong> e pode parar quando quiser.',
+    pega: 'O botão "Turbinar" é o mais fácil e o que dá menos controle. Comece com pouco, um objetivo só, e olhe o resultado antes de aumentar.',
+    pedido: 'Tenho R$ [valor] para anunciar [o que você vende] para [quem compra]. Me monte 3 textos de anúncio curtos e me diga qual público e qual objetivo escolher no Gerenciador de Anúncios.' },
+  { e: 'vender', n: 'Higgsfield', ini: 'H', preco: 'por créditos', url: 'https://higgsfield.ai',
+    serve: 'Criar imagem e vídeo com IA para anúncio e post, sem câmera.',
+    gratis: 'Tem plano grátis com uso limitado. Os pagos são por créditos; o de entrada aparece a <strong>US$ 19 por mês</strong> na página de ajuda deles.',
+    pega: 'Vídeo gasta crédito rápido, o uso comercial pode não valer no grátis, e o preço muda muito. Confira o plano no dia.',
+    pedido: 'Escreva 3 descrições (prompts) para um vídeo de 5 segundos mostrando [seu produto] para um anúncio. Uma com pessoa, uma só com o produto e uma com o resultado que o cliente tem.' },
+  { e: 'operar', n: 'WhatsApp Business', ini: 'W', preco: 'grátis', url: 'https://business.whatsapp.com',
+    serve: 'Atender cliente com catálogo, respostas rápidas, etiquetas e mensagem de ausência.',
+    gratis: 'O <strong>app é grátis</strong>.',
+    pega: 'Robô e automação usam a API do WhatsApp, e a API é cobrada por mensagem pela Meta. O app grátis não faz isso.',
+    pedido: 'Escreva as respostas rápidas do meu WhatsApp Business para [seu negócio]: boas-vindas, preço, como funciona, como pagar e mensagem de ausência. Curtas e no meu tom: [descreva seu jeito de falar].' },
+  { e: 'operar', n: 'Stripe', ini: 'St', preco: 'taxa por venda', url: 'https://stripe.com/br',
+    serve: 'Receber pagamento online: link de pagamento, cartão e assinatura mensal.',
+    gratis: 'Sem mensalidade. Cobra uma <strong>taxa em cada venda</strong>; confira a tabela brasileira no site.',
+    pega: 'Conta nova passa por análise e pode ter dinheiro retido. Confira se o Pix está liberado para a sua conta e o prazo para o dinheiro cair.',
+    pedido: 'Crie no meu site um botão de compra de [produto] por R$ [preço] usando um link de pagamento do Stripe. Depois do pagamento, a pessoa deve ver uma página de obrigado com [o que ela recebe].' },
+  { e: 'operar', n: 'Resend', ini: 'Re', preco: '3.000 e-mails grátis', url: 'https://resend.com',
+    serve: 'Mandar e-mail automático: confirmação de compra, boas-vindas, recuperação de senha.',
+    gratis: '<strong>3.000 e-mails por mês</strong>, no máximo 100 por dia.',
+    pega: 'Precisa de domínio próprio verificado. É aqui que o Registro.br volta.',
+    pedido: 'Configure o Resend para mandar um e-mail de boas-vindas de contato@[seunegocio.com.br] quando alguém comprar. Me diga quais registros colocar no Registro.br para o domínio ser verificado.' },
+  { e: 'operar', n: 'Obsidian', ini: 'O', preco: 'grátis', url: 'https://obsidian.md',
+    serve: 'O caderno do negócio: processos, ideias, clientes e o que funcionou, tudo em notas ligadas.',
+    gratis: '<strong>Grátis</strong>, inclusive para uso em empresa.',
+    pega: 'Sincronizar entre aparelhos (Sync) e publicar na web (Publish) são pagos. O grátis guarda só no seu computador: faça cópia.',
+    pedido: 'Monte a estrutura de pastas e as notas modelo no Obsidian para o meu negócio de [o que você faz]: clientes, ofertas, processos e aprendizados. Me dê o texto de cada modelo.' },
+];
+
+const ico = {
+  copiar: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
+  ir: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+};
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const marcar = (s) => esc(s).replace(/\[([^\]]+)\]/g, '<mark>[$1]</mark>');
+
+let filtro = 'todas';
+const chips = document.getElementById('chips');
+const grade = document.getElementById('grade');
+
+function desenharChips() {
+  const op = [{ id: 'todas', nome: 'Todas', q: F.length }, ...ETAPAS.map((e) => ({ id: e.id, nome: e.nome, q: F.filter((f) => f.e === e.id).length })),
+    { id: 'pagas', nome: 'Pagas no mês 1', q: F.filter((f) => f.paga).length }];
+  chips.innerHTML = op.map((o) => `<button class="chip" type="button" data-f="${o.id}" aria-pressed="${filtro === o.id}">${o.nome}<span class="q">${o.q}</span></button>`).join('');
+}
+
+function cartao(f) {
+  const i = F.indexOf(f) + 1;
+  return `<article class="fe${f.paga ? ' paga1' : ''}">
+    <div class="fe-topo"><span class="ini" aria-hidden="true">${f.ini}</span>
+      <div><span class="num">${String(i).padStart(2, '0')} / 14</span><h4>${f.n}</h4>
+      <div class="selos"><span class="selo ${f.paga ? 'pago' : 'gratis'}">${f.paga ? 'Paga no mês 1' : f.incl ? 'Sem custo extra' : 'Começa sem pagar'}</span><span class="selo">${f.preco}</span></div></div></div>
+    <dl>
+      <dt>Para que serve</dt><dd>${f.serve}</dd>
+      <dt>Até onde vai o grátis</dt><dd>${f.gratis}</dd>
+      <dt class="pega">A pegadinha</dt><dd class="pega">${f.pega}</dd>
+    </dl>
+    <div class="acoes">
+      <button class="bt" type="button" data-abre aria-expanded="false">Pedido para o Claude</button>
+      <a class="bt" href="${f.url}" target="_blank" rel="noopener">Site oficial ${ico.ir}</a>
+    </div>
+    <div class="pedido"><header><span class="mono">Cole no Claude</span><button class="copiar" type="button">${ico.copiar} Copiar</button></header><pre>${marcar(f.pedido)}</pre></div>
+  </article>`;
+}
+
+function desenhar() {
+  desenharChips();
+  let html = '';
+  for (const e of ETAPAS) {
+    const lista = F.filter((f) => f.e === e.id && (filtro === 'todas' || filtro === e.id || (filtro === 'pagas' && f.paga)));
+    if (!lista.length) continue;
+    html += `<div class="etapa"><h3>${e.nome}</h3><span>${e.frase}</span></div>` + lista.map(cartao).join('');
+  }
+  grade.innerHTML = html;
+}
+
+chips.addEventListener('click', (ev) => {
+  const b = ev.target.closest('[data-f]'); if (!b) return;
+  filtro = b.dataset.f; desenhar();
+});
+grade.addEventListener('click', async (ev) => {
+  const ab = ev.target.closest('[data-abre]');
+  if (ab) { const c = ab.closest('.fe'); const on = c.classList.toggle('aberto'); ab.setAttribute('aria-expanded', on); return; }
+  const cp = ev.target.closest('.copiar');
+  if (cp) {
+    const txt = cp.closest('.pedido').querySelector('pre').textContent;
+    try { await navigator.clipboard.writeText(txt); } catch { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+    cp.classList.add('ok'); cp.lastChild.textContent = ' Copiado';
+    setTimeout(() => { cp.classList.remove('ok'); cp.lastChild.textContent = ' Copiar'; }, 1800);
+  }
+});
+desenhar();
+</script>
+</body>
+</html>
