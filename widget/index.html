@@ -134,7 +134,7 @@ const W = [
 ];
 const copiar = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
 document.getElementById('grade').innerHTML = W.map((w, i) => `<article class="fe">
-  <span class="num">${String(i + 1).padStart(2, '0')} / 10 · ${w.u}</span><h4>${w.n}</h4>
+  <span class="num">${String(i + 1).padStart(2, '0')} / 10 · ${w.u}</span><h3>${w.n}</h3>
   <div class="pedido"><header><span class="mono">Cole no Claude</span><button class="copiar" type="button">${copiar} Copiar</button></header><pre>${w.p}</pre></div>
 </article>`).join('');
 </script>

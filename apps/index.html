@@ -128,7 +128,7 @@ const ir = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="
 const copiar = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
 document.getElementById('grade').innerHTML = R.map((r, i) => `<article class="fe">
   <div class="fe-topo"><img src="clipes/${r.logo}.png" alt="" width="52" height="52" loading="lazy">
-    <div><span class="num">${String(i + 1).padStart(2, '0')} / 07 · ${r.estrelas} estrelas</span><h4>${r.repo}</h4>
+    <div><span class="num">${String(i + 1).padStart(2, '0')} / 07 · ${r.estrelas} estrelas</span><h3>${r.repo}</h3>
     <div class="troca">no lugar do <s>${r.app} ${r.preco}/mês</s> <b>grátis</b></div></div></div>
   <img class="print" src="clipes/${r.print}.webp" alt="Página do ${r.repo} no GitHub" loading="lazy">
   <dl>
