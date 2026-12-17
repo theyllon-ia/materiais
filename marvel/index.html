@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sua selfie com o elenco de Doomsday</title>
+<meta name="description" content="Os 5 prompts do carrossel e o passo a passo na Syntx: uma foto sua e você na estreia, na feira e no ônibus com os heróis. Com o que deu errado comigo, para não dar com você.">
+<meta property="og:title" content="Sua selfie com o elenco de Doomsday">
+<meta property="og:description" content="5 prompts prontos e o passo a passo na Syntx.">
+<meta name="theme-color" content="#121417">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comum/pagina.css">
+<style>
+  .tela img{object-position:center 12%}
+  .fotos{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:26px}
+  .foto{display:grid;grid-template-columns:minmax(0,1fr);background:var(--carvao2);border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden}
+  .foto figure{position:relative;background:var(--carvao3)}
+  .foto figure img{width:100%;aspect-ratio:2/3;object-fit:cover}
+  .foto figure figcaption{position:absolute;left:10px;top:10px;font:500 10.5px/1 "JetBrains Mono";letter-spacing:.08em;text-transform:uppercase;background:rgba(18,20,23,.78);color:var(--osso2);padding:6px 8px;border-radius:6px}
+  .foto .corpo{display:flex;flex-direction:column;gap:12px;padding:18px}
+  .foto h3{font:800 21px/1.2 Manrope;text-transform:none}
+  .foto h3 small{display:block;font:500 11px "JetBrains Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--ambar);margin-bottom:5px}
+  .foto .quem{color:var(--nevoa);font-size:14.5px}
+  .foto .pedido pre{max-height:300px;overflow:auto}
+  .syntx{display:grid;gap:14px;margin-top:26px;background:linear-gradient(180deg,rgba(255,176,32,.10),rgba(255,176,32,0) 70%);border:1px solid rgba(255,176,32,.5);border-radius:var(--raio);padding:22px}
+  .syntx strong.g{font:800 30px/1.05 "Bricolage Grotesque"}
+  .syntx p{color:var(--osso2);font-size:15.5px;max-width:46em}
+  .syntx p strong{color:var(--osso)}
+  .syntx .ir{margin-top:4px;justify-self:start}
+  .cupom{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border:2px dashed var(--ambar);border-radius:14px;padding:14px 16px;background:rgba(18,20,23,.5);max-width:520px}
+  .cupom b{display:block;word-break:break-all;font:800 22px/1.2 "JetBrains Mono",monospace;color:var(--ambar);letter-spacing:.04em;margin:4px 0}
+  .cupom small{color:var(--osso2);font-size:14.5px}
+  .cupom .mono{color:var(--nevoa)}
+  .copiar-c{background:var(--ambar);color:var(--carvao);border-radius:999px;padding:10px 18px;font-weight:800;font-size:15px;display:inline-flex;gap:6px;align-items:center}
+  .copiar-c.ok{background:var(--osso)}
+  .doeu{list-style:none;display:grid;gap:12px;margin-top:26px;counter-reset:p}
+  .doeu li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:var(--carvao2);border:1px solid var(--linha);border-radius:var(--raio);padding:16px 18px}
+  .doeu li::before{counter-increment:p;content:counter(p,decimal-leading-zero);font:800 24px/1 "Bricolage Grotesque";color:var(--ambar)}
+  .doeu strong{display:block;font:800 18px/1.3 Manrope;margin-bottom:3px}
+  .doeu span{color:var(--osso2);font-size:15.5px}
+  .check code,.doeu code{font:500 13.5px "JetBrains Mono";color:var(--osso);background:var(--carvao3);padding:1px 6px;border-radius:5px}
+  .refs{margin-top:26px;background:var(--carvao2);border:1px solid var(--linha);border-radius:var(--raio);padding:22px;display:grid;gap:16px;max-width:760px}
+  .refs ol{list-style:none;display:grid;gap:12px;counter-reset:r}
+  .refs li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;color:var(--osso2);font-size:16px}
+  .refs li::before{counter-increment:r;content:counter(r);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--carvao3);color:var(--ambar);font:800 14px/1 Manrope}
+  .refs li strong,.refs li code{color:var(--osso)}
+  .refs code{font:500 13.5px "JetBrains Mono";background:var(--carvao3);padding:1px 6px;border-radius:5px}
+  .refs .dica{border:1px solid rgba(255,176,32,.45);background:rgba(255,176,32,.07);border-radius:14px;padding:14px 16px;color:var(--osso2);font-size:15.5px}
+  .refs .dica b{color:var(--ambar)}
+  .refs .ex{display:grid;gap:8px}
+  .refs .ex div{font:500 13.5px/1.55 "JetBrains Mono";border-radius:12px;padding:12px 14px;background:var(--carvao)}
+  .refs .ex .de{border:1px solid var(--linha);color:var(--nevoa)}
+  .refs .ex .para{border:1px solid rgba(255,176,32,.5);color:var(--osso)}
+  .refs .ex mark{background:none;color:var(--ambar)}
+  .sanfona{margin-top:14px;border:1px solid var(--linha);border-radius:var(--raio);background:var(--carvao2)}
+  .sanfona summary{cursor:pointer;list-style:none;padding:18px 20px;font:800 18px/1.3 Manrope;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .sanfona summary::-webkit-details-marker{display:none}
+  .sanfona summary::after{content:"+";font:800 26px/1 Manrope;color:var(--ambar)}
+  .sanfona[open] summary::after{content:"–"}
+  .sanfona .dentro{padding:0 20px 22px}
+  .sanfona .h2p{font:800 22px/1.2 "Bricolage Grotesque";text-transform:uppercase;display:none}
+  .sanfona .dentro .sub{margin-top:0}
+  .foto .pedido header{justify-content:flex-start;flex-wrap:wrap}
+  @media (min-width:640px){.fotos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (min-width:1000px){.fotos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .foto .pedido{margin-top:auto}
+  @media (min-width:860px){
+    .doeu{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+</style>
+</head>
+<body>
+
+<div class="largura topo">
+  <a class="marca" href="https://www.instagram.com/theyllonrb/" target="_blank" rel="noopener"><i>TB</i>Theyllon Bonfim</a>
+  <span class="mono">@theyllonrb</span>
+</div>
+
+<header class="largura abre">
+  <div class="a-titulo">
+    <h1>Sua selfie com o elenco de <em class="s">Doomsday</em></h1>
+    <p class="lead">As 5 fotos do carrossel saíram de <strong>uma selfie minha e um prompt.</strong> Aqui estão os 5 prompts prontos, o passo a passo na Syntx e tudo o que deu errado comigo, para não dar com você.</p>
+  </div>
+  <div class="a-passos">
+    <ol class="passos">
+      <li><b>1</b><span><strong>Crie a conta na Syntx pelo meu link</strong>Você começa com 5 tokens grátis para testar.</span></li>
+      <li><b>2</b><span><strong>Escolha o GPT Images 2.5 Sunburst</strong>E mande a sua selfie como referência.</span></li>
+      <li><b>3</b><span><strong>Cole um dos 5 prompts e gere</strong>Cada foto leva menos de um minuto.</span></li>
+    </ol>
+    <a class="ir" href="#passo">Ver o passo a passo
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </div>
+  <div class="tela"><img src="fotos/01.jpg" alt="Selfie gerada por IA: o Theyllon na estreia de um filme, cercado de pessoas fantasiadas de heróis e vilões." width="600" height="900"><span class="mono rot">Feita com IA</span></div>
+</header>
+
+<section class="largura sec" aria-labelledby="t-onde">
+  <h2 id="t-onde">Onde <em class="s">fazer</em></h2>
+  <div class="syntx">
+    <span class="mono" style="color:var(--ambar)">Syntx · comece de graça</span>
+    <strong class="g">Tudo o que você viu aqui sai da Syntx.</strong>
+    <p>É a plataforma que eu uso para essas fotos. <strong>Ela tem o modelo que mantém o seu rosto e acerta os personagens</strong>, e ainda junta imagem, vídeo, áudio e os melhores chats de IA num lugar só. Uma conta, sem precisar assinar cinco ferramentas.</p>
+    <div class="cupom">
+      <div><span class="mono">Meu link</span><b id="cupom" data-url="https://syntx.ai/welcome/8asSntct">syntx.ai/welcome/8asSntct</b><small>Você começa com 5 tokens grátis para testar.</small></div>
+      <button class="copiar-cupom copiar-c" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button>
+    </div>
+    <a class="ir" href="https://syntx.ai/welcome/8asSntct" target="_blank" rel="noopener sponsored">Criar minha conta na Syntx
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  </div>
+</section>
+
+<section class="largura sec" id="passo" aria-labelledby="t-passo">
+  <h2 id="t-passo">Passo a passo na <em class="s">Syntx</em></h2>
+  <p class="sub">Vá marcando conforme faz. Fica salvo neste aparelho.</p>
+  <div class="progresso"><div class="barra" data-progresso="marvel"><i></i></div><b>0 de 6</b></div>
+  <ul class="check" data-checklist="marvel">
+    <li><label><input type="checkbox"><div><strong>Crie a sua conta pelo meu link</strong><span>Pelo botão <b>Criar minha conta na Syntx</b>, aqui em cima. Você já ganha 5 tokens grátis para testar.</span></div></label></li>
+    <li><label><input type="checkbox"><div><strong>Gostou? Coloque mais tokens</strong><span>No menu da sua conta, em <code>Comprar Tokens</code>. Os planos começam em € 8,90 por mês.</span></div></label></li>
+    <li><label><input type="checkbox"><div><strong>Abra o gerador de imagem</strong><span>No menu de cima, entre em <code>Design</code>, onde ficam os modelos de imagem.</span></div></label></li>
+    <li><label><input type="checkbox"><div><strong>Escolha o modelo GPT Images 2.5 Sunburst</strong><span>É ele que mantém o seu rosto e acerta os personagens. Outros modelos mudam o rosto.</span></div></label></li>
+    <li><label><input type="checkbox"><div><strong>Envie as suas fotos</strong><span>A primeira foto vira <code>@img1</code>: selfie de frente, bem iluminada, sem óculos escuros. Se puder, mande uma segunda foto sua (<code>@img2</code>), de corpo da cintura para cima: ela segura o seu tipo de corpo.</span></div></label></li>
+    <li><label><input type="checkbox"><div><strong>Cole o prompt e gere</strong><span>Copie um dos 5 prompts abaixo. Se mandou só uma foto, apague o <code>and @img2</code> do texto.</span></div></label></li>
+  </ul>
+</section>
+
+<section class="largura sec" aria-labelledby="t-refs">
+  <h2 id="t-refs">Referências <em class="s">extras</em></h2>
+  <p class="sub">Opcional. É o que deixa o personagem com a cara do ator do filme.</p>
+  <div class="refs">
+    <ol>
+      <li><span><strong><code>@img1</code> é sempre você</strong>: a sua selfie. <code>@img2</code> é uma segunda foto sua, se você mandar.</span></li>
+      <li><span>Quer o personagem com o rosto do ator? Mande a foto do rosto dele depois das suas: ela vira <code>@img3</code>, a próxima <code>@img4</code>, e assim por diante.</span></li>
+      <li><span>Busque no Google uma foto do ator de frente, com o rosto bem visível, e use como referência.</span></li>
+      <li><span>No prompt, troque o começo da descrição do personagem pelo número da foto, como no exemplo abaixo.</span></li>
+      <li><span>Não quer usar fotos extras? Deixe o prompt como está: o personagem vem pelo figurino.</span></li>
+    </ol>
+    <div class="ex">
+      <span class="mono" style="color:var(--nevoa)">Exemplo: o Thor da feira</span>
+      <div class="de">Next to them, a cosplay warrior with long blond hair and beard…</div>
+      <div class="para">Next to them, <mark>@img3 dressed as</mark> a cosplay warrior with long blond hair and beard…</div>
+    </div>
+    <p class="dica"><b>Dica:</b> troque os atores por fotos de amigos seus e coloque a turma toda dentro do filme. Só peça antes.</p>
+  </div>
+</section>
+
+<section class="largura sec" id="pedidos" aria-labelledby="t-pedidos">
+  <h2 id="t-pedidos">Os <em class="s">5</em> prompts</h2>
+  <p class="sub">Os mesmos que geraram as fotos. Estão em inglês porque é como o modelo entende melhor. O que está em âmbar você pode trocar: a sua roupa e o lugar.</p>
+  <div class="fotos" id="lista"></div>
+</section>
+
+<section class="largura sec" aria-labelledby="t-agora">
+  <div class="syntx">
+    <span class="mono" style="color:var(--ambar)">Comece agora</span>
+    <strong class="g">Gere a sua primeira foto hoje.</strong>
+    <p>Crie a conta pelo meu link, ganhe <strong>5 tokens grátis</strong>, escolha um dos 5 prompts e mande a sua selfie. Em menos de um minuto você está na estreia de Doomsday.</p>
+    <a class="ir" href="https://syntx.ai/welcome/8asSntct" target="_blank" rel="noopener sponsored">Criar minha conta na Syntx
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  </div>
+</section>
+
+<section class="largura sec" aria-labelledby="t-mais">
+  <h2 id="t-mais">Deu <em class="s">problema?</em></h2>
+  <p class="sub">Toque para abrir.</p>
+  <details class="sanfona"><summary>O que deu errado comigo (e como evitar)</summary><div class="dentro">
+  <h3 class="h2p" id="t-doeu">O que eu <em class="s">sofri</em></h3>
+  <p class="sub">Levei uma tarde inteira para chegar nessas 5. Os prompts já vêm com essas correções, mas vale saber o porquê.</p>
+  <ol class="doeu">
+    <li><div><strong>O rosto mudava a cada foto</strong><span>Resolveu com duas fotos minhas e a frase "IDENTITY IS THE TOP PRIORITY" no começo do prompt. Com uma foto só, sai alguém parecido.</span></div></li>
+    <li><div><strong>Careta deforma o seu rosto</strong><span>Quando pedi grito, língua de fora ou boca cheia, a IA desmanchava a minha cara. Deixe a careta para os personagens e peça para você um sorriso natural.</span></div></li>
+    <li><div><strong>Corpo inteiro saiu baixinho e gordo</strong><span>Na foto de corpo inteiro a IA inventa o seu corpo. Peça o enquadramento da cintura para cima e mande uma foto sua de corpo.</span></div></li>
+    <li><div><strong>Todas as fotos com a mesma pose</strong><span>Se você sempre segura o celular, todas saem com o mesmo braço esticado. Nos prompts, quem tira a selfie é um personagem: o Deadpool, o Destino, o Coisa.</span></div></li>
+    <li><div><strong>Personagem errado ou irreconhecível</strong><span>Descreva a roupa do filme (capacete dourado com chifres, máscara de metal e capa verde). Com isso a IA entende quem é, mesmo sem você escrever o nome.</span></div></li>
+    <li><div><strong>Consertar um rosto quase nunca dá certo</strong><span>Pedir para trocar só um personagem numa foto pronta muitas vezes trava. Saiu ruim? Gere a foto inteira de novo: sai em menos de um minuto.</span></div></li>
+  </ol>
+</div></details>
+  <details class="sanfona"><summary>Consertos para colar no prompt</summary><div class="dentro">
+  <h3 class="h2p" id="t-erro">Quando der <em class="s">errado</em></h3>
+  <p class="sub">Primeiro gere de novo: muitas vezes a segunda já sai certa. Se continuar, cole um destes no fim do prompt.</p>
+  <div class="grade tres">
+    <article class="fe"><h3>Não parece você</h3><div class="pedido"><header><span class="mono">Cole no fim do prompt</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>The main person's face must match @img1 exactly: copy the face shape, eyes, nose and smile. Do not beautify or change age.</pre></div></article>
+    <article class="fe"><h3>Seu corpo saiu diferente</h3><div class="pedido"><header><span class="mono">Cole no fim do prompt</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>Keep the main person's real body from @img2: same height, same shoulders, same build. Frame from the waist up.</pre></div></article>
+    <article class="fe"><h3>Mãos e dedos estranhos</h3><div class="pedido"><header><span class="mono">Cole no fim do prompt</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>Everyone has five fingers on each hand, in natural positions.</pre></div></article>
+  </div>
+</div></details>
+  <details class="sanfona"><summary>Antes de postar</summary><div class="dentro">
+  <h3 class="h2p" id="t-cuidado">Antes de <em class="s">postar</em></h3>
+  <ul class="regras">
+    <li><strong>Marque "Feito com IA".</strong><span>O Instagram pede para marcar imagem gerada por IA, e muitas vezes detecta sozinho. Marcar evita o post ser escondido.</span></li>
+    <li><strong>Rosto de outra pessoa, só com ela sabendo.</strong><span>Quer pôr um amigo na foto? Peça antes.</span></li>
+    <li><strong>É brincadeira, não propaganda.</strong><span>Os personagens têm dono. Postar por diversão é uma coisa; usar a foto para vender algo é outra.</span></li>
+    <li><strong>Confira os detalhes antes.</strong><span>Dedos, letras e objetos derretidos entregam que é IA. Gerar de novo resolve.</span></li>
+  </ul>
+</div></details>
+</section>
+
+
+
+
+
+
+
+
+
+
+<footer class="largura">
+  <span>Imagens geradas com IA a partir de fotos minhas. Os personagens pertencem aos seus donos. O link da Syntx é de indicação.</span>
+  <span>Fez a sua? Me marca ou manda no direct: <strong>@theyllonrb</strong>.</span>
+</footer>
+<script src="pedidos.js"></script>
+<script src="../comum/pagina.js"></script>
+<script>
+document.querySelector('.copiar-cupom').addEventListener('click', async (ev) => {
+  const bt = ev.currentTarget, txt = document.getElementById('cupom').dataset.url;
+  try { await navigator.clipboard.writeText(txt); } catch { const a = document.createElement('textarea'); a.value = txt; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); }
+  bt.classList.add('ok'); bt.lastChild.textContent = ' Copiado';
+  setTimeout(() => { bt.classList.remove('ok'); bt.lastChild.textContent = ' Copiar'; }, 1800);
+});
+</script>
+</body>
+</html>
