@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monte a sua redação de notícias com IA</title>
+<meta name="description" content="Três jeitos de montar o seu jornal do nicho com IA: do pedido pronto de 5 minutos até o portal completo com 10 agentes.">
+<meta property="og:title" content="Monte a sua redação de notícias com IA">
+<meta property="og:description" content="Nunca mais acorde sem saber o que postar. O passo a passo, com os pedidos prontos para copiar.">
+<meta property="og:image" content="https://theyllon-ia.github.io/materiais/noticia/clipes/inicio.webp">
+<meta name="theme-color" content="#121417">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--carvao:#121417;--carvao2:#1A1D22;--carvao3:#22262C;--linha:#2C3038;--osso:#F2EEE6;--osso2:#C9C4BA;--ambar:#FFB020;--ambar2:#FFC555;--nevoa:#9097A1;--raio:18px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scrollbar-color:var(--linha) var(--carvao)}
+  body{background:var(--carvao);color:var(--osso);font:400 17px/1.6 Manrope,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+  ::selection{background:var(--ambar);color:var(--carvao)}
+  :focus-visible{outline:2px solid var(--ambar);outline-offset:3px;border-radius:8px}
+  a{color:var(--osso);text-decoration-color:var(--ambar);text-underline-offset:3px;text-decoration-thickness:1.5px}
+  a:hover{color:var(--ambar2)}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  img,video{display:block;max-width:100%}
+  em.s{font:italic 400 1.1em/1 "Instrument Serif",serif;color:var(--ambar);letter-spacing:0;text-transform:none}
+  .mono{font:500 12px/1.4 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+  .largura{max-width:1180px;margin:0 auto;padding-left:20px;padding-right:20px}
+  .topo{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px}
+  .marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;text-decoration:none}
+  .marca i{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--osso);color:var(--carvao);font:800 13px/1 "Bricolage Grotesque";font-style:normal}
+  .topo .mono{color:var(--nevoa)}
+
+  .abre{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;padding-top:28px;padding-bottom:56px;align-items:center}
+  h1{font:800 clamp(40px,8vw,78px)/.95 "Bricolage Grotesque",sans-serif;text-transform:uppercase;letter-spacing:-.02em;text-wrap:balance}
+  .lead{font-size:19px;line-height:1.55;color:var(--osso2);margin-top:22px;max-width:34em}
+  .lead strong{color:var(--osso)}
+  .ir{display:inline-flex;margin-top:28px;background:var(--ambar);color:var(--carvao);font-weight:800;border-radius:999px;padding:14px 22px;text-decoration:none}
+  .ir:hover{background:var(--ambar2);color:var(--carvao)}
+  .tela{justify-self:center;width:min(300px,78vw);aspect-ratio:9/16;border-radius:34px;padding:9px;background:#0B0C0E;border:1px solid var(--linha);box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+  .tela video{width:100%;height:100%;object-fit:cover;border-radius:26px;background:var(--carvao2)}
+
+  .sec{border-top:1px solid var(--linha);padding-top:52px;padding-bottom:40px}
+  h2{font:800 clamp(30px,5vw,46px)/1 "Bricolage Grotesque",sans-serif;text-transform:uppercase;letter-spacing:-.01em;text-wrap:balance}
+  .sub{color:var(--osso2);margin-top:12px;max-width:42em}
+
+  .abas{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:28px}
+  .aba{text-align:left;background:var(--carvao2);border:1px solid var(--linha);border-radius:var(--raio);padding:16px 18px;display:grid;gap:4px}
+  .aba strong{font:800 21px/1.2 "Bricolage Grotesque";text-transform:uppercase}
+  .aba span{color:var(--osso2);font-size:15px;line-height:1.45}
+  .aba .mono{color:var(--nevoa)}
+  .aba[aria-selected="true"]{background:var(--osso);border-color:var(--osso);color:var(--carvao)}
+  .aba[aria-selected="true"] span{color:#4a4d55}
+  .caminho{margin-top:28px;display:grid;gap:18px}
+  .caminho[hidden]{display:none}
+
+  .passo{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;background:var(--carvao2);border:1px solid var(--linha);border-radius:var(--raio);padding:20px}
+  .passo>div{min-width:0;display:grid;gap:12px;align-content:start}
+  .passo h3{font:800 22px/1.2 Manrope;display:flex;gap:12px;align-items:baseline}
+  .passo h3 b{font:800 30px/1 "Bricolage Grotesque";color:var(--ambar)}
+  .passo p{color:var(--osso2);font-size:16px}
+  .passo p strong{color:var(--osso)}
+  .clipe{width:min(220px,60vw);justify-self:center;border-radius:16px;border:1px solid var(--linha)}
+  .pronto{font-size:15px!important;border-top:1px solid var(--linha);padding-top:10px}
+  .pedido{background:var(--carvao);border:1px solid var(--linha);border-radius:14px;overflow:hidden}
+  .pedido header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px 10px 14px;border-bottom:1px solid var(--linha);color:var(--nevoa)}
+  .pedido pre{white-space:pre-wrap;word-wrap:break-word;font:500 13.5px/1.65 "JetBrains Mono",monospace;padding:14px}
+  .pedido pre mark{background:none;color:var(--ambar)}
+  .copiar{background:var(--ambar);color:var(--carvao);border-radius:999px;padding:7px 14px;font-weight:800;font-size:14px}
+  .copiar.ok{background:var(--osso)}
+
+  .equipe{list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:26px}
+  .equipe li{border:1px solid var(--linha);border-radius:14px;padding:14px 16px;display:grid;gap:4px;align-content:start}
+  .equipe li.ia{border-color:rgba(255,176,32,.55);background:rgba(255,176,32,.05)}
+  .equipe strong{font:800 18px/1.3 Manrope}
+  .equipe span{color:var(--osso2);font-size:15px;line-height:1.45}
+  .equipe .mono{font-size:11.5px;color:var(--nevoa)}
+  .equipe li.ia .mono{color:var(--ambar)}
+
+  .regras{list-style:none;display:grid;grid-template-columns:minmax(0,1fr);margin-top:26px;border-top:1px solid var(--linha)}
+  .regras li{display:grid;gap:4px;padding:18px 0;border-bottom:1px solid var(--linha);align-content:start}
+  .regras strong{font:800 19px/1.3 Manrope}
+  .regras span{color:var(--osso2);font-size:16px}
+  .telas{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:26px}
+  figure img{border-radius:14px;border:1px solid var(--linha);width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+  figcaption{color:var(--nevoa);font-size:14px;margin-top:8px}
+  .nota{color:var(--nevoa);font-size:14px;margin-top:14px;max-width:46em}
+  footer{border-top:1px solid var(--linha);padding-top:28px;padding-bottom:56px;color:var(--nevoa);font-size:15px;display:grid;gap:10px}
+  footer strong{color:var(--osso)}
+
+  @media (min-width:720px){
+    .abas{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .passo.com-clipe{grid-template-columns:220px minmax(0,1fr);gap:24px}
+    .equipe{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .regras{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+    .telas{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @media (min-width:1000px){
+    .abre{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px;padding-top:44px;padding-bottom:72px}
+    .tela{width:320px}
+  }
+  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="largura topo">
+  <a class="marca" href="https://www.instagram.com/theyllonrb/" target="_blank" rel="noopener"><i>TB</i>Theyllon Bonfim</a>
+  <span class="mono">@theyllonrb</span>
+</div>
+
+<header class="largura abre">
+  <div>
+    <h1>Monte a sua redação de notícias com <em class="s">IA</em></h1>
+    <p class="lead">O Dindinha News é o meu jornal de IA: ele lê as fontes, joga fora o que não presta e me entrega a pauta. <strong>Aqui está como montar um para o seu nicho</strong>, seja ele treino, imóvel, moda ou qualquer outro.</p>
+    <a class="ir" href="#caminhos">Escolher meu caminho</a>
+  </div>
+  <div class="tela">
+    <video src="clipes/reel.mp4" poster="clipes/reel.webp" controls playsinline preload="metadata" aria-label="O vídeo sobre o Dindinha News"></video>
+  </div>
+</header>
+
+<section class="largura sec" id="caminhos">
+  <h2>Três <em class="s">caminhos</em></h2>
+  <p class="sub">Comece pelo primeiro hoje, mesmo que queira o terceiro. Em uma semana você descobre quais fontes prestam, e isso é o que mais pesa no resultado.</p>
+  <div class="abas" role="tablist">
+    <button class="aba" type="button" role="tab" aria-selected="true" data-c="a"><span class="mono">5 minutos</span><strong>A. Um pedido</strong><span>Sem instalar nada. Você cola o texto e recebe a pauta.</span></button>
+    <button class="aba" type="button" role="tab" aria-selected="false" data-c="b"><span class="mono">15 minutos</span><strong>B. Todo dia sozinho</strong><span>A pauta chega sem você pedir.</span></button>
+    <button class="aba" type="button" role="tab" aria-selected="false" data-c="c"><span class="mono">Um fim de semana</span><strong>C. Portal próprio</strong><span>Como o meu, com agentes. Usa o Claude Code, sem você programar.</span></button>
+  </div>
+
+  <div class="caminho" id="c-a" role="tabpanel">
+    <article class="passo"><div>
+      <h3><b>1</b>Peça a pauta de hoje</h3>
+      <p>Abra o Claude ou o ChatGPT com a <strong>busca na web ligada</strong>, cole o pedido e troque o que está entre colchetes.</p>
+      <div class="pedido"><header><span class="mono">Cole na IA</span><button class="copiar" type="button">Copiar</button></header><pre>Você é o editor do meu jornal sobre [seu nicho]. Eu crio conteúdo para [quem te assiste].
+
+Procure na web o que saiu nas últimas 48 horas, no Brasil e fora. Para cada assunto:
+1. Título em português, curto e sem exagero.
+2. O que aconteceu, em duas frases sem termo técnico.
+3. O link de cada fonte e a data de publicação.
+4. Selo: OFICIAL (quem fez confirmou), VÁRIAS FONTES, FONTE ÚNICA ou RUMOR.
+5. Se alguém no Brasil já falou disso.
+6. Um gancho de vídeo de uma frase.
+
+Junte notícia repetida em uma só. Descarte propaganda e opinião sem fato. Se não achar a data ou a fonte, não inclua. Entregue no máximo 8 assuntos, do mais importante para o menos.</pre></div>
+    </div></article>
+    <article class="passo"><div>
+      <h3><b>2</b>Confira antes de postar</h3>
+      <p>A IA erra e às vezes traz notícia velha como se fosse nova. <strong>Abra o link, olhe a data e só depois grave.</strong> Sem link que abre, o assunto não existe.</p>
+    </div></article>
+    <article class="passo"><div>
+      <h3><b>3</b>Transforme em roteiro</h3>
+      <div class="pedido"><header><span class="mono">Na mesma conversa</span><button class="copiar" type="button">Copiar</button></header><pre>Pegue o assunto [número] e escreva um roteiro de vídeo de 30 segundos. A primeira frase tem de dizer o que a pessoa ganha ou perde com isso. Fale como eu falaria, sem termo técnico. Use só o que está nas fontes: onde faltar um dado ou uma opinião minha, escreva [colocar aqui].</pre></div>
+    </div></article>
+  </div>
+
+  <div class="caminho" id="c-b" role="tabpanel" hidden>
+    <article class="passo"><div>
+      <h3><b>1</b>Ajuste o pedido por uns dias</h3>
+      <p>Use o pedido do caminho A e anote o que veio ruim: fonte fraca, assunto fora do nicho, notícia velha. <strong>Escreva essas regras no próprio pedido.</strong></p>
+      <div class="pedido"><header><span class="mono">Para melhorar o pedido</span><button class="copiar" type="button">Copiar</button></header><pre>Reescreva o meu pedido de pauta levando em conta o que deu errado:
+- Fontes em que confio: [lista]
+- Fontes que não quero: [lista]
+- Assuntos que parecem do meu nicho e não são: [exemplos]
+Me entregue o pedido completo, pronto para agendar.</pre></div>
+    </div></article>
+    <article class="passo"><div>
+      <h3><b>2</b>Agende para antes de você acordar</h3>
+      <p>Se o seu app tiver <strong>tarefas agendadas</strong>, crie uma diária com o pedido pronto. O recurso muda conforme o app e o plano: se o seu não tiver, deixe o pedido fixado e rode no café da manhã.</p>
+    </div></article>
+    <article class="passo"><div>
+      <h3><b>3</b>Não repita o que você já postou</h3>
+      <div class="pedido"><header><span class="mono">Acrescente ao pedido</span><button class="copiar" type="button">Copiar</button></header><pre>Antes de responder, compare com os assuntos que já usei: [cole os títulos]. Só repita um deles se houver um fato novo, e diga qual é o fato novo.</pre></div>
+    </div></article>
+  </div>
+
+  <div class="caminho" id="c-c" role="tabpanel" hidden>
+    <p class="sub">Você precisa do Claude Code, que vem no plano Pro (US$ 20 por mês, cerca de R$ 114). Crie uma pasta vazia, abra o Claude Code nela e mande <strong>um pedido por vez</strong>, testando antes de passar para o próximo.</p>
+
+    <article class="passo"><div>
+      <h3><b>1</b>Combine o plano</h3>
+      <div class="pedido"><header><span class="mono">Cole no Claude Code</span><button class="copiar" type="button">Copiar</button></header><pre>Quero um portal de notícias sobre [seu nicho] que roda só no meu computador e abre no navegador. Ele lê minhas fontes, junta notícia repetida, marca rumor e me ajuda a virar notícia em conteúdo. Eu não sei programar. Antes de escrever código, me faça 5 perguntas sobre o meu nicho e me mostre um plano em passos, sem termo técnico. Faça a versão mais simples que funciona.</pre></div>
+      <p class="pronto"><strong>Está pronto quando:</strong> você entende o plano e sabe o que vai aparecer na tela.</p>
+    </div></article>
+
+    <article class="passo com-clipe"><img class="clipe" src="clipes/fontes.webp" loading="lazy" alt="Sites e redes sociais caindo num funil"><div>
+      <h3><b>2</b>Escolha as fontes</h3>
+      <p>Misture site oficial, imprensa de fora, imprensa do Brasil e comunidade. <strong>Poucas e boas</strong>: 15 já dão um jornal. O meu chegou a quase 100 com o tempo.</p>
+      <div class="pedido"><header><span class="mono">Cole no Claude Code</span><button class="copiar" type="button">Copiar</button></header><pre>Procure as melhores fontes sobre [seu nicho]: sites oficiais, imprensa de fora e do Brasil, canais do YouTube e comunidades. Prefira as que têm feed RSS. Teste cada uma de verdade e me entregue a lista só com as que responderam, com o idioma e o motivo de estar ali.</pre></div>
+      <p class="pronto"><strong>Está pronto quando:</strong> cada fonte da lista foi testada e devolveu matérias recentes.</p>
+    </div></article>
+
+    <article class="passo com-clipe"><img class="clipe" src="clipes/funcoes.webp" loading="lazy" alt="Os verbos lê e filtra ao lado dos agentes"><div>
+      <h3><b>3</b>O coletor</h3>
+      <div class="pedido"><header><span class="mono">Cole no Claude Code</span><button class="copiar" type="button">Copiar</button></header><pre>Crie o coletor: ele lê todas as fontes da lista e guarda título, link, data, resumo e de onde veio. Não guarde o mesmo link duas vezes. Se uma fonte falhar, siga com as outras e me mostre qual falhou. Rode agora e me mostre o que veio. Esta parte não deve usar IA.</pre></div>
+      <p class="pronto"><strong>Está pronto quando:</strong> você vê matérias de hoje e sabe quais fontes falharam.</p>
+    </div></article>
+
+    <article class="passo com-clipe"><img class="clipe" src="clipes/repetida.webp" loading="lazy" alt="Cinco cartões iguais virando um"><div>
+      <h3><b>4</b>Notícia repetida vira uma só</h3>
+      <div class="pedido"><header><span class="mono">Cole no Claude Code</span><button class="copiar" type="button">Copiar</button></header><pre>Junte numa única matéria os itens de títulos parecidos, mesmo em idiomas diferentes quando citarem os mesmos nomes. Mostre quantas fontes falaram. Ordene pela força: quantas fontes e o peso de cada uma, perdendo valor com o passar das horas.</pre></div>
+      <p class="pronto"><strong>Está pronto quando:</strong> o mesmo anúncio aparece uma vez, com o número de fontes.</p>
+    </div></article>
+
+    <article class="passo com-clipe"><img class="clipe" src="clipes/filtro.webp" loading="lazy" alt="O filtro mostrando notícias de outro assunto que usam a mesma palavra"><div>
+      <h3><b>5</b>Jogue fora o que não é do nicho</h3>
+      <p>No meu, a palavra <strong>runway</strong> (uma ferramenta de vídeo com IA) trazia pista de aeroporto e desfile de moda. O seu nicho vai ter palavras assim.</p>
+      <div class="pedido"><header><span class="mono">Cole no Claude Code</span><button class="copiar" type="button">Copiar</button></header><pre>Só aceite matéria cujo título tenha um termo claro de [seu nicho]. Palavras com mais de um sentido ([exemplos]) só valem junto de outra pista do nicho. Me mostre o que foi descartado nos últimos 2 dias para eu conferir, e deixe desfazer. Não apague nada.</pre></div>
+      <p class="pronto"><strong>Está pronto quando:</strong> você olhou os descartados e não sentiu falta de nenhum.</p>
+    </div></article>
+
+    <article class="passo com-clipe"><img class="clipe" src="clipes/rumor.webp" loading="lazy" alt="Cartão de notícia sem confirmação"><div>
+      <h3><b>6</b>Selo de rumor</h3>
+      <div class="pedido"><header><span class="mono">Cole no Claude Code</span><button class="copiar" type="button">Copiar</button></header><pre>Coloque um selo em cada matéria: OFICIAL quando uma fonte oficial confirmou; CONFIRMADO quando várias fontes independentes falaram; FONTE ÚNICA; e RUMOR quando ninguém oficial falou e o texto usa "vazou", "supostamente", "deve lançar" ou "segundo fontes".</pre></div>
+      <p class="pronto"><strong>Está pronto quando:</strong> nenhum boato aparece com cara de fato.</p>
+    </div></article>
+
+    <article class="passo com-clipe"><img class="clipe" src="clipes/brasil.webp" loading="lazy" alt="Notícia com o selo Ninguém no Brasil falou"><div>
+      <h3><b>7</b>A edição do dia</h3>
+      <p>Aqui a IA entra: escolhe a manchete, traduz, resume e marca o que <strong>bombou lá fora e ninguém falou no Brasil</strong>.</p>
+      <div class="pedido"><header><span class="mono">Cole no Claude Code</span><button class="copiar" type="button">Copiar</button></header><pre>Crie o editor-chefe: ele recebe as matérias mais fortes e escolhe a manchete, traduz os títulos, escreve uma frase dizendo por que importa para [seu público] e faz um resumo de 1 minuto. Marque "Ninguém no Brasil falou" quando nenhuma fonte brasileira publicou. Regra fixa: usar só o que está nas fontes, nunca inventar fato, número ou data. Use o modelo mais barato que der conta.</pre></div>
+      <p class="pronto"><strong>Está pronto quando:</strong> você lê o resumo e confere três links sem achar invenção.</p>
+    </div></article>
+
+    <article class="passo com-clipe"><img class="clipe" src="clipes/virar.webp" loading="lazy" alt="Botão Criar ideia de vídeo sendo tocado"><div>
+      <h3><b>8</b>O botão que vira roteiro</h3>
+      <div class="pedido"><header><span class="mono">Cole no Claude Code</span><button class="copiar" type="button">Copiar</button></header><pre>Em cada matéria, ponha um botão "Virar roteiro". Ele gera um roteiro de vídeo de 30 a 40 segundos com um gancho na primeira frase, no meu jeito de falar: [descreva ou cole um texto seu]. Use só os fatos das fontes e escreva [colocar aqui] no que depender de mim.</pre></div>
+      <p class="pronto"><strong>Está pronto quando:</strong> você lê o roteiro em voz alta sem tropeçar.</p>
+    </div></article>
+
+    <article class="passo"><div>
+      <h3><b>9</b>Rodar toda manhã</h3>
+      <div class="pedido"><header><span class="mono">Cole no Claude Code</span><button class="copiar" type="button">Copiar</button></header><pre>Faça o portal rodar sozinho todo dia às [hora]. Se o computador estiver desligado, que rode quando ligar. Me avise na tela se algum passo falhar. Crie também um atalho na área de trabalho para abrir o portal.</pre></div>
+      <p class="pronto"><strong>Está pronto quando:</strong> você liga o computador e a edição do dia já está lá.</p>
+    </div></article>
+  </div>
+</section>
+
+<section class="largura sec">
+  <h2>A minha <em class="s">equipe</em></h2>
+  <p class="sub">São 10 agentes, um por função. <strong>Só 4 usam IA</strong>, marcados em âmbar. O resto é programa comum, que não gasta o limite do plano. Não precisa começar com os 10.</p>
+  <img class="clipe" src="clipes/agentes.webp" loading="lazy" alt="Os agentes em volta do logo do Dindinha News" style="margin-top:24px">
+  <ul class="equipe">
+    <li><span class="mono">Programa</span><strong>1. Coletor</strong><span>Lê os sites, as comunidades e os vídeos.</span></li>
+    <li><span class="mono">Programa</span><strong>2. Olheiro do Instagram</strong><span>Lê contas públicas pela API oficial e marca o que passou do normal.</span></li>
+    <li class="ia"><span class="mono">Usa IA</span><strong>3. Caçador do X</strong><span>Procura na web o que estourou no X.</span></li>
+    <li><span class="mono">Programa</span><strong>4. Triador</strong><span>Junta a notícia repetida e mede a força.</span></li>
+    <li class="ia"><span class="mono">Usa IA</span><strong>5. Editor-chefe</strong><span>Escolhe a manchete, dá nota e faz o resumo de 1 minuto.</span></li>
+    <li class="ia"><span class="mono">Usa IA</span><strong>6. Tradutor</strong><span>Põe tudo em português, com o modelo mais barato.</span></li>
+    <li><span class="mono">Programa</span><strong>7. Checador</strong><span>Põe o selo: oficial, confirmado, fonte única ou rumor.</span></li>
+    <li class="ia"><span class="mono">Usa IA</span><strong>8. Redator</strong><span>Abre as fontes e escreve as matérias principais.</span></li>
+    <li><span class="mono">Programa</span><strong>9. Radar Brasil</strong><span>Mostra o que ainda não chegou aqui.</span></li>
+    <li><span class="mono">Programa</span><strong>10. Vigia</strong><span>Avisa quando sai algo enorme ou uma data está chegando.</span></li>
+  </ul>
+</section>
+
+<section class="largura sec">
+  <h2>Como fica <em class="s">pronto</em></h2>
+  <p class="sub">Telas do meu, numa edição de 7 de dezembro de 2026. O seu pode ser bem mais simples.</p>
+  <div class="telas">
+    <figure><img src="clipes/inicio.webp" loading="lazy" alt="Página inicial com a manchete e o resumo de 1 minuto"><figcaption>A capa do dia e o resumo de 1 minuto</figcaption></figure>
+    <figure><img src="clipes/materia.webp" loading="lazy" alt="Matéria com o botão Virar conteúdo"><figcaption>A matéria, com as fontes e o botão de virar conteúdo</figcaption></figure>
+    <figure><img src="clipes/rumores.webp" loading="lazy" alt="Página de rumores"><figcaption>Os rumores ficam separados</figcaption></figure>
+  </div>
+</section>
+
+<section class="largura sec">
+  <h2>Onde costuma <em class="s">travar</em></h2>
+  <ul class="regras">
+    <li><strong>Vem notícia velha.</strong><span>Exija a data de cada item e descarte o que não tem. Mostre a data na tela.</span></li>
+    <li><strong>Vem muita coisa de fora do nicho.</strong><span>Quase sempre é uma palavra com dois sentidos ou uma fonte ampla demais. Ajuste o filtro do passo 5.</span></li>
+    <li><strong>Gasta o limite da IA.</strong><span>Coletar, juntar e marcar rumor não precisam de IA. Deixe a IA só para escolher e escrever, e traduza com o modelo mais barato.</span></li>
+    <li><strong>Instagram não entrega por hashtag.</strong><span>Pela API oficial, isso exige uma análise da Meta. Acompanhar contas profissionais escolhidas funciona.</span></li>
+    <li><strong>Deu erro e você não entendeu.</strong><span>Copie a mensagem inteira, cole no Claude Code e peça: "explique sem termo técnico e conserte".</span></li>
+    <li><strong>Copiar a matéria dos outros.</strong><span>Use a notícia como assunto, escreva com as suas palavras e cite de onde veio.</span></li>
+  </ul>
+</section>
+
+<footer class="largura">
+  <span>Preço do Claude Pro conferido em 15/12/2026, com o dólar a R$ 5,70. Planos e recursos mudam: confira no site antes de assinar.</span>
+  <span>Travou em algum passo? Me chama no direct: <strong>@theyllonrb</strong>.</span>
+</footer>
+
+<script>
+const abas = [...document.querySelectorAll('.aba')];
+abas.forEach((b) => b.addEventListener('click', () => {
+  abas.forEach((o) => { o.setAttribute('aria-selected', o === b); document.getElementById('c-' + o.dataset.c).hidden = o !== b; });
+}));
+document.querySelectorAll('.pedido pre').forEach((p) => { p.innerHTML = p.innerHTML.replace(/\[[^\]]+\]/g, '<mark>$&</mark>'); });
+document.querySelectorAll('.copiar').forEach((b) => b.addEventListener('click', async () => {
+  const txt = b.closest('.pedido').querySelector('pre').textContent;
+  try { await navigator.clipboard.writeText(txt); }
+  catch { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+  b.classList.add('ok'); b.textContent = 'Copiado';
+  setTimeout(() => { b.classList.remove('ok'); b.textContent = 'Copiar'; }, 1800);
+}));
+</script>
+</body>
+</html>
