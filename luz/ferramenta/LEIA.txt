@@ -1,0 +1,63 @@
+LUZ: troca a luz de um vídeo de pessoa falando
+Feito por Theyllon Bonfim (@theyllonrb). Este texto é o passo a passo para o Claude Code.
+
+O QUE FAZ
+Muda só luz, cor e sombra. Rosto, corpo, movimento e som continuam os da gravação.
+Roda no computador da pessoa. O vídeo não é enviado para nenhum servidor pela ferramenta.
+
+REGRAS
+- Fale com a pessoa em português simples. Ela pode não saber nada de programação.
+- Nunca apague nem altere o vídeo original. O resultado é sempre um arquivo novo.
+- Trabalhe só dentro da pasta da pessoa. Não instale nada com permissão de administrador.
+- Antes de instalar, avise que vai baixar cerca de 300 MB e espere o ok.
+- Faça primeiro o teste em uma imagem, mostre, e só faça o vídeo inteiro depois do ok.
+
+1. PREPARAR (só na primeira vez)
+a) Crie a subpasta "luz-ferramenta" e baixe nela este arquivo:
+   https://theyllon-ia.github.io/materiais/luz/ferramenta/luz.py
+   Leia o arquivo antes de rodar. Ele só usa a internet para baixar 3 modelos abertos.
+b) Precisa de Python 3.10 ou mais novo. Se não tiver, explique em uma frase e peça o ok para instalar
+   (Windows: winget install Python.Python.3.13 --scope user   |   Mac: baixe em python.org).
+c) Crie um ambiente separado dentro de "luz-ferramenta" e instale as partes:
+   python -m venv luz-ferramenta/venv
+   Windows:  luz-ferramenta/venv/Scripts/python -m pip install numpy pillow opencv-contrib-python-headless onnxruntime imageio-ffmpeg
+   Mac:      luz-ferramenta/venv/bin/python -m pip install numpy pillow opencv-contrib-python-headless onnxruntime imageio-ffmpeg
+d) Baixe os modelos (114 MB): <python do ambiente> luz-ferramenta/luz.py preparar
+Não precisa instalar ffmpeg: ele já vem junto.
+
+2. TESTE EM UMA IMAGEM
+Uma luz (antes e depois):   <python> luz-ferramenta/luz.py foto "VIDEO.mp4" --tempo 3 --luz neon
+As seis luzes de uma vez:   <python> luz-ferramenta/luz.py foto "VIDEO.mp4" --tempo 3
+--tempo é o segundo do vídeo. Escolha um momento com a pessoa de frente.
+Abra a imagem para a pessoa ver e espere a resposta.
+
+Luzes: noite-azul, fim-de-tarde, softbox, neon, janela, estudio-escuro
+
+3. VÍDEO INTEIRO (só depois do ok)
+<python> luz-ferramenta/luz.py video "VIDEO.mp4" --luz neon
+Antes, diga quanto deve demorar. Num computador antigo, sem placa de vídeo, cada segundo de vídeo leva
+uns 20 segundos. Um vídeo de 30 segundos leva uns 10 minutos. Rode em segundo plano e avise quando acabar.
+Se o vídeo tiver mais de 1 minuto, ofereça fazer primeiro um trecho de 5 segundos (--inicio 10 --fim 15).
+
+AJUSTES
+--claridade 1.2     mais luz no rosto (0.8 deixa mais escuro)
+--forca 0.7         luz nova mais suave, misturada com a original (de 0 a 1)
+--lado direita      a luz principal vem do outro lado da tela
+--inicio 10 --fim 20   só um trecho
+--maior 1280        vídeo menor, fica pronto mais rápido
+--saida nome.mp4    nome do arquivo novo
+
+Se a pessoa pedir uma cor ou um clima que não existe, copie uma das entradas de LUZES no luz.py, mude as
+cores (são vermelho, verde e azul, de 0 para cima) e faça o teste em uma imagem de novo.
+
+SE DER PROBLEMA
+- "Não achei um rosto": tente outro --tempo. A ferramenta é para uma pessoa de frente para a câmera.
+- Cor estranha: pode ser vídeo HDR do iPhone. Grave com HDR desligado (Ajustes > Câmera > Gravar Vídeo).
+- Borda ruim no cabelo ou nos ombros: a parede está parecida demais com a roupa ou o lugar está escuro.
+  Grave com mais claridade e longe da parede.
+- Muito lento: use --maior 1280 ou faça só um trecho.
+
+MODELOS USADOS (baixados dos endereços oficiais, não vêm junto)
+- Robust Video Matting, recorte da pessoa, licença GPL-3.0: github.com/PeterL1n/RobustVideoMatting
+- Depth Anything V2 Small, distância até a câmera, licença Apache-2.0: huggingface.co/onnx-community/depth-anything-v2-small
+- YuNet, onde está o rosto, licença MIT: github.com/opencv/opencv_zoo
