@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O pedido do Wi-Fi lento</title>
+<meta name="description" content="O pedido do vídeo: o Claude mede o seu Wi-Fi, mostra o que está atrapalhando e só muda alguma coisa com o seu ok.">
+<meta property="og:title" content="O pedido do Wi-Fi lento">
+<meta property="og:description" content="Cole no Claude e descubra o que está comendo a sua internet.">
+<meta name="theme-color" content="#121417">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comum/pagina.css">
+<style>
+  .pedidos{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:26px;max-width:820px}
+  .pedidos .fe h3 small{display:block;font:500 12px "JetBrains Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--ambar);margin-bottom:4px}
+  .fe ol{padding-left:20px;display:grid;gap:8px;color:var(--osso2);font-size:15.5px}
+  .fe ol strong{color:var(--osso)}
+  /* Quadro de canais desenhado em HTML (ilustração) */
+  .cn{width:100%;height:100%;border-radius:26px;background:var(--carvao2);padding:34px 18px 18px;display:grid;align-content:start;gap:12px}
+  .cn .mono{color:var(--nevoa);font-size:10.5px}
+  .cn .tit{font:800 22px/1.05 "Bricolage Grotesque";text-transform:uppercase}
+  .cn ul{list-style:none;display:grid;gap:12px;margin-top:6px}
+  .cn li{display:grid;gap:7px;border:1px solid var(--linha);border-radius:14px;padding:12px}
+  .cn li b{display:flex;justify-content:space-between;font:800 14px Manrope}
+  .cn li b i{font:500 11px "JetBrains Mono";color:var(--nevoa);font-style:normal}
+  .cn .pts{display:flex;gap:5px;flex-wrap:wrap}
+  .cn .pts span{width:15px;height:15px;border-radius:50%;background:#E5533D}
+  .cn .pts span.eu{background:var(--ambar)}
+  .cn li.livre{border-color:var(--verde)} .cn li.livre b i{color:var(--verde)}
+</style>
+</head>
+<body>
+
+<div class="largura topo">
+  <a class="marca" href="https://www.instagram.com/theyllonrb/" target="_blank" rel="noopener"><i>TB</i>Theyllon Bonfim</a>
+  <span class="mono">@theyllonrb</span>
+</div>
+
+<header class="largura abre">
+  <div class="a-titulo">
+    <h1>O que está comendo o seu <em class="s">Wi-Fi</em></h1>
+    <p class="lead">Você cola o pedido, o Claude mede tudo e mostra os culpados. <strong>Ele só muda alguma coisa depois do seu ok.</strong></p>
+  </div>
+  <div class="a-passos">
+    <ol class="passos">
+      <li><b>1</b><span><strong>Cole o pedido 1</strong>Ele só olha e mede. Não muda nada.</span></li>
+      <li><b>2</b><span><strong>Leia a lista de culpados</strong>Cada um vem com a prova e o que fazer.</span></li>
+      <li><b>3</b><span><strong>Aprove uma mudança por vez</strong>Ele mede de novo depois de cada uma.</span></li>
+    </ol>
+    <a class="ir" href="#pedidos">Começar
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </div>
+  <div class="tela" role="img" aria-label="Ilustração: o canal 6 tem a sua rede e seis redes vizinhas, e o canal 11 está quase livre.">
+    <div class="cn">
+      <span class="mono">Exemplo · ilustração</span>
+      <p class="tit">Quem está no seu canal</p>
+      <ul>
+        <li><b>Canal 1 <i>4 vizinhos</i></b><div class="pts"><span></span><span></span><span></span><span></span></div></li>
+        <li><b>Canal 6 <i>você + 6 vizinhos</i></b><div class="pts"><span class="eu"></span><span></span><span></span><span></span><span></span><span></span><span></span></div></li>
+        <li class="livre"><b>Canal 11 <i>quase livre</i></b><div class="pts"><span></span></div></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<section class="largura sec" id="pedidos" aria-labelledby="t-pedidos">
+  <h2 id="t-pedidos">Os <em class="s">3</em> pedidos</h2>
+  <p class="sub">Abra o app do Claude no computador, entre na aba <strong>Code</strong>, escolha uma pasta vazia e cole. Use na mesma conversa, em ordem.</p>
+  <div class="pedidos">
+    <article class="fe">
+      <h3><small>1 · só olhar</small>Achar os culpados</h3>
+      <p>Faça no lugar da casa onde a internet é ruim, com o computador no Wi-Fi e não no cabo.</p>
+      <div class="pedido"><header><span class="mono">Cole no Claude</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>Descubra o que está deixando o meu Wi-Fi lento. Eu não entendo de rede: explique em português simples, sem sigla.
+
+Nesta parte, só leia. Não mude nada no computador nem no roteador.
+
+1. Me pergunte quantos mega eu pago. Depois meça a velocidade 3 vezes e me diga a média.
+2. Veja se estou no Wi-Fi ou no cabo, o canal, a faixa (2.4 ou 5) e a força do sinal.
+3. Antes de listar as redes em volta, force uma busca nova: o Windows costuma mostrar só a minha. Depois conte quantas estão no mesmo canal que eu ou em canais que se misturam com o meu.
+4. Mostre quais programas estão usando a internet agora, como download, backup, nuvem e atualização.
+5. Liste os aparelhos ligados na minha rede.
+
+Se algum teste falhar, diga que falhou. Não chute.
+
+No fim, me dê a lista de culpados, do que mais atrapalha para o que menos atrapalha, com a prova de cada um e o que fazer. Pare aí e espere o meu ok.</pre></div>
+    </article>
+    <article class="fe">
+      <h3><small>2 · se for o vizinho</small>Trocar o canal</h3>
+      <p>Use se ele disser que o seu canal está cheio. Para ele abrir a página do roteador, instale a <a href="https://code.claude.com/docs/en/chrome" target="_blank" rel="noopener">extensão do Claude no Chrome</a>. Sem ela, ele diz onde clicar.</p>
+      <div class="pedido"><header><span class="mono">Cole no Claude</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>Pode trocar o canal do meu Wi-Fi.
+
+Abra a página do meu roteador no navegador. Quando pedir a senha, pare: eu digito. Não me peça a senha aqui na conversa.
+
+Anote o canal de hoje, para a gente poder voltar. Escolha o mais livre pelo que você mediu. Na faixa 2.4, use só 1, 6 ou 11. Me diga qual vai ser e espere o meu ok antes de salvar.
+
+Mude só o canal, mais nada. Se você não conseguir mexer na página, me diga onde clicar, um passo por vez.
+
+Quando a internet voltar, meça 3 vezes e compare com antes. Se piorou, volte para o canal antigo.</pre></div>
+    </article>
+    <article class="fe">
+      <h3><small>3 · se continuar lento</small>Ver quem está na sua rede</h3>
+      <p>Trocar a senha do Wi-Fi derruba todo mundo, inclusive a sua TV e o seu celular. Você conecta cada um de novo.</p>
+      <div class="pedido"><header><span class="mono">Cole no Claude</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>Quero saber se tem alguém usando o meu Wi-Fi sem eu saber.
+
+Liste os aparelhos ligados na minha rede e me ajude a descobrir de quem é cada um, pela marca e pelo nome. Compare com a lista que aparece na página do roteador. Lembre que TV, lâmpada, câmera e celular de visita também contam.
+
+Não chame nada de invasor antes de eu confirmar. Se sobrar um que não é meu, me mostre como bloquear e como trocar a senha do Wi-Fi, um passo por vez, e espere o meu ok em cada mudança.</pre></div>
+    </article>
+  </div>
+</section>
+
+<section class="largura sec" aria-labelledby="t-senha">
+  <h2 id="t-senha">A senha da <em class="s">etiqueta</em></h2>
+  <p class="sub">Fica embaixo ou atrás do roteador. Quase sempre são duas, e a que você precisa é a segunda.</p>
+  <div class="blocos">
+    <div class="bloco"><span class="mono">Senha do Wi-Fi</span><strong class="g">A que você já usa</strong><p>É a do celular. Ela não abre a página do roteador.</p></div>
+    <div class="bloco ambar"><span class="mono">Senha do roteador</span><strong class="g">A que você digita</strong><p>Aparece como <strong>admin</strong>, <strong>acesso</strong> ou <strong>login</strong>. Se não estiver lá ou não funcionar, peça para a sua operadora. Digite na página do roteador, nunca na conversa.</p></div>
+  </div>
+</section>
+
+<section class="largura sec" aria-labelledby="t-cuidado">
+  <h2 id="t-cuidado">Se <em class="s">não</em> resolver</h2>
+  <ul class="regras">
+    <li><strong>Teste com o cabo.</strong><span>Ligue o computador direto no roteador. Se continuar lento, o problema não é o Wi-Fi: mostre essa medida para a operadora.</span></li>
+    <li><strong>Só apareceu a sua rede?</strong><span>Abra a lista de Wi-Fi do Windows, espere alguns segundos e peça de novo. No Windows 11, ligue também a Localização.</span></li>
+    <li><strong>O Wi-Fi está longe.</strong><span>Canal nenhum atravessa três paredes. Tire o roteador do chão e de trás da TV e meça outra vez.</span></li>
+    <li><strong>O canal mudou sozinho.</strong><span>Muitos roteadores voltam para o automático quando reiniciam. Se a lentidão voltar, confira o canal.</span></li>
+  </ul>
+</section>
+
+<section class="largura sec" aria-labelledby="t-numeros">
+  <h2 id="t-numeros">De onde vêm os <em class="s">números</em></h2>
+  <p class="sub">Os 43 e 86 mega do vídeo são de um teste publicado pelo criador Vaibhav Sisinty, arredondados: ele foi de 42,8 para 86,4 ao sair do canal 6 para o 11. <strong>O seu resultado pode ser maior, menor ou nenhum.</strong> Depende de o canal ser mesmo o problema na sua casa.</p>
+  <ul class="fontes">
+    <li><a href="https://www.youtube.com/shorts/rIDsrAocYQE" target="_blank" rel="noopener"><span>O teste original<small>Vaibhav Sisinty, YouTube, em inglês</small></span><span aria-hidden="true">↗</span></a></li>
+  </ul>
+</section>
+
+<footer class="largura">
+  <span>Use só na sua rede. Claude é um produto da Anthropic; esta página não tem ligação com a empresa.</span>
+  <span>Deu certo? Me manda o antes e depois no direct: <strong>@theyllonrb</strong>.</span>
+</footer>
+<script src="../comum/pagina.js"></script>
+</body>
+</html>
