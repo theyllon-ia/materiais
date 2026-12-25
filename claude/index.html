@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Edite vídeo com o Claude: o fluxo completo</title>
-<meta name="description" content="O fluxo completo para editar vídeo com o Claude Code: 4 passos, os prompts prontos e a folha de estilo.">
-<meta property="og:title" content="Edite vídeo com o Claude: o fluxo completo">
-<meta property="og:description" content="4 passos, os prompts prontos para colar e a folha de estilo que eu uso.">
-<meta property="og:image" content="https://theyllon-ia.github.io/materiais/claude/clipes/reel.webp">
+<title>Edite vídeo com o Claude: o vídeo do Senna e o editor completo</title>
+<meta name="description" content="Como o vídeo do Senna foi feito, com os pedidos prontos, e o passo a passo para montar o seu editor de vídeo com o Claude.">
+<meta property="og:title" content="Edite vídeo com o Claude">
+<meta property="og:description" content="Como o vídeo do Senna foi feito e o editor completo, com os pedidos prontos para copiar.">
+<meta property="og:image" content="https://theyllon-ia.github.io/materiais/claude/senna/capa.webp">
 <meta name="theme-color" content="#121417">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -181,8 +181,31 @@
   footer{border-top:1px solid var(--linha);margin-top:56px;padding-top:28px;padding-bottom:56px;color:var(--nevoa);font-size:15px;display:grid;gap:10px}
   footer strong{color:var(--osso)}
 
-  @media (min-width:720px){
-    }
+
+  /* Guias: Senna e Editor completo */
+  .guias{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .guia{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;text-align:left;border:1px solid var(--linha);border-radius:16px;padding:10px 14px 10px 10px;color:var(--osso2);transition:border-color .15s,background .15s}
+  .guia img{width:44px;height:58px;object-fit:cover;border-radius:9px;opacity:.6}
+  .guia b{display:block;font:800 17px/1.2 Manrope;color:inherit} .guia small{display:block;font-size:13.5px;line-height:1.35;margin-top:3px;color:var(--nevoa)}
+  .guia:hover{border-color:var(--osso2);color:var(--osso)}
+  .guia[aria-selected="true"]{background:var(--osso);border-color:var(--osso);color:var(--carvao)} .guia[aria-selected="true"] small{color:#565B63} .guia[aria-selected="true"] img{opacity:1}
+  .painel-guia[hidden]{display:none}
+  .troca{color:var(--osso);font-weight:800;text-decoration:underline;text-decoration-color:var(--ambar);text-underline-offset:3px;text-decoration-thickness:1.5px} .troca:hover{color:var(--ambar2)}
+  a.som{color:var(--osso);text-decoration:none;left:20px;justify-content:center} a.som:hover{color:var(--osso)}
+  .sec.primeira{margin-top:0} #painel-senna{padding-bottom:64px}
+  .decisoes li{margin:12px 0!important}
+  .cenas{display:grid;grid-template-columns:minmax(0,1fr);gap:40px 22px;margin-top:32px}
+  .cena{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start}
+  .cena .c{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--carvao3)} .cena video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .cena h3{font:800 23px/1.15 "Bricolage Grotesque";margin:0 0 6px} .cena p{color:var(--osso2);font-size:15.5px;line-height:1.5} .cena p + p{margin-top:8px} .cena p b{color:var(--osso)}
+  .cena .levar{margin-top:12px;border:1px solid var(--linha);border-radius:999px;padding:9px 15px;font-weight:800;font-size:14px;display:inline-flex;gap:7px;align-items:center} .cena .levar:hover{border-color:var(--osso2)} .cena .levar.ok{background:var(--ambar);border-color:var(--ambar);color:var(--carvao)}
+  .etapa{padding-top:44px} .etapa .cab{align-items:center;margin-bottom:16px} .etapa .cab .n{font-size:64px} .etapa .cab h3{font:800 clamp(24px,4vw,32px)/1.1 "Bricolage Grotesque";margin:0}
+  .montar{display:grid;grid-template-columns:minmax(0,1fr);gap:22px} .montar .prompt{margin:0}
+  .campos{display:grid;gap:8px;align-content:start} .campos label{font-weight:800;margin-top:12px} .campos label:first-child{margin-top:0}
+  .campos input{width:100%;font:600 16px/1.4 Manrope;color:var(--osso);background:var(--carvao2);border:1px solid var(--linha);border-radius:12px;padding:13px 14px} .campos input::placeholder{color:var(--nevoa);opacity:1} .campos input:focus{outline:2px solid var(--ambar);outline-offset:1px}
+  .ideias{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px} .ideias button{border:1px solid var(--linha);border-radius:999px;padding:8px 13px;font-size:14px;font-weight:600;color:var(--osso2)} .ideias button:hover{border-color:var(--osso2);color:var(--osso)}
+  @media (max-width:520px){ .guia{grid-template-columns:minmax(0,1fr);padding:12px 14px} .guia img{display:none} }
+  @media (min-width:900px){ .cenas{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 40px} .cena{grid-template-columns:168px minmax(0,1fr);gap:22px} .montar{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:44px} }
   @media (min-width:1000px){
     .abre{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);grid-template-areas:"titulo tela" "resumo tela";gap:28px 56px;align-items:start;padding-top:44px;padding-bottom:72px}
     .tela{width:320px}
@@ -199,6 +222,174 @@
   <span class="mono">@theyllonrb</span>
 </div>
 
+<div class="largura guias" role="tablist" aria-label="O que você quer ver">
+  <button class="guia" role="tab" type="button" id="guia-senna" data-guia="senna" aria-controls="painel-senna" aria-selected="true"><img src="senna/capa.webp" alt="" width="44" height="58"><span><b>Vídeo do Senna</b><small>Como foi feito e como fazer o seu</small></span></button>
+  <button class="guia" role="tab" type="button" id="guia-editor" data-guia="editor" aria-controls="painel-editor" aria-selected="false"><img src="clipes/reel.webp" alt="" width="44" height="58"><span><b>Editor completo</b><small>Monte o seu do zero, em 4 passos</small></span></button>
+</div>
+
+<div class="painel-guia" id="painel-senna" role="tabpanel" aria-labelledby="guia-senna">
+<header class="largura abre">
+  <div class="a-titulo">
+    <h1>Edite uma fala como a do <em class="s">Senna</em></h1>
+    <p class="lead">São 19 segundos, 12 cenas e um capacete que atravessa quase todas. A voz é a original: só saíram as pausas. <strong>Aqui está como o vídeo foi feito e os pedidos prontos para você fazer o seu,</strong> com a sua fala e o seu objeto.</p>
+  </div>
+  <div class="a-resumo">
+    <div class="fatos">
+      <div><b>12</b><span>cenas, uma para cada ideia da fala</span></div>
+      <div><b>1</b><span>objeto colorido, o resto em preto e branco</span></div>
+      <div><b>~3h30</b><span>do primeiro pedido até o post</span></div>
+    </div>
+    <p class="sub" style="margin-top:16px">Pelo celular dá para ver tudo e salvar. Para editar, você vai precisar de um computador com Windows ou Mac.</p>
+    <a class="ir" href="#montador">Montar o meu pedido <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </div>
+  <div class="tela">
+    <video id="reel-senna" src="senna/abertura.mp4" poster="senna/capa.webp" muted loop playsinline preload="metadata" aria-label="Cenas do vídeo do Senna: o capacete amarelo num mundo em preto e branco"></video>
+    <a class="som" href="https://www.instagram.com/reel/DhYTi6og7Ph/" target="_blank" rel="noopener">Ver com som no Instagram</a>
+  </div>
+</header>
+
+<div class="largura">
+  <section class="sec primeira" aria-labelledby="t-verdade">
+    <h2 id="t-verdade">O pedido de duas linhas <em class="s">não basta</em></h2>
+    <div class="corpo" style="margin-top:22px">
+      <div class="texto">
+        <p>No vídeo aparece <em>"Edite esta fala. Não mude uma palavra."</em> Esse é o resumo. O que fez o resultado ficar bom foram quatro decisões tomadas antes e depois dele:</p>
+        <ul class="decisoes">
+          <li><strong>Uma referência analisada.</strong> Antes de criar, o Claude viu um vídeo de que eu gostei quadro a quadro: os cortes, as passagens e a hora de cada palavra.</li>
+          <li><strong>Um objeto só.</strong> Eu escolhi o capacete. Ele é a única coisa colorida em quase todas as cenas, e o seu olho segue ele sem perceber.</li>
+          <li><strong>O storyboard primeiro.</strong> Vi as 12 cenas desenhadas e aprovei antes de qualquer animação.</li>
+          <li><strong>Correção depois.</strong> A primeira versão tinha um ruído forte atrás da voz. Reclamei, ele trocou o som e só então o vídeo ficou bom de assistir.</li>
+        </ul>
+      </div>
+      <div class="visual">
+        <div class="print" role="img" aria-label="Pedidos de correção feitos durante a edição do vídeo do Senna">
+          <div class="barra"><span class="bolas"><i></i><i></i><i></i></span><span>O que eu pedi no caminho</span><span class="tag">pedidos reais</span></div>
+          <div class="dentro chat">
+            <div class="msg eu">Quero o capacete do Senna.</div>
+            <div class="msg eu">Tem algo que deixa o vídeo quase inassistível: faz muito ruído atrás da voz.</div>
+            <div class="msg eu">Adicione meu nome no final, não muito grande, depois que ele termina de levantar a taça.</div>
+            <div class="msg eu">Boa, coloca meu @ embaixo.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t-cenas">
+    <h2 id="t-cenas">8 jeitos de <em class="s">mostrar</em> uma palavra</h2>
+    <p class="sub">A regra do vídeo é esta: a imagem mostra o que a palavra diz, no mesmo instante em que ela é dita. Escolha as cenas que combinam com a sua fala e copie o pedido.</p>
+    <div class="cenas" id="cenas"></div>
+  </section>
+
+  <section class="sec" id="montador" aria-labelledby="t-montador">
+    <h2 id="t-montador">Monte o <em class="s">seu</em></h2>
+    <p class="sub">Primeira vez usando o Claude para editar? Faça antes os passos 1 e 2 da aba <button class="troca" type="button" data-guia="editor" data-alvo="passo-1">Editor completo</button>: eles instalam o que falta. Depois volte aqui.</p>
+
+    <div class="etapa">
+      <div class="cab"><span class="n">1</span><h3>Escolha a fala</h3></div>
+      <div class="texto">
+        <p>De 15 a 25 segundos, com uma ideia só e um final forte. A do Senna termina em "você chega lá". Boas fontes:</p>
+        <ul>
+          <li><strong>Você mesmo.</strong> Grave um áudio no celular, num lugar silencioso, contando algo em que você acredita.</li>
+          <li><strong>Alguém da sua família</strong> ou um cliente, com autorização.</li>
+          <li><strong>Arquivos públicos,</strong> como o discurso do Kennedy sobre a ida à Lua no <a href="https://www.youtube.com/watch?v=GmN1wO_24Ao" target="_blank" rel="noopener">canal da NASA</a>.</li>
+        </ul>
+        <div class="nota"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg><span>Voz de gente famosa e imagem de TV têm dono, e a plataforma pode tirar o vídeo do ar. Para anúncio ou para vender, use a sua fala ou um material liberado.</span></div>
+      </div>
+    </div>
+
+    <div class="etapa">
+      <div class="cab"><span class="n">2</span><h3>Preencha e peça o storyboard</h3></div>
+      <div class="montar">
+        <div class="campos">
+          <label for="m-fala">Sobre o que é a fala?</label>
+          <input id="m-fala" type="text" autocomplete="off" placeholder="não desistir do próprio negócio">
+          <label for="m-objeto">Qual objeto representa você?</label>
+          <input id="m-objeto" type="text" autocomplete="off" placeholder="uma xícara de café vermelha">
+          <div class="ideias" role="group" aria-label="Ideias de objeto">
+            <button type="button">uma xícara de café vermelha</button><button type="button">uma tesoura dourada</button><button type="button">uma chave de casa amarela</button><button type="button">um tênis de corrida laranja</button><button type="button">um caderno azul</button><button type="button">um bolo cor-de-rosa</button>
+          </div>
+          <label for="m-cor">Cor de destaque</label>
+          <input id="m-cor" type="text" autocomplete="off" placeholder="a mesma do objeto">
+        </div>
+        <div class="prompt">
+          <header><span class="mono">Pedido 1 · storyboard</span><button class="copiar" type="button">Copiar</button></header>
+          <pre id="m-saida"></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="etapa">
+      <div class="cab"><span class="n">3</span><h3>Aprove e mande montar</h3></div>
+      <div class="texto">
+        <p>Olhe o storyboard sem som e pergunte: dá para entender a fala só pelas imagens? Troque o que não der. Só depois peça a montagem. O 3D do Senna foi feito no <a href="https://www.blender.org/download/" target="_blank" rel="noopener">Blender</a>, que é grátis, e quem mexe nele é o Claude.</p>
+        <div class="prompt">
+          <header><span class="mono">Pedido 2 · montar</span><button class="copiar" type="button">Copiar</button></header>
+<pre>O storyboard está aprovado. Agora monte o vídeo.
+
+1. Veja se o meu computador aguenta fazer 3D no Blender. Se aguentar, instale o Blender e faça um teste rápido. Se não aguentar, me avise e faça a versão leve: imagens paradas com movimento de câmera, no HyperFrames.
+
+2. Primeiro faça uma imagem parada de cada cena e me mostre. Só anime depois que eu aprovar.
+
+3. Faça as cenas em 1080×1920, 30 quadros por segundo, salvando quadro por quadro, para poder parar e continuar de onde parou.
+
+4. Letras: cada palavra entra junto com a voz. As palavras comuns ficam finas e a palavra forte fica grossa e maior. No máximo 4 palavras por vez, longe das bordas.
+
+5. Sons: uma batida grave quando algo cai ou chega, e um sopro quando a câmera passa de uma cena para outra. Sempre mais baixo que a voz.
+
+6. Antes de me entregar, confira se nenhuma palavra da fala foi cortada e se as letras estão no tempo da voz. Me diga o que você não conseguiu conferir.
+
+7. Salve na pasta Vídeo pronto, sem música. Eu coloco a música pelo Instagram.</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="etapa">
+      <div class="cab"><span class="n">4</span><h3>Filme o monitor, se quiser</h3></div>
+      <div class="texto">
+        <p>A tela que você viu no Reel também é um vídeo: o Claude montou a conversa, a linha do tempo e o resultado crescendo juntos, e eu filmei o meu monitor. Para ter a sua:</p>
+        <div class="prompt">
+          <header><span class="mono">Pedido 3 · tela para filmar</span><button class="copiar" type="button">Copiar</button></header>
+<pre>Monte um segundo vídeo, horizontal, 1920×1080, para eu abrir em tela cheia no monitor e filmar com o celular.
+
+Fundo quase preto. Na tela, ao mesmo tempo:
+- à direita, grande, o vídeo editado tocando;
+- no meio, em cima, a conversa com o meu pedido e uma linha curta sobre cada cena;
+- no meio, embaixo, a gravação original;
+- à esquerda, as miniaturas das cenas aparecendo conforme ficam prontas;
+- no rodapé, a linha do tempo enchendo junto com a fala.
+
+Tudo no mesmo tempo do vídeo editado e com o mesmo som. Deixe 3 segundos parados no começo e no fim, para eu ter tempo de começar a gravar.</pre>
+        </div>
+        <ul>
+          <li>Apague a luz do quarto e filme de lado, não de frente.</li>
+          <li>Apareceram ondas ou listras na imagem? Afaste o celular, use o zoom de 2× e abaixe o brilho do monitor.</li>
+          <li>Segure o dedo na tela do celular para travar o foco e a luz antes de gravar.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t-faq-senna">
+    <h2 id="t-faq-senna">Deu <em class="s">problema</em>?</h2>
+    <div class="faq">
+      <details><summary>Uma palavra da fala saiu cortada<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>Aconteceu no do Senna: o Whisper errou o tempo em até 0,8 segundo e o corte comeu o começo de algumas palavras. Diga a palavra e o momento: "em 0:07 a palavra saiu cortada; confira pelo som, não só pela transcrição".</p></details>
+      <details><summary>Tem ruído ou música atrás da voz<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>Resolva antes de animar. Peça: "meça quanto a voz está acima do ruído, limpe e me mostre um trecho antes e depois". Se não ficar bom, procure uma cópia mais limpa da mesma fala ou grave de novo. Imagem bonita não salva som ruim.</p></details>
+      <details><summary>Meu computador é fraco para 3D<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>Use a versão leve do pedido 2. A ideia do vídeo funciona sem 3D: uma foto do seu objeto, recortada e colorida, sobre fundos em preto e branco.</p></details>
+      <details><summary>O limite do Claude acabou no meio<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>Espere liberar, volte à mesma conversa e escreva "continue de onde parou". Como o pedido manda salvar quadro por quadro, ele não refaz o que já está pronto.</p></details>
+      <details><summary>Qual música usar?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>Coloque pelo próprio Instagram, na hora de postar, com o volume bem abaixo da voz. O Instagram só mostra as músicas que a sua conta pode usar. Escolha uma instrumental que cresça no fim.</p></details>
+    </div>
+    <p class="sub" style="margin-top:28px">Quer editar os seus vídeos do dia a dia, com você falando para a câmera? <button class="troca" type="button" data-guia="editor">Abra o editor completo</button></p>
+  </section>
+</div>
+</div>
+
+<div class="painel-guia" id="painel-editor" role="tabpanel" aria-labelledby="guia-editor" hidden>
 <header class="largura abre">
   <div class="a-titulo">
     <h1>Edite vídeo com o <em class="s">Claude</em></h1>
@@ -546,9 +737,10 @@ Me mostre a folha antes de salvar e pergunte o que eu quero mudar.</pre>
   </section>
 
 </main>
+</div>
 
 <footer class="largura">
-  <span>Fluxo do vídeo "Como montar seu editor de vídeo com IA". Os desenhos marcados como ilustração mostram o caminho e podem ser diferentes da tela do seu aplicativo.</span>
+  <span>Material dos vídeos do Senna e "Como montar seu editor de vídeo com IA". Os desenhos marcados como ilustração mostram o caminho e podem ser diferentes da tela do seu aplicativo.</span>
   <span>Dúvida? Me chama no direct: <strong>@theyllonrb</strong>.</span>
 </footer>
 
@@ -612,8 +804,58 @@ Me mostre a folha antes de salvar e pergunte o que eu quero mudar.</pre>
   });
   desenhar();
 
+  /* Guias */
+  var guias = document.querySelectorAll('.guia'), reelS = document.getElementById('reel-senna'), reelE = document.getElementById('reel');
+  function toca(v, sim) { if (!sim) { v.pause(); return; } if (semMovimento) return; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  function abrir(nome, alvo) {
+    guias.forEach(function (g) { var sim = g.dataset.guia === nome; g.setAttribute('aria-selected', String(sim)); g.tabIndex = sim ? 0 : -1; document.getElementById(g.getAttribute('aria-controls')).hidden = !sim; });
+    toca(reelS, nome === 'senna'); toca(reelE, nome === 'editor');
+    try { history.replaceState(null, '', '#' + (alvo || nome)); } catch (e) {}
+    if (alvo && document.getElementById(alvo)) requestAnimationFrame(function () { document.getElementById(alvo).scrollIntoView({ behavior: 'instant' }); });
+  }
+  guias.forEach(function (g, i) {
+    g.addEventListener('click', function () { abrir(g.dataset.guia); });
+    g.addEventListener('keydown', function (ev) { if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return; var o = guias[1 - i]; o.focus(); abrir(o.dataset.guia); });
+  });
+  document.querySelectorAll('.troca').forEach(function (b) { b.addEventListener('click', function () { abrir(b.dataset.guia, b.dataset.alvo); if (!b.dataset.alvo) window.scrollTo(0, 0); }); });
+  function peloEndereco() { var h = location.hash.slice(1); if (/^passo-/.test(h)) abrir('editor', h); else if (h === 'editor') abrir('editor'); else if (h === 'montador') abrir('senna', h); else abrir('senna'); }
+  peloEndereco(); window.addEventListener('hashchange', peloEndereco);
+
+  /* Cenas do Senna */
+  var CENAS = [["posicao", "\"Posição\"", "Um pelotão inteiro em cinza. Só um capacete tem cor.", "a fala é sobre se destacar, escolher ou ser diferente.", "Na palavra [palavra], mostre várias cópias de [seu objeto] enfileiradas, todas em cinza. Só uma tem cor. A câmera desce entre elas e para na colorida quando a palavra é dita."], ["altura", "\"Altíssimo\" e \"mais baixo\"", "Começa no topo de uma coluna e cai até o chão, sem corte.", "a fala compara dois extremos: muito e pouco, antes e depois.", "Mostre [seu objeto] no topo de uma coluna muito alta na palavra [palavra 1]. A câmera desce pela mesma coluna, sem corte, e chega ao chão na palavra [palavra 2], com uma batida grave."], ["meta", "\"Meta\"", "A linha de chegada se acende casa por casa.", "existe um objetivo, um prazo ou uma conquista.", "Deixe a cena escura, com [seu objeto] parado. Um piso quadriculado de linha de chegada se acende aos poucos na frente dele e fica completo na palavra [palavra]."], ["forca", "\"Força\"", "Um bloco de concreto cai em cima. O chão racha, o capacete não.", "a fala tem pressão, crise ou resistência.", "Na palavra [palavra], um bloco enorme de concreto cai sobre [seu objeto]. O chão racha em volta e [seu objeto] continua inteiro. O impacto tem que cair exatamente na palavra."], ["chuva", "\"Determinação\"", "Temporal forte, e ele não se mexe.", "a ideia é continuar, insistir ou aguentar.", "Mostre [seu objeto] parado debaixo de um temporal à noite, com a água batendo nele e o chão molhado refletindo. Ele não se mexe. A palavra [palavra] aparece também gigante e apagada no fundo."], ["amor", "\"Amor\"", "O caminho dele desenha um coração durante a frase inteira.", "a frase é longa e precisa de algo que prenda até o fim.", "Vista de cima. Enquanto a frase é dita, [seu objeto] anda e deixa um rastro no chão. O rastro forma [um desenho simples] e se fecha exatamente na palavra [palavra]."], ["fe", "\"Fé\"", "Tudo se apaga e sobra um facho de luz.", "a fala fica íntima. É o respiro antes do final.", "Apague tudo. Um único facho de luz vem de cima e ilumina só [seu objeto], bem pequeno no quadro. Pouco movimento e quase nenhum som até a palavra [palavra]."], ["estrada", "\"Você chega lá\"", "Ele corre pela reta em direção ao sol.", "é a conclusão, a parte que a pessoa vai repetir.", "Mostre [seu objeto] avançando por uma estrada reta em direção a um sol enorme na [cor de destaque]. O sol cresce até cobrir a tela inteira e vira o fundo da última cena."]];
+  var campo = function (id) { return document.getElementById(id).value.trim(); };
+  function preenche(x) { return x.replace(/\[seu objeto\]/g, campo('m-objeto') || '[seu objeto]').replace(/\[cor de destaque\]/g, campo('m-cor') || '[cor de destaque]'); }
+  function copiar(texto, feito) {
+    var reserva = function () { var a = document.createElement('textarea'); a.value = texto; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} a.remove(); feito(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(feito, reserva); else reserva();
+  }
+  document.getElementById('cenas').innerHTML = CENAS.map(function (c) {
+    return '<article class="cena"><div class="c"><video muted loop playsinline preload="none" poster="senna/' + c[0] + '.webp" data-src="senna/' + c[0] + '.mp4"></video></div><div><h3>' + c[1] + '</h3><p>' + c[2] + '</p><p><b>Use quando</b> ' + c[3] + '</p><button class="levar" type="button">Copiar o pedido</button></div></article>';
+  }).join('');
+  document.querySelectorAll('.levar').forEach(function (b, i) {
+    b.addEventListener('click', function () { copiar(preenche(CENAS[i][4]), function () { b.innerHTML = ico.ok + ' Copiado'; b.classList.add('ok'); setTimeout(function () { b.textContent = 'Copiar o pedido'; b.classList.remove('ok'); }, 1800); }); });
+  });
+
+  /* Montador do pedido */
+  function montar() {
+    var f = campo('m-fala') || '[sobre o que é a fala]', o = campo('m-objeto') || '[seu objeto]', c = campo('m-cor') || 'a mesma do objeto';
+    var pre = document.getElementById('m-saida');
+    pre.textContent = 'Quero transformar uma fala num vídeo vertical para o Instagram, de 15 a 25 segundos. O áudio está na pasta Vídeo bruto. A fala é sobre: ' + f + '.\n\n' +
+      '1. Transcreva com o Whisper e me mostre o texto. Não mude nenhuma palavra: só tire as pausas longas entre as frases.\n\n' +
+      '2. Confira se a voz está limpa. Se tiver ruído ou música atrás, limpe antes de continuar e me avise se não ficar bom.\n\n' +
+      '3. O objeto do vídeo é ' + o + '. Ele aparece em quase todas as cenas e é a única coisa colorida. Todo o resto é preto, branco e cinza. Cor de destaque: ' + c + '.\n\n' +
+      '4. Separe as palavras mais fortes e crie uma cena para cada uma. A imagem tem que mostrar o que a palavra diz, no instante em que ela é dita.\n\n' +
+      '5. Escreva como cada cena vira a próxima: a câmera corre para o lado, cai, sobe ou atravessa o objeto. Nada de efeito pronto de transição.\n\n' +
+      '6. A última cena lembra a primeira e fica parada por 2 segundos, com a frase mais importante na tela.\n\n' +
+      'Me entregue um storyboard com um desenho de cada cena, o tempo, a fala, o que aparece e a passagem. Pare aí e espere a minha aprovação. Não anime nada ainda.';
+    pre.innerHTML = pre.innerHTML.replace(/\[([^\]]+)\]/g, '<mark>[$1]</mark>');
+  }
+  ['m-fala', 'm-objeto', 'm-cor'].forEach(function (id) { document.getElementById(id).addEventListener('input', montar); });
+  document.querySelectorAll('.ideias button').forEach(function (b) { b.addEventListener('click', function () { document.getElementById('m-objeto').value = b.textContent; montar(); }); });
+  montar();
+
   /* Clipes tocam só quando aparecem */
-  var vids = document.querySelectorAll('.clipes video');
+  var vids = document.querySelectorAll('.clipes video, .cena video');
   if ('IntersectionObserver' in window && !semMovimento) {
     var ob = new IntersectionObserver(function (vs) {
       vs.forEach(function (v) {
@@ -629,7 +871,6 @@ Me mostre a folha antes de salvar e pergunte o que eu quero mudar.</pre>
 
   /* Reel do topo */
   var reel = document.getElementById('reel'), som = document.getElementById('som');
-  if (!semMovimento) { var p = reel.play(); if (p && p.catch) p.catch(function () {}); }
   som.addEventListener('click', function () {
     var ligar = reel.muted;
     reel.muted = !ligar; if (ligar) { reel.currentTime = 0; reel.play(); }
