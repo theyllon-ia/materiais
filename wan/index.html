@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wan 2.2: vídeo com IA sem mensalidade</title>
+<meta name="description" content="O link do Wan 2.2, 5 pedidos prontos para o Claude dirigir o vídeo, 6 movimentos de câmera e o passo a passo.">
+<meta property="og:title" content="Wan 2.2: vídeo com IA sem mensalidade">
+<meta property="og:description" content="O link, os pedidos prontos e o passo a passo.">
+<meta name="theme-color" content="#121417">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comum/pagina.css">
+<style>
+  .pedidos{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:26px;max-width:860px}
+  .pedidos details{background:var(--carvao2);border:1px solid var(--linha);border-radius:var(--raio)}
+  .pedidos summary{list-style:none;cursor:pointer;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:4px 14px;align-items:center}
+  .pedidos summary::-webkit-details-marker{display:none}
+  .pedidos summary h3{font:800 20px/1.2 Manrope;text-transform:none}
+  .pedidos summary p{color:var(--osso2);font-size:15.5px;grid-column:1}
+  .pedidos summary svg{grid-column:2;grid-row:1/3;transition:transform .2s;color:var(--ambar)}
+  .pedidos details[open] summary svg{transform:rotate(180deg)}
+  .pedidos .pedido{margin:0 18px 18px}
+  .mov video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--carvao3)}
+  .acoes-topo{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:30px}
+  .acoes-topo .ir{margin-top:0}
+  .bloco .ir{margin-top:8px;justify-self:start}
+  .so{max-width:860px;margin-top:26px}
+  @media (max-width:999px){.a-passos{margin-top:22px}}
+</style>
+</head>
+<body>
+
+<div class="largura topo">
+  <a class="marca" href="https://www.instagram.com/theyllonrb/" target="_blank" rel="noopener"><i>TB</i>Theyllon Bonfim</a>
+  <span class="mono">@theyllonrb</span>
+</div>
+
+<header class="largura abre">
+  <div class="a-titulo">
+    <h1>Vídeo com IA sem <em class="s">mensalidade</em></h1>
+    <p class="lead">O nome é <strong>Wan 2.2</strong>. Você joga uma foto, o Claude escreve a cena e o Wan transforma em vídeo. Aqui estão o link, os pedidos prontos e o passo a passo.</p>
+  </div>
+  <div class="a-passos">
+    <ol class="passos">
+      <li><b>1</b><span><strong>Copie um pedido</strong>Cole no Claude com a sua foto. Ele devolve o texto de cada cena.</span></li>
+      <li><b>2</b><span><strong>Abra o Wan</strong>Ponha a foto e cole o texto da cena.</span></li>
+      <li><b>3</b><span><strong>Gere e baixe</strong>Cada clipe sai com até 5 segundos. Depois é só juntar.</span></li>
+    </ol>
+    <div class="acoes-topo">
+      <a class="ir" href="https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster" target="_blank" rel="noopener">Abrir o Wan <span aria-hidden="true">↗</span></a>
+      <a href="#pedidos">Ver os pedidos</a>
+    </div>
+  </div>
+  <div class="tela"><video src="clipes/abertura.mp4" poster="clipes/abertura.webp" muted loop playsinline autoplay preload="metadata" aria-label="Cenas oficiais geradas pelo Wan 2.2"></video><span class="rot mono">Cenas do próprio Wan 2.2</span></div>
+</header>
+
+<section class="largura sec" aria-labelledby="t-usar">
+  <h2 id="t-usar">Como usar no <em class="s">navegador</em></h2>
+  <p class="sub">Tudo roda no próprio site, então funciona mesmo se o seu computador for fraco. Não pede cartão.</p>
+  <ul class="regras">
+    <li><strong>1. Crie uma conta grátis.</strong><span>No <a href="https://huggingface.co/join" target="_blank" rel="noopener">Hugging Face</a>, o site onde o Wan está. Com conta você gera mais vídeos por dia do que sem.</span></li>
+    <li><strong>2. Ponha a foto em "Input Image".</strong><span>Foto em pé vira vídeo em pé. Use uma foto nítida, com o assunto inteiro na imagem.</span></li>
+    <li><strong>3. Cole o texto em "Prompt".</strong><span>Apague o que já estiver escrito lá. É o texto em inglês que o Claude te deu.</span></li>
+    <li><strong>4. Em "Duration", escolha 5.</strong><span>É o máximo de segundos de cada clipe.</span></li>
+    <li><strong>5. Clique em "Generate Video".</strong><span>Se aparecer fila, deixe a página aberta.</span></li>
+    <li><strong>6. Baixe antes de fechar.</strong><span>Salve com o número da cena: 1, 2, 3. Não ficou bom? Gere de novo, porque cada tentativa sai diferente.</span></li>
+  </ul>
+  <p class="nota">O grátis do navegador tem limite por dia: pelas regras do site, dá uns 4 clipes de 5 segundos com conta. No dia seguinte renova. Para não ter limite, instale no seu computador, mais abaixo.</p>
+</section>
+
+<section class="largura sec" id="pedidos" aria-labelledby="t-pedidos">
+  <h2 id="t-pedidos">Os <em class="s">5</em> pedidos</h2>
+  <p class="sub">O Claude vira o diretor: escolhe câmera, luz e movimento. Troque o que está em amarelo pelo seu.</p>
+  <div class="pedidos">
+    <details open><summary><h3>Comercial do seu produto</h3><p>Uma foto do produto vira um comercial de 20 segundos.</p><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="pedido"><header><span class="mono">Cole no Claude, com a foto</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>Você é diretor de comerciais. Anexei a foto do meu produto: [nome do produto]. Quem compra é [seu cliente].
+
+Crie um comercial de 20 segundos com 4 clipes, feitos a partir desta foto no Wan 2.2.
+
+Clipe 1: um gancho visual que faz a pessoa parar de rolar.
+Clipe 2: o detalhe que dá vontade de ter.
+Clipe 3: o produto em ação.
+Clipe 4: a imagem final, bonita e quase parada, com espaço vazio para eu pôr o preço depois.
+
+Regras do Wan 2.2, para cada clipe:
+- O clipe nasce da foto e dura no máximo 5 segundos.
+- Um clipe, um movimento de câmera e uma ação só.
+- Escreva em inglês, de 40 a 80 palavras, nesta ordem: o que acontece, movimento da câmera, luz, clima.
+- Não descreva o que já está na foto. Descreva o que se mexe.
+- Não peça texto na tela nem fala.
+- O produto não muda de forma, de cor nem de logo.
+
+Para cada clipe, me dê: uma linha em português dizendo o que eu vou ver e o texto em inglês num bloco separado, pronto para copiar.
+
+No fim, escreva a fala do comercial em português, com no máximo 45 palavras. Use só o que aparece na foto ou o que eu contei. Se faltar informação, me pergunte.</pre></div></details>
+    <details><summary><h3>Influenciadora que não existe</h3><p>Uma personagem com o mesmo rosto em todos os vídeos.</p><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="pedido"><header><span class="mono">Cole no Claude</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>Quero criar uma influenciadora virtual, uma pessoa que não existe, para falar de [seu assunto]. Ela tem [idade, a partir de 25] anos e o estilo dela é [três palavras].
+
+1. Escreva a ficha dela: rosto, cabelo, roupa, casa e jeito de se mexer. Não use nenhuma pessoa real como base.
+2. Escreva um pedido em inglês para eu gerar a foto principal num gerador de imagens. Foto em pé, 9:16, com cara de foto de celular, luz de janela e pele com textura de verdade.
+3. Escreva mais 4 pedidos de foto com a mesma pessoa em lugares diferentes. Eu vou anexar a foto principal em cada um, então comece todos com "same woman as the reference photo".
+4. Para cada foto, escreva o texto que eu vou colar no Wan 2.2 para ela ganhar movimento.
+
+Regras do Wan 2.2, para cada clipe:
+- O clipe nasce da foto e dura no máximo 5 segundos.
+- Um clipe, um movimento de câmera e uma ação só.
+- Escreva em inglês, de 40 a 80 palavras, nesta ordem: o que acontece, movimento da câmera, luz, clima.
+- Não descreva o que já está na foto. Descreva o que se mexe.
+- Não peça texto na tela nem fala.
+- Movimento pequeno e natural: um olhar, um sorriso, ajeitar o cabelo. Quanto menor o movimento, mais real.
+
+Cada texto num bloco separado, pronto para copiar.</pre></div></details>
+    <details><summary><h3>Curta de cinema</h3><p>Uma história de 40 segundos, cena por cena.</p><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="pedido"><header><span class="mono">Cole no Claude</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>Você é diretor de cinema. Quero um curta de 40 segundos sobre [sua ideia em uma frase].
+
+Monte 8 clipes de 5 segundos no Wan 2.2. Comece no meio do problema, vire a história no clipe 5 e termine com uma imagem que a pessoa não esquece.
+
+Primeiro, me mostre a história em 8 linhas simples, em português, e espere o meu ok.
+
+Depois, para cada clipe, me dê dois textos em inglês, em blocos separados:
+A) o pedido da foto que começa o clipe, para um gerador de imagens. Repita em todos a mesma descrição do personagem, da roupa, da hora do dia e das cores.
+B) o texto do movimento, para o Wan 2.2.
+
+Regras do Wan 2.2, para cada clipe:
+- O clipe nasce da foto e dura no máximo 5 segundos.
+- Um clipe, um movimento de câmera e uma ação só.
+- Escreva em inglês, de 40 a 80 palavras, nesta ordem: o que acontece, movimento da câmera, luz, clima.
+- Não descreva o que já está na foto. Descreva o que se mexe.
+- Não peça texto na tela nem fala.
+
+Marque os clipes que continuam o anterior. Neles, em vez de gerar foto nova, eu uso o último quadro do clipe de antes.</pre></div></details>
+    <details><summary><h3>Um mês de Reels</h3><p>12 vídeos planejados a partir de poucas fotos.</p><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="pedido"><header><span class="mono">Cole no Claude, com as fotos</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>Anexei fotos do meu negócio: [o que você vende]. Meu cliente é [quem compra] e a maior dor dele é [a dor].
+
+Monte 12 Reels para o mês, 3 por semana, usando só estas fotos e o Wan 2.2.
+
+Para cada Reel, me dê:
+- o gancho, com até 8 palavras, falando da dor do cliente;
+- quais fotos usar;
+- 2 ou 3 clipes, com o texto em inglês para o Wan;
+- a fala inteira, com até 60 palavras;
+- a legenda, com uma pergunta e um pedido só.
+
+Regras do Wan 2.2, para cada clipe:
+- O clipe nasce da foto e dura no máximo 5 segundos.
+- Um clipe, um movimento de câmera e uma ação só.
+- Escreva em inglês, de 40 a 80 palavras, nesta ordem: o que acontece, movimento da câmera, luz, clima.
+- Não descreva o que já está na foto. Descreva o que se mexe.
+- Não peça texto na tela nem fala.
+
+Não repita gancho. Não invente preço, prazo nem resultado: onde faltar, escreva [colocar aqui].
+
+Comece pelos 3 da primeira semana e espere eu pedir os próximos.</pre></div></details>
+    <details><summary><h3>Juntar os clipes</h3><p>O Claude monta o vídeo final na pasta do seu computador.</p><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="pedido"><header><span class="mono">Cole no app do Claude, aba Code</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>Nesta pasta estão os clipes que eu gerei, com os nomes 1, 2, 3 e assim por diante. Monte um vídeo só.
+
+- Em pé, 1080 por 1920.
+- Na ordem dos números.
+- Corte o começo ou o fim de um clipe se a imagem deformar.
+- Deixe as cores parecidas entre um clipe e outro.
+- Se tiver um arquivo de voz, corte os clipes no ritmo da fala e ponha legenda grande, longe das bordas.
+- Se tiver um arquivo de música, deixe mais baixa que a voz.
+
+Não apague nem mude os clipes originais. Se precisar instalar algo, me diga o que é e espere o meu ok.
+
+No fim, abra o vídeo pronto para eu ver.</pre></div></details>
+  </div>
+</section>
+
+<section class="largura sec" aria-labelledby="t-mov">
+  <h2 id="t-mov"><em class="s">6</em> movimentos de câmera</h2>
+  <p class="sub">Com pressa? Pule o Claude: ponha a sua foto no Wan e cole um destes. Os clipes são do vídeo oficial do Wan e mostram o tipo de movimento. O seu sai com a sua foto.</p>
+  <div class="grade tres">
+    <article class="fe mov"><video src="clipes/persegue.mp4" poster="clipes/persegue.webp" muted loop playsinline preload="none" data-toca aria-label="Exemplo: Perseguição"></video><h3>Perseguição</h3><p>Bom para: carro, moto, tênis, entrega.</p><div class="pedido"><header><span class="mono">Cole no Wan</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>The subject moves forward fast while the camera tracks alongside at low angle, then swings around to the front. Dust and small particles fly through the air. Strong motion in the background, subject stays sharp. Dramatic side light, cinematic action shot, smooth and stable camera.</pre></div></article>
+    <article class="fe mov"><video src="clipes/rosto.mp4" poster="clipes/rosto.webp" muted loop playsinline preload="none" data-toca aria-label="Exemplo: Chegar perto"></video><h3>Chegar perto</h3><p>Bom para: pessoa, produto na mão, comida.</p><div class="pedido"><header><span class="mono">Cole no Wan</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>The camera pushes in slowly and smoothly toward the subject until it fills the frame. The subject makes one small natural movement. Hair and fabric move gently in the breeze. Warm sunlight, soft reflections, shallow depth of field, happy and relaxed mood, cinematic commercial shot.</pre></div></article>
+    <article class="fe mov"><video src="clipes/avanca.mp4" poster="clipes/avanca.webp" muted loop playsinline preload="none" data-toca aria-label="Exemplo: Entrar na cena"></video><h3>Entrar na cena</h3><p>Bom para: loja, restaurante, imóvel, hotel.</p><div class="pedido"><header><span class="mono">Cole no Wan</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>The camera glides forward through the place at eye level, revealing more depth with every second. People in the background walk naturally. Leaves and fabric move in a light wind. Soft daylight, rich detail, calm and inviting mood, one continuous smooth shot, no cuts.</pre></div></article>
+    <article class="fe mov"><video src="clipes/multidao.mp4" poster="clipes/multidao.webp" muted loop playsinline preload="none" data-toca aria-label="Exemplo: Parado na correria"></video><h3>Parado na correria</h3><p>Bom para: frase forte, dor do cliente.</p><div class="pedido"><header><span class="mono">Cole no Wan</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>The main subject stays completely still and looks straight at the camera while people rush past in the foreground, slightly blurred. Fixed camera, no zoom. Golden backlight coming through the windows, warm film colors, quiet and emotional mood, cinematic medium shot.</pre></div></article>
+    <article class="fe mov"><video src="clipes/cima.mp4" poster="clipes/cima.webp" muted loop playsinline preload="none" data-toca aria-label="Exemplo: Visto de cima"></video><h3>Visto de cima</h3><p>Bom para: terreno, evento, esporte, viagem.</p><div class="pedido"><header><span class="mono">Cole no Wan</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>Top-down aerial shot. The camera floats high above and drifts slowly forward while the subject moves through the scene below. Long soft shadows on the ground, clear shapes and textures, bright natural light, smooth drone movement, wide cinematic view.</pre></div></article>
+    <article class="fe mov"><video src="clipes/acao.mp4" poster="clipes/acao.webp" muted loop playsinline preload="none" data-toca aria-label="Exemplo: Ação colada"></video><h3>Ação colada</h3><p>Bom para: esporte, academia, roupa.</p><div class="pedido"><header><span class="mono">Cole no Wan</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>The subject moves at full speed and the camera follows very close, keeping the subject centered. Particles burst into the air with each movement. Crisp sunlight, deep blue sky, powerful energy, realistic physics, sharp subject, stable tracking shot.</pre></div></article>
+  </div>
+</section>
+
+<section class="largura sec" aria-labelledby="t-pc">
+  <h2 id="t-pc">Sem limite, no <em class="s">seu computador</em></h2>
+  <p class="sub">Instalado aí, o Wan gera quantos vídeos você quiser, sem crédito e sem mensalidade. Só que ele exige uma placa de vídeo boa.</p>
+  <div class="blocos tres">
+    <div class="bloco ambar"><span class="mono">Placa de vídeo</span><strong class="g">NVIDIA, 8 GB ou mais</strong><p>É o que o guia do ComfyUI indica para a versão leve. Com pouca memória, demora mais.</p></div>
+    <div class="bloco"><span class="mono">Espaço livre</span><strong class="g">30 GB</strong><p>Só os 3 arquivos do Wan somam 18 GB.</p></div>
+    <div class="bloco"><span class="mono">Como ver a sua</span><strong class="g">Ctrl + Shift + Esc</strong><p>Abra Desempenho, depois GPU, e olhe a <strong>memória dedicada</strong>. Menos de 8? Fique no navegador.</p></div>
+  </div>
+  <div class="so"><div class="pedido"><header><span class="mono">Cole no app do Claude, aba Code</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>Instale o Wan 2.2 no meu computador, para eu gerar vídeo a partir de foto. Eu não sei programar: explique cada passo em português simples.
+
+1. Primeiro, só olhe: qual é a minha placa de vídeo, quanta memória ela tem, a memória do computador e o espaço livre em cada disco. Se a placa não for NVIDIA com 8 GB ou mais, ou se não houver 30 GB livres, pare e me avise.
+
+2. Me diga o que você vai instalar, de onde vem e quanto ocupa. Espere o meu ok.
+
+3. Instale o ComfyUI pelo site oficial: https://www.comfy.org/download
+
+4. Siga o guia oficial, na parte "Wan2.2 TI2V 5B": https://docs.comfy.org/tutorials/video/wan/wan2_2
+São 3 arquivos: o modelo, o VAE e o text encoder. Baixe só dos links desse guia e ponha cada um na pasta que ele indica.
+
+5. Abra o modelo pronto "Wan2.2 5B video generation" e ajuste para a minha placa. Faça um teste curto e pequeno. Se faltar memória, diminua o tamanho e tente de novo.
+
+6. No fim, me mostre como trocar a foto e o texto, onde o vídeo é salvo e como abrir tudo amanhã.
+
+Não instale nada fora desses dois sites sem me perguntar.</pre></div></div>
+</section>
+
+<section class="largura sec" aria-labelledby="t-erro">
+  <h2 id="t-erro">Se não ficou <em class="s">bom</em></h2>
+  <ul class="regras">
+    <li><strong>Mão ou rosto deformou.</strong><span>Peça menos movimento e menos segundos. Rosto pequeno na foto deforma mais.</span></li>
+    <li><strong>O produto mudou de forma.</strong><span>Acrescente no texto: "the product stays exactly the same, only the camera moves".</span></li>
+    <li><strong>Quase não se mexeu.</strong><span>Diga primeiro a ação e use um verbo forte. Corte a descrição do que já está na foto.</span></li>
+    <li><strong>Apareceu "quota".</strong><span>Acabou o limite do dia. Entre com a sua conta ou volte amanhã.</span></li>
+    <li><strong>A página está fora do ar.</strong><span>Acontece, porque é uma demonstração aberta. <a href="https://huggingface.co/spaces?search=wan%202.2" target="_blank" rel="noopener">Procure outra aqui</a> e escolha uma que esteja como "Running".</span></li>
+    <li><strong>A imagem está pequena.</strong><span>No navegador, o lado maior sai com até 832 pixels. O pedido "Juntar os clipes" já entrega em tamanho de Reel.</span></li>
+  </ul>
+</section>
+
+<section class="largura sec" aria-labelledby="t-cuidado">
+  <h2 id="t-cuidado">Antes de <em class="s">postar</em></h2>
+  <ul class="regras">
+    <li><strong>Use fotos suas.</strong><span>No navegador, a foto vai para um site aberto. Nada de documento, foto íntima ou foto de criança. Rosto de outra pessoa, só com autorização.</span></li>
+    <li><strong>Marque que é IA.</strong><span>Principalmente com a influenciadora. No Instagram, ligue o rótulo de IA antes de publicar.</span></li>
+  </ul>
+</section>
+
+<section class="largura sec" aria-labelledby="t-links">
+  <h2 id="t-links">Os <em class="s">links</em></h2>
+  <ul class="fontes">
+    <li><a href="https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster" target="_blank" rel="noopener"><span>Wan 2.2 no navegador<small>Demonstração grátis no Hugging Face</small></span><span aria-hidden="true">↗</span></a></li>
+    <li><a href="https://github.com/Wan-Video/Wan2.2" target="_blank" rel="noopener"><span>Página oficial do Wan 2.2<small>Licença Apache 2.0, que permite uso comercial</small></span><span aria-hidden="true">↗</span></a></li>
+    <li><a href="https://docs.comfy.org/tutorials/video/wan/wan2_2" target="_blank" rel="noopener"><span>Guia de instalação no computador<small>ComfyUI, em inglês</small></span><span aria-hidden="true">↗</span></a></li>
+    <li><a href="https://claude.com/download" target="_blank" rel="noopener"><span>App do Claude<small>Para juntar os clipes e instalar o Wan</small></span><span aria-hidden="true">↗</span></a></li>
+  </ul>
+</section>
+
+<footer class="largura">
+  <span>Clipes do vídeo oficial do Wan 2.2. Esta página não tem ligação com Wan, Hugging Face, ComfyUI nem Anthropic.</span>
+  <span>Fez o seu? Me manda no direct: <strong>@theyllonrb</strong>.</span>
+</footer>
+<script src="../comum/pagina.js"></script>
+<script>
+// Toca só os clipes que estão na tela.
+const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (parado) document.querySelectorAll('video').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+else { const o = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: .35 }); document.querySelectorAll('[data-toca]').forEach((v) => o.observe(v)); }
+</script>
+</body>
+</html>
