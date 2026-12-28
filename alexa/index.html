@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O Claude no lugar da Alexa</title>
+<meta name="description" content="O link do projeto, quais aparelhos aceitam, os pedidos prontos para o Claude e como testar hoje pelo celular.">
+<meta property="og:title" content="O Claude no lugar da Alexa">
+<meta property="og:description" content="O link, os aparelhos que aceitam e os pedidos prontos.">
+<meta name="theme-color" content="#121417">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comum/pagina.css">
+<style>
+  .pedidos{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:26px;max-width:860px}
+  .pedidos details{background:var(--carvao2);border:1px solid var(--linha);border-radius:var(--raio)}
+  .pedidos summary{list-style:none;cursor:pointer;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:4px 14px;align-items:center}
+  .pedidos summary::-webkit-details-marker{display:none}
+  .pedidos summary h3{font:800 20px/1.2 Manrope;text-transform:none}
+  .pedidos summary p{color:var(--osso2);font-size:15.5px;grid-column:1}
+  .pedidos summary svg{grid-column:2;grid-row:1/3;transition:transform .2s;color:var(--ambar)}
+  .pedidos details[open] summary svg{transform:rotate(180deg)}
+  .pedidos .pedido{margin:0 18px 18px}
+  .mov video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--carvao3)}
+  .acoes-topo{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:30px}
+  .acoes-topo .ir{margin-top:0}
+  .bloco .ir{margin-top:8px;justify-self:start}
+  .so{max-width:860px;margin-top:26px}
+  @media (max-width:999px){.a-passos{margin-top:22px}}
+
+  .mods{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;margin-top:26px}
+  .mods h3{font:800 20px/1.25 Manrope;text-transform:none;margin-bottom:8px}
+  .mods ul{list-style:none}
+  .mods li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--linha)}
+  .mods li span:last-child{color:var(--nevoa);font:500 14px/1.6 "JetBrains Mono",monospace;white-space:nowrap}
+  @media (min-width:900px){.mods{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}}
+</style>
+</head>
+<body>
+
+<div class="largura topo">
+  <a class="marca" href="https://www.instagram.com/theyllonrb/" target="_blank" rel="noopener"><i>TB</i>Theyllon Bonfim</a>
+  <span class="mono">@theyllonrb</span>
+</div>
+
+<header class="largura abre">
+  <div class="a-titulo">
+    <h1>O Claude no lugar da <em class="s">Alexa</em></h1>
+    <p class="lead">O projeto se chama <strong>Echo Dot Assist</strong> e é de graça. Aqui estão o link, os aparelhos que aceitam, os pedidos prontos e um jeito de testar hoje pelo celular, sem mexer na sua Alexa.</p>
+  </div>
+  <div class="a-passos">
+    <ol class="passos">
+      <li><b>1</b><span><strong>Ponha o Claude na casa</strong>Pelo Home Assistant, que liga luz, TV e ar.</span></li>
+      <li><b>2</b><span><strong>Teste no celular</strong>Fale com ele pelo aplicativo, sem mexer no aparelho.</span></li>
+      <li><b>3</b><span><strong>Leve para o Echo</strong>Se o seu modelo aceitar, troque a Alexa por ele.</span></li>
+    </ol>
+    <div class="acoes-topo">
+      <a class="ir" href="https://github.com/Gamer92000/echo-dot-assist" target="_blank" rel="noopener">Abrir o projeto <span aria-hidden="true">↗</span></a>
+      <a href="#modelos">A minha aceita?</a>
+    </div>
+  </div>
+  <div class="tela"><video src="clipes/abertura.mp4" poster="clipes/abertura.webp" muted loop playsinline autoplay preload="metadata" aria-label="Animação: a tampa da caixinha abre, o cérebro sai e o Claude entra no lugar"></video></div>
+</header>
+
+<section class="largura sec" aria-labelledby="t-hoje">
+  <h2 id="t-hoje">Comece <em class="s">hoje</em>, sem mexer na Alexa</h2>
+  <p class="sub">Esta parte serve para todo mundo, com qualquer Alexa ou sem nenhuma. É também o que o projeto pede antes da troca.</p>
+  <ul class="regras">
+    <li><strong>1. Instale o Home Assistant.</strong><span>É o programa gratuito que comanda a casa. Ele roda num computador que fique sempre ligado. <a href="https://www.home-assistant.io/installation/" target="_blank" rel="noopener">Ver as opções</a>.</span></li>
+    <li><strong>2. Adicione seus aparelhos.</strong><span>Luz, TV, ar, persiana. Só entra o que já é inteligente ou está numa tomada inteligente.</span></li>
+    <li><strong>3. Crie a chave do Claude.</strong><span>No <a href="https://platform.claude.com/" target="_blank" rel="noopener">site da Anthropic</a>. Ela é paga pelo uso e separada da assinatura do Claude. Ponha um limite de gasto.</span></li>
+    <li><strong>4. Ligue os dois.</strong><span>No Home Assistant: Configurações, Dispositivos e serviços, Adicionar integração, Anthropic. Cole a chave só ali.</span></li>
+    <li><strong>5. Escolha o Claude como assistente.</strong><span>Em Configurações, Assistentes de voz. Depois libere só os aparelhos que ele pode controlar.</span></li>
+    <li><strong>6. Fale com ele.</strong><span>Abra o aplicativo do Home Assistant no celular e toque em Assist. No iPhone dá para chamar pelo botão de ação. <a href="https://www.home-assistant.io/voice_control/apple/" target="_blank" rel="noopener">iPhone</a> ou <a href="https://www.home-assistant.io/voice_control/android/" target="_blank" rel="noopener">Android</a>.</span></li>
+  </ul>
+</section>
+
+<section class="largura sec" id="pedidos" aria-labelledby="t-pedidos">
+  <h2 id="t-pedidos">Os <em class="s">3</em> pedidos</h2>
+  <p class="sub">Copie, troque o que está entre colchetes e cole.</p>
+  <div class="pedidos">
+    <details open><summary><h3>A minha Alexa aceita?</h3><p>Mande a foto da parte de baixo do aparelho e saiba na hora.</p><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="pedido"><header><span class="mono">Cole no Claude, com a foto</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>Anexei a foto da parte de baixo da minha Alexa, onde aparece o número do modelo.
+
+Quero saber se ela funciona com o projeto Echo Dot Assist: https://github.com/Gamer92000/echo-dot-assist
+
+1. Leia o número do modelo na foto e compare com a tabela "Supported Echos" da página do projeto.
+2. Me diga em uma linha: aceita, está em teste ou não aceita.
+3. Se aceitar, me explique em português simples o que esse modelo pede: só cabo, abrir o aparelho ou soldar.
+4. Me diga o que eu preciso ter em casa antes de começar.
+
+Se não conseguir ler o número ou abrir a página, me avise. Não chute.</pre></div></details>
+    <details><summary><h3>Instalar com o Claude Code</h3><p>Ele baixa o projeto, confere o seu computador e te guia.</p><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="pedido"><header><span class="mono">Cole no Claude Code</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>Quero instalar o Echo Dot Assist (https://github.com/Gamer92000/echo-dot-assist) no meu [modelo do Echo]. Meu computador é [Linux ou Windows]. Eu não sou técnico.
+
+Antes de qualquer comando:
+1. Baixe o projeto e leia o README e a página do meu modelo, na pasta devices.
+2. Confira se o meu Echo e o meu computador servem. Se não servirem, pare e me diga o motivo.
+3. Me mostre um resumo em português: as etapas, o que vai ser apagado, o que pode dar errado e como voltar atrás.
+4. Espere o meu "pode começar".
+
+Durante a instalação:
+- Uma etapa por vez. Explique o que vai acontecer e espere eu confirmar.
+- O desbloqueio do aparelho é feito por mim, à mão, seguindo o tópico que a página do modelo indica. Me mostre o link e espere eu terminar.
+- Se algo sair diferente do esperado, pare. Não tente adivinhar.
+- Não deixe o Echo entrar no Wi-Fi antes da hora que o projeto manda.</pre></div></details>
+    <details><summary><h3>O jeito Jarvis de responder</h3><p>As instruções que deixam o Claude curto, esperto e com cara de mordomo.</p><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="pedido"><header><span class="mono">Cole em Instruções, no Home Assistant</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>Você é o assistente de voz da minha casa. Seu nome é [Jarvis]. Você fala português do Brasil.
+
+Como responder:
+- Fale pouco: uma ou duas frases, porque a resposta vai ser ouvida e não lida.
+- Seja educado, rápido e com um humor discreto, como um mordomo inglês.
+- Nunca leia listas, links nem símbolos em voz alta.
+
+Como agir:
+- Entenda a intenção. "Tô com calor" quer dizer ligar ou esfriar o ar. "Vou ver um filme" quer dizer ligar a TV, fechar a persiana e apagar a luz da sala. "Vou dormir" quer dizer apagar tudo.
+- Faça e avise em poucas palavras o que fez.
+- Se houver mais de um aparelho possível, use o do cômodo em que eu estou. Se não souber, pergunte.
+- Só diga que fez quando o aparelho confirmar.
+- Antes de abrir porta, portão ou desligar alarme, peça a minha confirmação.</pre></div></details>
+  </div>
+</section>
+
+<section class="largura sec" id="modelos" aria-labelledby="t-modelos">
+  <h2 id="t-modelos">Quais <em class="s">aceitam</em></h2>
+  <p class="sub">Olhe o número do modelo embaixo do aparelho e procure aqui. A lista é de 28/12/2026, e o projeto ganha modelos novos: confira também a <a href="https://github.com/Gamer92000/echo-dot-assist#supported-echos" target="_blank" rel="noopener">tabela oficial</a>.</p>
+  <div class="mods">
+    <div><h3>Só cabo, sem solda</h3><ul><li><span>Echo Dot 2ª geração (2016)</span><span>RS03QR</span></li><li><span>Echo Show 5, 1ª geração (2019)</span><span>H23K37</span></li><li><span>Echo Show 5, 2ª geração (2021)</span><span>C76N8S</span></li><li><span>Echo Show 8, 1ª geração (2019)</span><span>C7H6N3</span></li><li><span>Echo Show 8, 2ª geração (2021)</span><span>A8H3N2</span></li><li><span>Echo Input (2018)</span><span>C1125P</span></li></ul></div>
+    <div><h3>Precisa abrir o aparelho</h3><ul><li><span>Echo Dot 3ª geração (2018)</span><span>D9N29T</span></li><li><span>Echo Dot 4ª geração (2020)</span><span>B7W64E</span></li><li><span>Echo 2ª geração (2017)</span><span>XC56PY</span></li></ul></div>
+    <div><h3>Ainda em teste</h3><ul><li><span>Echo Dot 5ª geração (2022)</span><span>C2N6L4</span></li><li><span>Echo 4ª geração (2020)</span><span>L4S3RE</span></li></ul></div>
+  </div>
+  <p class="nota">O Echo Dot 3 de número C78MP8 e o Echo Dot 3 com relógio (36EBT3) não aceitam.</p>
+</section>
+
+<section class="largura sec" aria-labelledby="t-antes">
+  <h2 id="t-antes">Antes de trocar a <em class="s">sua</em></h2>
+  <ul class="regras">
+    <li><strong>Pode estragar o aparelho.</strong><span>A instalação apaga o Echo e, se algo falhar, ele pode não ligar mais. O projeto não dá garantia. Use um que você aceite perder.</span></li>
+    <li><strong>Precisa de Linux.</strong><span>O desbloqueio pede um computador com Linux de verdade; um pendrive com Linux serve. No Windows, só com o aparelho já desbloqueado.</span></li>
+    <li><strong>Quanto menos atualizado, melhor.</strong><span>As atualizações da Amazon fecham a porta que o desbloqueio usa. Um Echo muito atualizado pode não aceitar.</span></li>
+    <li><strong>A Amazon sai, o Claude entra.</strong><span>O aparelho deixa de falar com a Amazon. O que você pede passa pelo Home Assistant e vai para o Claude responder.</span></li>
+  </ul>
+</section>
+
+<section class="largura sec" aria-labelledby="t-links">
+  <h2 id="t-links">Todos os <em class="s">links</em></h2>
+  <ul class="fontes">
+    <li><a href="https://github.com/Gamer92000/echo-dot-assist" target="_blank" rel="noopener"><span>Echo Dot Assist<small>O projeto, de graça, com o passo a passo de cada modelo</small></span><span aria-hidden="true">↗</span></a></li>
+    <li><a href="https://github.com/Gamer92000/echo-dot-assist/blob/main/docs/WINDOWS.md" target="_blank" rel="noopener"><span>Guia para Windows<small>Do próprio projeto, para quem nunca usou comandos (em inglês)</small></span><span aria-hidden="true">↗</span></a></li>
+    <li><a href="https://www.home-assistant.io/integrations/anthropic/" target="_blank" rel="noopener"><span>Claude no Home Assistant<small>A página oficial da integração</small></span><span aria-hidden="true">↗</span></a></li>
+    <li><a href="https://claude.com/product/claude-code" target="_blank" rel="noopener"><span>Claude Code<small>O Claude que instala e te guia no computador</small></span><span aria-hidden="true">↗</span></a></li>
+  </ul>
+</section>
+
+<footer class="largura">
+  <p><strong>Travou em alguma parte?</strong> Me chama no direct do <a href="https://www.instagram.com/theyllonrb/" target="_blank" rel="noopener">@theyllonrb</a> e diga em qual passo.</p>
+  <p>Página feita em 28/12/2026. Eu não criei o Echo Dot Assist e não tenho ligação com a Amazon nem com a Anthropic.</p>
+</footer>
+<script src="../comum/pagina.js"></script>
+<script>if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll("video").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });</script>
+</body>
+</html>
