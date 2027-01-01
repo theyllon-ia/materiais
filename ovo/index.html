@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>As 12 palavras que tiram a cara de IA</title>
+<meta name="description" content="Os 12 pedidos do vídeo do carro do ovo, prontos para colar, com o antes e o depois de cada um.">
+<meta property="og:title" content="As 12 palavras que tiram a cara de IA">
+<meta property="og:description" content="Copie, cole e melhore uma coisa de cada vez.">
+<meta name="theme-color" content="#121417">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comum/pagina.css">
+<style>
+  .pedidos{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:26px;max-width:860px}
+  .pedidos details{background:var(--carvao2);border:1px solid var(--linha);border-radius:var(--raio)}
+  .pedidos summary{list-style:none;cursor:pointer;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:4px 14px;align-items:center}
+  .pedidos summary::-webkit-details-marker{display:none}
+  .pedidos summary h3{font:800 20px/1.2 Manrope;text-transform:none}
+  .pedidos summary p{color:var(--osso2);font-size:15.5px;grid-column:1}
+  .pedidos summary svg{grid-column:2;grid-row:1/3;transition:transform .2s;color:var(--ambar)}
+  .pedidos details[open] summary svg{transform:rotate(180deg)}
+  .pedidos .pedido{margin:0 18px 18px}
+  .mov video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--carvao3)}
+  .acoes-topo{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:30px}
+  .acoes-topo .ir{margin-top:0}
+  .bloco .ir{margin-top:8px;justify-self:start}
+  .so{max-width:860px;margin-top:26px}
+  @media (max-width:999px){.a-passos{margin-top:22px}}
+
+.duzia{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 22px;list-style:none;padding:0;margin:26px 0 0}
+.duzia>li{display:flex;flex-direction:column;gap:12px;min-width:0}
+.duzia h3{margin:0;font-size:1.35rem}
+.duzia h3+p{margin:2px 0 0;opacity:.75}
+.duzia .pedido{margin:0;flex:1}
+.comp{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/4;background:#1b1e22;--x:50%}
+.comp img,.comp video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.comp .an{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.comp .ri{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+.comp .ri::after{content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#fff}
+.comp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+#onde h3{margin-top:44px}#onde .sub + h3{margin-top:28px}#onde .nota{margin-bottom:14px}
+.comp:focus-within{outline:3px solid #E8A33D;outline-offset:3px}
+</style>
+</head>
+<body>
+
+<div class="largura topo">
+  <a class="marca" href="https://www.instagram.com/theyllonrb/" target="_blank" rel="noopener"><i>TB</i>Theyllon Bonfim</a>
+  <span class="mono">@theyllonrb</span>
+</div>
+
+<header class="largura abre">
+  <div class="a-titulo">
+    <h1>As 12 palavras de <em class="s">edição</em></h1>
+    <p class="lead">Pedir "deixa realista" não muda nada, porque não diz o que mudar. Estas 12 dizem. Cada uma já vem escrita, é só colar.</p>
+  </div>
+  <div class="a-passos">
+    <ol class="passos">
+      <li><b>1</b><span><strong>Comece pelo feio</strong>Peça a cena simples, sem capricho.</span></li>
+      <li><b>2</b><span><strong>Uma palavra por vez</strong>Cole, olhe o que mudou, passe para a próxima.</span></li>
+      <li><b>3</b><span><strong>Pare quando gostar</strong>Nem toda cena precisa das 12.</span></li>
+    </ol>
+    <div class="acoes-topo"><a class="ir" href="#palavras">Ver as 12</a></div>
+  </div>
+  <div class="tela"><video src="fotos/abertura.mp4" poster="fotos/abertura.webp" muted loop playsinline autoplay preload="metadata" aria-label="A Kombi do ovo passando do desenho simples à cena realista"></video></div>
+</header>
+
+<section class="largura sec" id="palavras" aria-labelledby="t-pal">
+  <h2 id="t-pal">As doze, <em class="s">prontas</em> para colar</h2>
+  <p class="sub">Arraste o dedo na imagem para ver o antes e o depois. São quadros do próprio vídeo.</p>
+  <ol class="duzia">
+    <li><div class="comp"><img src="fotos/1-b.webp" alt="Depois de textura" loading="lazy" width="540" height="720"><div class="an"><img src="fotos/1-a.webp" alt="Antes de textura" loading="lazy" width="540" height="720"></div><span class="ri" aria-hidden="true"></span><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois de textura"></div><div><h3>1. Textura</h3><p>O muro ganha reboco.</p></div><div class="pedido so"><header><span class="mono">Cole depois da anterior</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>Textura: dê a cada material a sua superfície. Parede com reboco manchado e tijolo aparecendo onde descascou, chão com grão e mancha, planta com folha de verdade. Nada de cor lisa.</pre></div></li>
+    <li><div class="comp"><img src="fotos/2-b.webp" alt="Depois de relevo" loading="lazy" width="540" height="720"><div class="an"><img src="fotos/2-a.webp" alt="Antes de relevo" loading="lazy" width="540" height="720"></div><span class="ri" aria-hidden="true"></span><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois de relevo"></div><div><h3>2. Relevo</h3><p>A rua ganha buraco.</p></div><div class="pedido so"><header><span class="mono">Cole depois da anterior</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>Relevo: a superfície tem que subir e descer de verdade, não pode ser só desenho. Um buraco, rachadura funda, borda gasta, parede irregular. Poucos e bem colocados.</pre></div></li>
+    <li><div class="comp"><img src="fotos/3-b.webp" alt="Depois de desgaste" loading="lazy" width="540" height="720"><div class="an"><img src="fotos/3-a.webp" alt="Antes de desgaste" loading="lazy" width="540" height="720"></div><span class="ri" aria-hidden="true"></span><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois de desgaste"></div><div><h3>3. Desgaste</h3><p>A Kombi ganha trinta anos.</p></div><div class="pedido so"><header><span class="mono">Cole depois da anterior</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>Desgaste: envelheça o objeto principal 30 anos. Ferrugem nas bordas e nas emendas, tinta queimada de sol, um amassado, uma peça trocada de outra cor, alguma coisa torta.</pre></div></li>
+    <li><div class="comp"><img src="fotos/4-b.webp" alt="Depois de detalhe" loading="lazy" width="540" height="720"><div class="an"><img src="fotos/4-a.webp" alt="Antes de detalhe" loading="lazy" width="540" height="720"></div><span class="ri" aria-hidden="true"></span><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois de detalhe"></div><div><h3>4. Detalhe</h3><p>O poste ganha fio. Muito fio.</p></div><div class="pedido so"><header><span class="mono">Cole depois da anterior</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>Detalhe: encha a cena com o que existe nesse lugar na vida real. Antes de fazer, liste 8 coisas que só se vê aí e coloque todas.</pre></div></li>
+    <li><div class="comp"><img src="fotos/5-b.webp" alt="Depois de material" loading="lazy" width="540" height="720"><div class="an"><img src="fotos/5-a.webp" alt="Antes de material" loading="lazy" width="540" height="720"></div><span class="ri" aria-hidden="true"></span><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois de material"></div><div><h3>5. Material</h3><p>A bolinha de plástico vira ovo.</p></div><div class="pedido so"><header><span class="mono">Cole depois da anterior</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>Material: cada coisa reage à luz do seu jeito. Casca fosca com pintinhas, metal que reflete a rua, papelão sem brilho, vidro escuro, borracha opaca.</pre></div></li>
+    <li><div class="comp"><img src="fotos/6-b.webp" alt="Depois de sombra" loading="lazy" width="540" height="720"><div class="an"><img src="fotos/6-a.webp" alt="Antes de sombra" loading="lazy" width="540" height="720"></div><span class="ri" aria-hidden="true"></span><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois de sombra"></div><div><h3>6. Sombra</h3><p>Ela pisa no chão.</p></div><div class="pedido so"><header><span class="mono">Cole depois da anterior</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>Sombra: uma luz principal só, com a sombra de tudo no chão, e escuro onde as coisas encostam. Nada pode parecer que está flutuando.</pre></div></li>
+    <li><div class="comp"><img src="fotos/7-b.webp" alt="Depois de fim de tarde" loading="lazy" width="540" height="720"><div class="an"><img src="fotos/7-a.webp" alt="Antes de fim de tarde" loading="lazy" width="540" height="720"></div><span class="ri" aria-hidden="true"></span><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois de fim de tarde"></div><div><h3>7. Fim de tarde</h3><p>Vira filme.</p></div><div class="pedido so"><header><span class="mono">Cole depois da anterior</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>Fim de tarde: sol baixo, atrás do objeto principal, contornando as bordas de laranja. Sombra puxando para o azul. Céu em degradê, do dourado ao roxo.</pre></div></li>
+    <li><div class="comp"><img src="fotos/8-b.webp" alt="Depois de reflexo" loading="lazy" width="540" height="720"><div class="an"><img src="fotos/8-a.webp" alt="Antes de reflexo" loading="lazy" width="540" height="720"></div><span class="ri" aria-hidden="true"></span><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois de reflexo"></div><div><h3>8. Reflexo</h3><p>A rua vira espelho.</p></div><div class="pedido so"><header><span class="mono">Cole depois da anterior</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>Reflexo: acabou de chover. Poças largas, rasas e lisas, que espelham o objeto e o céu. O chão molhado fica mais escuro e brilha na direção do sol.</pre></div></li>
+    <li><div class="comp"><img src="fotos/9-b.webp" alt="Depois de partícula" loading="lazy" width="540" height="720"><div class="an"><img src="fotos/9-a.webp" alt="Antes de partícula" loading="lazy" width="540" height="720"></div><span class="ri" aria-hidden="true"></span><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois de partícula"></div><div><h3>9. Partícula</h3><p>A roda joga água.</p></div><div class="pedido so"><header><span class="mono">Cole depois da anterior</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>Partícula: coisa pequena solta no ar, sempre com motivo. Água saindo da roda só quando ela passa na poça, gota contra o sol, um pouco de névoa atrás.</pre></div></li>
+    <li><div class="comp"><img src="fotos/10-b.webp" alt="Depois de raio de sol" loading="lazy" width="540" height="720"><div class="an"><img src="fotos/10-a.webp" alt="Antes de raio de sol" loading="lazy" width="540" height="720"></div><span class="ri" aria-hidden="true"></span><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois de raio de sol"></div><div><h3>10. Raio de sol</h3><p>A luz corta a rua.</p></div><div class="pedido so"><header><span class="mono">Cole depois da anterior</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>Raio de sol: a luz atravessa o ar e desenha feixes entre as casas. O fundo fica mais claro e enevoado que a frente, sem lavar o objeto principal.</pre></div></li>
+    <li><div class="comp"><img src="fotos/11-b.webp" alt="Depois de desfoque" loading="lazy" width="540" height="720"><div class="an"><img src="fotos/11-a.webp" alt="Antes de desfoque" loading="lazy" width="540" height="720"></div><span class="ri" aria-hidden="true"></span><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois de desfoque"></div><div><h3>11. Desfoque</h3><p>Só agora ela corre.</p></div><div class="pedido so"><header><span class="mono">Cole depois da anterior</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>Desfoque de movimento: o que está parado na rua borra, o que anda junto com a câmera fica nítido. Use o obturador de cinema, de 180 graus.</pre></div></li>
+    <li><div class="comp som"><video src="fotos/som.mp4" poster="fotos/som.webp" playsinline controls preload="none" aria-label="A Kombi com o som ligado"></video></div><div><h3>12. Som</h3><p>A que todo mundo esquece.</p></div><div class="pedido so"><header><span class="mono">Cole depois da anterior</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>Som: tudo o que aparece faz barulho. Motor, pneu na água, passarinho, e a fala saindo de uma corneta de lata, com o eco da rua. Sem música no começo, para eu conferir.</pre></div></li>
+  </ol>
+</section>
+
+<section class="largura sec" id="tudo" aria-labelledby="t-tudo">
+  <h2 id="t-tudo">Quer colar <em class="s">tudo</em> de uma vez?</h2>
+  <p class="sub">O pedido inteiro, com as 12 em ordem. A IA faz uma por vez e espera o seu ok.</p>
+  <div class="pedido so"><header><span class="mono">O pedido completo</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>Melhore esta cena em 12 passos, um de cada vez, sem mudar a câmera nem a posição das coisas. Depois de cada passo, me mostre como ficou e espere o meu ok.
+
+1. Textura: dê a cada material a sua superfície. Parede com reboco manchado e tijolo aparecendo onde descascou, chão com grão e mancha, planta com folha de verdade. Nada de cor lisa.
+2. Relevo: a superfície tem que subir e descer de verdade, não pode ser só desenho. Um buraco, rachadura funda, borda gasta, parede irregular. Poucos e bem colocados.
+3. Desgaste: envelheça o objeto principal 30 anos. Ferrugem nas bordas e nas emendas, tinta queimada de sol, um amassado, uma peça trocada de outra cor, alguma coisa torta.
+4. Detalhe: encha a cena com o que existe nesse lugar na vida real. Antes de fazer, liste 8 coisas que só se vê aí e coloque todas.
+5. Material: cada coisa reage à luz do seu jeito. Casca fosca com pintinhas, metal que reflete a rua, papelão sem brilho, vidro escuro, borracha opaca.
+6. Sombra: uma luz principal só, com a sombra de tudo no chão, e escuro onde as coisas encostam. Nada pode parecer que está flutuando.
+7. Fim de tarde: sol baixo, atrás do objeto principal, contornando as bordas de laranja. Sombra puxando para o azul. Céu em degradê, do dourado ao roxo.
+8. Reflexo: acabou de chover. Poças largas, rasas e lisas, que espelham o objeto e o céu. O chão molhado fica mais escuro e brilha na direção do sol.
+9. Partícula: coisa pequena solta no ar, sempre com motivo. Água saindo da roda só quando ela passa na poça, gota contra o sol, um pouco de névoa atrás.
+10. Raio de sol: a luz atravessa o ar e desenha feixes entre as casas. O fundo fica mais claro e enevoado que a frente, sem lavar o objeto principal.
+11. Desfoque de movimento: o que está parado na rua borra, o que anda junto com a câmera fica nítido. Use o obturador de cinema, de 180 graus.
+12. Som: tudo o que aparece faz barulho. Motor, pneu na água, passarinho, e a fala saindo de uma corneta de lata, com o eco da rua. Sem música no começo, para eu conferir.
+
+A cena: [descreva em uma frase. Exemplo: uma Kombi velha vendendo ovo, vista de trás, numa rua de bairro]</pre></div>
+</section>
+
+<section class="largura sec" id="onde" aria-labelledby="t-onde">
+  <h2 id="t-onde">Onde <em class="s">usar</em></h2>
+  <p class="sub">Dois caminhos. O primeiro leva um minuto.</p>
+  <h3>Numa imagem, pelo celular</h3>
+  <p class="nota">Abra o Gemini ou o ChatGPT, envie um desenho ou uma imagem simples e cole:</p>
+  <div class="pedido so"><header><span class="mono">Para imagem</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>Transforme esta imagem numa foto realista. Mantenha o enquadramento, a posição e o tamanho de tudo.
+
+Textura em cada material. Relevo de verdade. Trinta anos de desgaste no objeto principal. Os detalhes que existem nesse lugar na vida real. Cada material reagindo à luz do seu jeito. Sombra de tudo no chão. Fim de tarde, com o sol baixo atrás. Chão molhado, com poça que espelha. Respingo na roda. Raio de sol entre as casas. Fundo borrado de movimento.</pre></div>
+  <h3>Em 3D, como no vídeo</h3>
+  <p class="nota">Foi assim que eu fiz: o Claude Code escreveu os comandos e o Blender, que é grátis, desenhou a cena. Precisa de computador e do plano pago do Claude.</p>
+  <div class="pedido so"><header><span class="mono">Para o Claude Code</span><button class="copiar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copiar</button></header><pre>Quero fazer uma cena 3D no Blender e não sei programar. Você escreve e roda tudo.
+
+1. Confira se o Blender está instalado. Se não estiver, me passe o link oficial (blender.org) e espere eu instalar.
+2. Monte a cena com formas simples e cor lisa. É para ficar feio mesmo.
+3. Renderize uma imagem pequena e me mostre.
+4. Depois aplique a minha lista de 12 passos, um por vez, e me mostre o antes e o depois de cada um.
+
+Explique cada etapa em uma frase, sem termo técnico.
+
+A cena: [descreva em uma frase]</pre></div>
+</section>
+
+<section class="largura sec" aria-labelledby="t-cui">
+  <h2 id="t-cui">O que o vídeo <em class="s">não mostra</em></h2>
+  <ul class="regras">
+    <li><strong>Não saiu de primeira.</strong><span>Cada palavra foi testada e corrigida antes de ir para o vídeo. A água, por exemplo, ficou estranha na primeira vez.</span></li>
+    <li><strong>O computador trabalha.</strong><span>O vídeo tem mais de 1.600 imagens, desenhadas uma a uma. Para uma imagem só, leva segundos ou minutos.</span></li>
+    <li><strong>Cada IA entende do seu jeito.</strong><span>Se ela mudar coisa demais, diga: "mude só isso e mantenha o resto igual".</span></li>
+  </ul>
+</section>
+
+<footer class="largura">
+  <p><strong>Travou?</strong> Me chama no direct do <a href="https://www.instagram.com/theyllonrb/" target="_blank" rel="noopener">@theyllonrb</a> e diga em qual palavra.</p>
+  <p>Página feita em janeiro de 2027.</p>
+</footer>
+<script src="../comum/pagina.js"></script>
+<script>
+document.querySelectorAll('.comp input').forEach((i) => { const c = i.parentElement, f = () => c.style.setProperty('--x', i.value + '%'); i.addEventListener('input', f); f(); });
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll("video[autoplay]").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
+</script>
+</body>
+</html>
